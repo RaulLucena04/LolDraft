@@ -94,19 +94,24 @@ Inicio
 
 ### 3.1 Inicio
 
-- Estado del parche y de los datos ("Parche 16.22 · datos del 11/11 · perfiles v3").
-- Acción principal: **Nuevo draft**.
-- Sesiones recientes con formato, lado, progreso y fecha.
-- Aviso si faltan datos o hay una actualización disponible.
-- Aviso de actualización al arrancar (comprobación automática en segundo plano): versión nueva,
-  notas, "Actualizar ahora" y "Recordar más tarde". Instala sobre la propia app.
+- Estado del parche en la cabecera ("Parche 16.23") y aviso discreto de datos.
+- Acción principal: **Empezar como Azul** o **Empezar como Rojo**; debajo, **Draft de SoloQ**.
+- Sesiones recientes con lado, progreso y fecha.
+- **Una sola tarjeta de datos, en lenguaje llano.** Muestra cuántos campeones hay, cuántos tienen
+  rol conocido y el estado ("Listo" / "Preparando datos"). Si faltan los datos de análisis, la app
+  los importa sola al arrancar porque el piloto viene empaquetado; si algo falla queda el botón
+  **Importar datos**. No se pide ninguna importación para jugar.
+- Lo técnico vive en **Opciones avanzadas** (desplegable cerrado por defecto): actualizar el catálogo
+  de Data Dragon, recargar el piloto inferido, importar un conjunto revisado por `loldraft-curate`,
+  procedencia de identidad/roles/perfiles, última actualización y avisos de datos.
 - Tarjeta de actualizaciones: versión instalada, origen del canal (por defecto la última
   release de GitHub; también carpeta local o URL), "Buscar actualizaciones" y, si hay una más
   nueva, "Actualizar a X": descarga, verifica el `sha256` y aplica el instalador. Detalle en
   [`11-instalacion-actualizaciones.md`](./11-instalacion-actualizaciones.md).
-- Tarjeta de **estadísticas importadas**: importa un JSON o CSV local, muestra los datasets con
-  cola, parche, filas, fuente y licencia, permite activar uno por cola y borrar los antiguos. Las
-  filas inválidas de un CSV aparecen en cuarentena con línea y motivo.
+- **Estadísticas observadas** como desplegable opcional: importa un JSON o CSV local, muestra los
+  datasets con cola, parche, filas, fuente y licencia, permite activar uno por cola y borrar los
+  antiguos. Las filas inválidas de un CSV aparecen en cuarentena con línea y motivo. Sin estos datos
+  la app recomienda igual, con el perfil estratégico.
 - **Sin tarjeta de builds en Inicio:** el flujo principal de SoloQ no requiere importar objetos ni
   runas. El backend conserva los comandos de builds importadas como función opcional para quien ya
   tenga un dataset propio; no se muestran como paso necesario.

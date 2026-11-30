@@ -32,6 +32,7 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [importingProfiles, setImportingProfiles] = useState(false);
+  const [autoImporting, setAutoImporting] = useState(false);
   const [importingSet, setImportingSet] = useState(false);
   const [analysis, setAnalysis] = useState<DraftAnalysis | null>(null);
   const [analysisError, setAnalysisError] = useState<string | null>(null);
@@ -52,6 +53,7 @@ export default function App() {
   const toastId = useRef(0);
   const inspectSeq = useRef(0);
   const recommendationSeq = useRef(0);
+  const autoImportTried = useRef(false);
 
   const showToast = useCallback(
     (kind: Toast["kind"], message: string) => {
@@ -104,6 +106,35 @@ export default function App() {
   useEffect(() => {
     void refreshBootstrap();
   }, [refreshBootstrap]);
+
+  // Sin datos de análisis no hay recomendaciones. El piloto viene empaquetado,
+  // así que se carga solo la primera vez para que nadie tenga que importarlo.
+  useEffect(() => {
+    if (
+      !bootstrap ||
+      bootstrap.data.profileCount > 0 ||
+      autoImportTried.current
+    ) {
+      return;
+    }
+    autoImportTried.current = true;
+    setAutoImporting(true);
+    void (async () => {
+      try {
+        await api.importPilot(true);
+        const next = await api.bootstrap();
+        setBootstrap(next);
+        showToast(
+          "info",
+          "Datos de análisis cargados automáticamente. Ya puedes draftear.",
+        );
+      } catch {
+        // Si falla, la pantalla de inicio mantiene el botón manual «Importar datos».
+      } finally {
+        setAutoImporting(false);
+      }
+    })();
+  }, [bootstrap, showToast]);
 
   const handleNewDraft = useCallback(
     async (side: Side) => {
@@ -493,6 +524,7 @@ export default function App() {
           syncing={syncing}
           importingProfiles={importingProfiles}
           importingSet={importingSet}
+          autoImporting={autoImporting}
           onNewDraft={(side) => void handleNewDraft(side)}
           onSoloq={handleSoloq}
           onOpenSession={(id) => void handleOpenSession(id)}

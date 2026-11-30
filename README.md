@@ -4,7 +4,7 @@ Aplicación de escritorio para simular, analizar y asistir drafts competitivos d
 Núcleo en Rust, escritorio con Tauri v2 y UI en React + TypeScript + Tailwind CSS.
 
 > **Estado del repositorio:** fases 1–3 cerradas y fase 4 en curso, publicadas en
-> [Releases](https://github.com/RaulLucena04/LolDraft/releases/latest) (v0.1.10). El simulador de 20
+> [Releases](https://github.com/RaulLucena04/LolDraft/releases/latest) (v0.1.11). El simulador de 20
 > acciones, el análisis de composición y las recomendaciones de pick/ban explicables funcionan; el
 > modo SoloQ se sincroniza solo con el cliente de League of Legends, incluido tu propio pick. La
 > Fase 4 importa estadísticas observadas (CSV/JSON), conecta `power` a las recomendaciones con
@@ -36,14 +36,16 @@ puntuación. No habrá explicaciones generadas a posteriori ni un LLM inventando
 - **Asignación óptima de roles** por permutaciones (hasta 5!), con detección de ambigüedad y
   override manual para flex picks.
 - **Persistencia SQLite:** la sesión se guarda tras cada acción y se recupera al reabrir.
-- **Catálogo Data Dragon 16.22.1:** 173 campeones, retratos locales y 171 con roles importados.
-  `Locke` y `Zaahen` se muestran como «rol pendiente», sin inventar un rol.
+- **Catálogo Data Dragon 16.22.1:** 173 campeones, retratos locales y los 173 con rol asignado.
+  `Locke` y `Zaahen` se completan a mano desde la wiki oficial porque Meraki aún no publica sus
+  posiciones.
 - **Sincronización Data Dragon** desde la app para actualizar identidades sin borrar roles curados.
-- **UI de escritorio:** inicio, estado de datos, sesiones recientes, simulador con paneles azul/rojo,
-  timeline compacta de 20 turnos, selector de campeones visible en la columna central con búsqueda y
-  filtros, drawer de campeón y avisos de error estables. La identidad visual sigue la interfaz de
-  League: fondo azul casi negro, texto crema, ornamentos en latón, títulos en Cinzel y geometría
-  angular con esquinas cortadas.
+- **UI de escritorio:** inicio con una sola tarjeta de datos en lenguaje llano (importa sola los
+  datos de análisis si faltan; lo técnico queda en desplegables), sesiones recientes, simulador con
+  paneles azul/rojo, timeline compacta de 20 turnos, selector de campeones visible en la columna
+  central con búsqueda y filtros, drawer de campeón y avisos de error estables. La identidad visual
+  sigue la interfaz de League: fondo azul casi negro, texto crema, ornamentos en latón, títulos en
+  Cinzel y geometría angular con esquinas cortadas.
 - **Actualizaciones sobre la app:** al arrancar se comprueba GitHub Releases; si hay una versión
   nueva, un aviso permite descargarla, verificar su `sha256` e instalarla en silencio, y LolDraft se
   reinicia con la versión nueva.

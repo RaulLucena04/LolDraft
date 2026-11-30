@@ -14,6 +14,7 @@ interface HomeProps {
   syncing: boolean;
   importingProfiles: boolean;
   importingSet: boolean;
+  autoImporting: boolean;
   onNewDraft: (side: Side) => void;
   onSoloq: () => void;
   onOpenSession: (id: string) => void;
@@ -30,6 +31,7 @@ export function Home({
   syncing,
   importingProfiles,
   importingSet,
+  autoImporting,
   onNewDraft,
   onSoloq,
   onOpenSession,
@@ -45,6 +47,9 @@ export function Home({
     data.championCount > 0
       ? Math.round((data.championsWithRoles / data.championCount) * 100)
       : 0;
+  const loadingData = autoImporting || importingProfiles;
+  const dataReady = data.profileCount > 0;
+  const toolsDisabled = busy || syncing || loadingData || importingSet;
 
   const handleSetFile = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -63,9 +68,7 @@ export function Home({
             <StatusPill tone="warn">Parche sin fijar</StatusPill>
           )}
           <StatusPill tone={data.warnings.length ? "warn" : "ok"}>
-            {data.warnings.length
-              ? `${data.warnings.length} aviso${data.warnings.length === 1 ? "" : "s"} de datos`
-              : "Datos locales listos"}
+            {data.warnings.length ? "Datos con avisos" : "Datos locales listos"}
           </StatusPill>
         </div>
       </header>
@@ -87,11 +90,9 @@ export function Home({
               <span className="text-gold/75">Entiende la composición.</span>
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
-              Un asistente competitivo en Rust + Tauri. Simulador de las 20
-              acciones, análisis de composición y recomendaciones explicables.
-              En SoloQ, el draft se sincroniza solo con el cliente y los
-              objetos y runas se recomiendan por función frente al rival, sin
-              importar JSON.
+              Elige tu lado y juega el draft completo: picks, baneos, objetos y
+              runas, con el motivo de cada recomendación. Si estás en partida,
+              SoloQ lee el champ select y te dice qué elegir en tu turno.
             </p>
 
             <div className="mt-7 grid gap-3 sm:grid-cols-2">
@@ -106,10 +107,10 @@ export function Home({
                   className="absolute inset-y-0 left-0 w-0.5 bg-blue"
                 />
                 <span className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-[0.08em] text-blue-100">
-                  Empezar con Azul
+                  Empezar como Azul
                 </span>
                 <span className="mt-1 block text-xs text-muted">
-                  Tu lado para el análisis posterior
+                  Primer turno del draft
                 </span>
                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-lg text-blue/70 transition group-hover:translate-x-0.5">
                   →
@@ -126,21 +127,16 @@ export function Home({
                   className="absolute inset-y-0 left-0 w-0.5 bg-red"
                 />
                 <span className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-[0.08em] text-red-100">
-                  Empezar con Rojo
+                  Empezar como Rojo
                 </span>
                 <span className="mt-1 block text-xs text-muted">
-                  Mismo formato, perspectiva roja
+                  Segundo turno del draft
                 </span>
                 <span className="absolute right-4 top-1/2 -translate-y-1/2 text-lg text-red/70 transition group-hover:translate-x-0.5">
                   →
                 </span>
               </button>
             </div>
-
-            <p className="mt-4 text-[11px] leading-relaxed text-muted/80">
-              Sin winrates como argumento principal. Los huecos de información
-              se muestran como pendientes, nunca como ceros o valores inventados.
-            </p>
 
             <button
               type="button"
@@ -156,14 +152,19 @@ export function Home({
                   Draft de SoloQ
                 </span>
                 <span className="mt-1 block text-xs leading-relaxed text-muted">
-                  Se sincroniza solo con el cliente durante el champ select y
-                  te da el mejor pick, objetos y runas para tu turno.
+                  Se conecta solo al cliente durante el champ select y te da el
+                  mejor pick, objetos y runas para tu turno.
                 </span>
               </span>
               <span className="text-lg text-gold/70 transition group-hover:translate-x-0.5">
                 →
               </span>
             </button>
+
+            <p className="mt-4 text-[11px] leading-relaxed text-muted/80">
+              Cada recomendación explica por qué. Lo que no se sabe se marca
+              como pendiente: nunca se rellena con datos inventados.
+            </p>
           </div>
 
           <div className="panel p-5">
@@ -252,222 +253,202 @@ export function Home({
 
         <aside className="flex flex-col gap-5 xl:col-span-4">
           <div className="panel p-5">
-            <div className="flex items-center justify-between">
+            <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="eyebrow">Datos locales</p>
-                <h2 className="mt-2 text-base font-bold text-ink">
-                  Estado del catálogo
+                <p className="eyebrow">Datos del juego</p>
+                <h2 className="mt-2 font-display text-lg font-bold text-ink">
+                  {dataReady ? "Todo listo" : "Preparando datos"}
                 </h2>
               </div>
+              <StatusPill
+                tone={loadingData ? "info" : dataReady ? "ok" : "warn"}
+              >
+                {loadingData ? "Cargando" : dataReady ? "Listo" : "Pendiente"}
+              </StatusPill>
+            </div>
+
+            <div className="mt-4 flex items-end gap-2">
               <span className="font-display text-4xl font-bold leading-none tabular text-gold">
                 {data.championCount}
               </span>
-            </div>
-
-            <div className="mt-4 grid grid-cols-2 gap-2">
-              <div className="rounded-lg border border-line/80 bg-bg/40 px-3 py-2">
-                <p className="text-[10px] uppercase tracking-wider text-muted">
-                  Con rol
-                </p>
-                <p className="mt-1 text-sm font-bold tabular text-success">
-                  {data.championsWithRoles}
-                </p>
-              </div>
-              <div className="rounded-lg border border-line/80 bg-bg/40 px-3 py-2">
-                <p className="text-[10px] uppercase tracking-wider text-muted">
-                  Rol pendiente
-                </p>
-                <p
-                  className={`mt-1 text-sm font-bold tabular ${
-                    data.championsWithoutRoles > 0 ? "text-warning" : "text-ink"
-                  }`}
-                >
-                  {data.championsWithoutRoles}
-                </p>
-              </div>
+              <span className="pb-1 text-xs text-muted">
+                campeones disponibles
+              </span>
             </div>
 
             <div className="mt-4">
               <div className="flex items-center justify-between text-[11px] text-muted">
-                <span>Cobertura de roles</span>
-                <span className="tabular">{coverage} %</span>
+                <span>Roles conocidos</span>
+                <span className="tabular">
+                  {data.championsWithRoles} / {data.championCount}
+                </span>
               </div>
               <div className="bar mt-1.5">
                 <span className="bg-success" style={{ width: `${coverage}%` }} />
               </div>
             </div>
 
-            <dl className="mt-4 space-y-2 text-xs">
-              <div className="flex items-start justify-between gap-3">
-                <dt className="text-muted">Identidad</dt>
-                <dd className="text-right text-ink">{data.identitySource}</dd>
-              </div>
-              <div className="flex items-start justify-between gap-3">
-                <dt className="text-muted">Roles</dt>
-                <dd className="text-right text-ink">{data.rolesSource}</dd>
-              </div>
-              <div className="flex items-start justify-between gap-3">
-                <dt className="text-muted">Taxonomía</dt>
-                <dd className="text-right text-ink">
-                  v{data.taxonomyVersion} · {data.archetypeCount} arq. ·{" "}
-                  {data.traitCount} traits
-                </dd>
-              </div>
-              <div className="flex items-start justify-between gap-3">
-                <dt className="text-muted">Perfiles estratégicos</dt>
-                <dd className="text-right text-warning">
-                  {data.profileCount > 0
-                    ? `${data.profileCount} perfiles · ${
-                        data.activeProfileSet ?? "sin versión"
-                      }`
-                    : "0 · piloto pendiente"}
-                </dd>
-              </div>
-              <div className="flex items-start justify-between gap-3">
-                <dt className="text-muted">Última sincronización</dt>
-                <dd className="text-right text-ink">
-                  {data.lastSyncMs
-                    ? formatRelative(data.lastSyncMs)
-                    : "Semilla empaquetada"}
-                </dd>
-              </div>
-            </dl>
-
-            {data.warnings.length > 0 && (
-              <ul className="mt-4 space-y-1.5 rounded-lg border border-warning/20 bg-warning/5 px-3 py-2.5">
-                {data.warnings.map((warning) => (
-                  <li
-                    key={warning}
-                    className="flex gap-2 text-[11px] leading-relaxed text-warning/90"
-                  >
-                    <span aria-hidden="true">•</span>
-                    <span>{warning}</span>
-                  </li>
-                ))}
-              </ul>
+            {dataReady ? (
+              <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted">
+                <span className="mt-0.5 text-success" aria-hidden="true">
+                  ✓
+                </span>
+                <span>
+                  Ya puedes simular drafts y pedir recomendaciones. No hace falta
+                  importar nada.
+                </span>
+              </p>
+            ) : (
+              <>
+                <p className="mt-4 text-xs leading-relaxed text-muted">
+                  {loadingData
+                    ? "Estamos cargando los datos de análisis que vienen con la app…"
+                    : "Faltan los datos de análisis. Vienen incluidos en la app: se cargan con un clic."}
+                </p>
+                <button
+                  type="button"
+                  onClick={onImportPilot}
+                  disabled={toolsDisabled}
+                  className="btn-gold mt-3 w-full text-xs"
+                >
+                  {loadingData ? "Cargando datos…" : "Importar datos"}
+                </button>
+              </>
             )}
 
-            {data.profileCount > 0 && (
-              <div className="mt-4 rounded-lg border border-warning/30 bg-warning/5 px-3 py-2.5">
-                <p className="text-[11px] font-semibold text-warning">
-                  Conjunto activo: {data.activeProfileSet ?? "sin identificar"}
+            <p className="mt-3 text-[10px] leading-relaxed text-muted/70">
+              Todo se guarda en tu equipo. La app no envía tu draft a ningún
+              servidor.
+            </p>
+
+            <details className="group mt-4 border-t border-line/70 pt-3">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[11px] font-semibold uppercase tracking-wider text-muted transition hover:text-ink [&::-webkit-details-marker]:hidden">
+                Opciones avanzadas
+                <span
+                  aria-hidden="true"
+                  className="text-gold transition-transform group-open:rotate-90"
+                >
+                  ›
+                </span>
+              </summary>
+
+              <div className="mt-3 space-y-2">
+                <button
+                  type="button"
+                  onClick={onSync}
+                  disabled={toolsDisabled}
+                  className="btn-ghost w-full text-xs"
+                >
+                  {syncing ? "Actualizando campeones…" : "Actualizar campeones"}
+                </button>
+                <button
+                  type="button"
+                  onClick={onImportPilot}
+                  disabled={toolsDisabled}
+                  className="btn-ghost w-full text-xs"
+                >
+                  {loadingData
+                    ? "Cargando datos…"
+                    : "Recargar datos de análisis"}
+                </button>
+                <input
+                  ref={setFileInput}
+                  type="file"
+                  accept="application/json,.json"
+                  className="hidden"
+                  onChange={handleSetFile}
+                />
+                <button
+                  type="button"
+                  onClick={() => setFileInput.current?.click()}
+                  disabled={toolsDisabled}
+                  className="btn-ghost w-full text-xs"
+                >
+                  {importingSet
+                    ? "Importando…"
+                    : "Importar conjunto revisado (JSON)"}
+                </button>
+
+                <p className="text-[10px] leading-relaxed text-muted/70">
+                  «Actualizar campeones» descarga nombres y retratos del parche
+                  más reciente y conserva los roles ya cargados. El conjunto
+                  revisado sustituye los datos de prueba por los de una revisión
+                  experta.
                 </p>
-                <p className="mt-1 text-[10px] leading-relaxed text-warning/90">
-                  El análisis usa este conjunto. Las celdas marcadas{" "}
-                  <strong>Inferred</strong> no son datos observados ni curados y
-                  se muestran siempre como inferidas; las desconocidas no se
-                  rellenan.
-                </p>
+
+                <dl className="space-y-1.5 border-t border-line/60 pt-3 text-[11px]">
+                  <div className="flex items-start justify-between gap-3">
+                    <dt className="text-muted">Identidad</dt>
+                    <dd className="text-right text-ink">
+                      {data.identitySource}
+                    </dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-3">
+                    <dt className="text-muted">Roles</dt>
+                    <dd className="text-right text-ink">{data.rolesSource}</dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-3">
+                    <dt className="text-muted">Perfiles</dt>
+                    <dd className="text-right text-ink">
+                      {data.profileCount > 0
+                        ? `${data.profileCount} · ${
+                            data.activeProfileSet ?? "sin versión"
+                          }`
+                        : "ninguno"}
+                    </dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-3">
+                    <dt className="text-muted">Última actualización</dt>
+                    <dd className="text-right text-ink">
+                      {data.lastSyncMs
+                        ? formatRelative(data.lastSyncMs)
+                        : "Semilla empaquetada"}
+                    </dd>
+                  </div>
+                </dl>
+
+                {data.warnings.length > 0 && (
+                  <ul className="space-y-1.5 rounded-md border border-warning/20 bg-warning/5 px-3 py-2.5">
+                    {data.warnings.map((warning) => (
+                      <li
+                        key={warning}
+                        className="flex gap-2 text-[10px] leading-relaxed text-warning/90"
+                      >
+                        <span aria-hidden="true">•</span>
+                        <span>{warning}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
-            )}
-
-            <button
-              type="button"
-              onClick={onSync}
-              disabled={busy || syncing || importingProfiles || importingSet}
-              className="btn-ghost mt-4 w-full text-xs"
-            >
-              {syncing ? "Sincronizando…" : "Sincronizar Data Dragon"}
-            </button>
-            <p className="mt-1.5 text-center text-[10px] leading-relaxed text-muted/70">
-              Actualiza identidades y conserva los roles ya importados.
-            </p>
-            <button
-              type="button"
-              onClick={onImportPilot}
-              disabled={busy || syncing || importingProfiles || importingSet}
-              className="btn-gold mt-2 w-full text-xs"
-            >
-              {importingProfiles
-                ? "Cargando piloto…"
-                : data.profileCount > 0
-                  ? "Reimportar piloto inferido"
-                  : "Cargar piloto inferido"}
-            </button>
-            <p className="mt-2 text-center text-[10px] leading-relaxed text-muted/70">
-              Importa 38 perfiles de prueba y los activa. Sirven para validar el
-              motor; no son datos definitivos.
-            </p>
-
-            <input
-              ref={setFileInput}
-              type="file"
-              accept="application/json,.json"
-              className="hidden"
-              onChange={handleSetFile}
-            />
-            <button
-              type="button"
-              onClick={() => setFileInput.current?.click()}
-              disabled={busy || syncing || importingProfiles || importingSet}
-              className="btn-ghost mt-2 w-full text-xs"
-            >
-              {importingSet
-                ? "Importando conjunto…"
-                : "Importar conjunto revisado"}
-            </button>
-            <p className="mt-2 text-center text-[10px] leading-relaxed text-muted/70">
-              Carga un fichero exportado por <code>loldraft-curate</code> y lo
-              activa. La app no inventa celdas: cada una conserva su procedencia.
-            </p>
+            </details>
           </div>
 
           <UpdatesCard currentVersion={bootstrap.appVersion} />
 
-          <StatsDatasetsCard
-            defaultPatch={data.patch}
-            onNotify={onNotify}
-          />
-
-          <div className="panel p-5">
-            <p className="eyebrow">Hoja de ruta</p>
-            <ol className="mt-3 space-y-3">
-              <li className="flex gap-3">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-success/40 bg-success/10 text-[10px] font-bold text-success">
-                  1
-                </span>
-                <div>
-                  <p className="text-xs font-bold text-ink">
-                    Simulador y persistencia
-                  </p>
-                  <p className="mt-0.5 text-[11px] leading-relaxed text-muted">
-                    Disponible ahora: 20 acciones, undo/redo, roles óptimos y
-                    sesiones locales.
-                  </p>
-                </div>
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-[10px] font-bold text-gold">
-                  2
-                </span>
-                <div>
-                  <p className="text-xs font-bold text-ink">
-                    Análisis de composición
-                  </p>
-                  <p className="mt-0.5 text-[11px] leading-relaxed text-muted">
-                    Disponible con el piloto inferido: arquetipos, daño,
-                    carencias, condiciones de victoria y sinergias derivadas.
-                    Curadas, matchups observados y revisión experta, pendientes.
-                  </p>
-                </div>
-              </li>
-              <li className="flex gap-3">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-success/40 bg-success/10 text-[10px] font-bold text-success">
-                  3
-                </span>
-                <div>
-                  <p className="text-xs font-bold text-ink">
-                    Recomendaciones explicables
-                  </p>
-                  <p className="mt-0.5 text-[11px] leading-relaxed text-muted">
-                    Picks, baneos, objetos y runas con motivos y confianza. El
-                    loadout usa un catálogo curado de funciones y las amenazas
-                    del rival; no necesita builds importadas.
-                  </p>
-                </div>
-              </li>
-            </ol>
-          </div>
+          <details className="panel group p-5">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[11px] font-semibold uppercase tracking-wider text-muted transition hover:text-ink [&::-webkit-details-marker]:hidden">
+              Estadísticas observadas (opcional)
+              <span
+                aria-hidden="true"
+                className="text-gold transition-transform group-open:rotate-90"
+              >
+                ›
+              </span>
+            </summary>
+            <p className="mt-2 text-[10px] leading-relaxed text-muted/70">
+              Para usuarios avanzados: importa un CSV o JSON con winrates
+              observados. Sin estos datos la app recomienda igual, usando el
+              perfil estratégico.
+            </p>
+            <div className="mt-4 border-t border-line/70 pt-4">
+              <StatsDatasetsCard
+                defaultPatch={data.patch}
+                onNotify={onNotify}
+                embedded
+              />
+            </div>
+          </details>
         </aside>
       </main>
 

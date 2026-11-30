@@ -111,33 +111,14 @@ export function UpdatesCard({ currentVersion }: UpdatesCardProps) {
       </div>
 
       <p className="mt-2 text-xs leading-relaxed text-muted">
-        Al arrancar se comprueba el canal público de LolDraft o la carpeta o URL
-        que indiques. El canal es un <code className="text-ink">latest.json</code>{" "}
-        junto a su instalador.
+        Comprueba si hay una versión nueva y actualízala sin salir de la app.
       </p>
-
-      <label
-        htmlFor="updates-source"
-        className="mt-3 block text-[10px] font-semibold uppercase tracking-wider text-muted"
-      >
-        Origen (vacío = releases de GitHub)
-      </label>
-      <input
-        id="updates-source"
-        type="text"
-        value={source}
-        onChange={(event) => setSource(event.target.value)}
-        spellCheck={false}
-        autoComplete="off"
-        placeholder={"C:\\ruta\\a\\updates o https://…/updates"}
-        className="field mt-1 w-full text-xs"
-      />
 
       <button
         type="button"
         onClick={() => void check()}
         disabled={checking || installing}
-        className="btn-gold mt-2 w-full text-xs"
+        className="btn-gold mt-3 w-full text-xs"
       >
         {checking ? "Buscando…" : "Buscar actualizaciones"}
       </button>
@@ -166,9 +147,6 @@ export function UpdatesCard({ currentVersion }: UpdatesCardProps) {
                   {result.notes}
                 </p>
               )}
-              <p className="mt-1 break-all text-[10px] leading-relaxed text-muted/80">
-                {result.installer}
-              </p>
               <button
                 type="button"
                 onClick={() => void install()}
@@ -189,19 +167,54 @@ export function UpdatesCard({ currentVersion }: UpdatesCardProps) {
               .
             </p>
           )}
-          <p className="mt-1.5 break-all text-[10px] leading-relaxed text-muted/70">
-            Canal {result.channel === "url" ? "HTTP" : "local"}:{" "}
-            {result.manifest}
-          </p>
         </div>
       )}
 
-      <p className="mt-2 text-[10px] leading-relaxed text-muted/70">
-        La actualización se descarga del canal y se verifica con su{" "}
-        <code>sha256</code> antes de ejecutarse. Si el origen es HTTP abierto o
-        no publica checksum, la app no ejecuta nada: abre la descarga en el
-        navegador. Sin firma Authenticode: Windows puede mostrar SmartScreen.
-      </p>
+      <details className="group mt-3 border-t border-line/70 pt-3">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[11px] font-semibold uppercase tracking-wider text-muted transition hover:text-ink [&::-webkit-details-marker]:hidden">
+          Canal de actualizaciones
+          <span
+            aria-hidden="true"
+            className="text-gold transition-transform group-open:rotate-90"
+          >
+            ›
+          </span>
+        </summary>
+
+        <div className="mt-3">
+          <label
+            htmlFor="updates-source"
+            className="block text-[10px] font-semibold uppercase tracking-wider text-muted"
+          >
+            Origen (vacío = releases oficiales)
+          </label>
+          <input
+            id="updates-source"
+            type="text"
+            value={source}
+            onChange={(event) => setSource(event.target.value)}
+            spellCheck={false}
+            autoComplete="off"
+            placeholder={"C:\\ruta\\a\\updates o https://…/updates"}
+            className="field mt-1 w-full text-xs"
+          />
+
+          <p className="mt-2 text-[10px] leading-relaxed text-muted/70">
+            El canal es un <code className="text-ink">latest.json</code> junto a
+            su instalador, y la descarga se verifica con su{" "}
+            <code>sha256</code> antes de ejecutarse. Si el origen no publica
+            checksum, la app no ejecuta nada y abre la descarga en el navegador.
+            Sin firma Authenticode: Windows puede mostrar SmartScreen.
+          </p>
+
+          {result && (
+            <p className="mt-1.5 break-all text-[10px] leading-relaxed text-muted/70">
+              Canal {result.channel === "url" ? "HTTP" : "local"}:{" "}
+              {result.manifest}
+            </p>
+          )}
+        </div>
+      </details>
     </div>
   );
 }

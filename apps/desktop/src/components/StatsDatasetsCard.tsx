@@ -15,6 +15,8 @@ interface StatsDatasetsCardProps {
   /** Parche del catálogo, usado como valor por defecto al importar un CSV. */
   defaultPatch: string | null;
   onNotify: (kind: Toast["kind"], message: string) => void;
+  /** Sin el marco de panel, para incrustar la tarjeta dentro de otro desplegable. */
+  embedded?: boolean;
 }
 
 /** Nombre de fichero sin extensión, como id por defecto de un CSV. */
@@ -32,6 +34,7 @@ function fileStem(name: string): string {
 export function StatsDatasetsCard({
   defaultPatch,
   onNotify,
+  embedded = false,
 }: StatsDatasetsCardProps) {
   const [datasets, setDatasets] = useState<StatsDataset[]>([]);
   const [loading, setLoading] = useState(true);
@@ -163,21 +166,21 @@ export function StatsDatasetsCard({
   const active = datasets.filter((dataset) => dataset.isActive);
 
   return (
-    <div className="panel p-5">
+    <div className={embedded ? "" : "panel p-5"}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="eyebrow">Fase 4 · Datos observados</p>
+          <p className="eyebrow">Datos opcionales</p>
           <h2 className="mt-2 text-base font-bold text-ink">
-            Estadísticas importadas
+            Estadísticas observadas
           </h2>
         </div>
         <span className="chip tabular">{datasets.length} datasets</span>
       </div>
 
       <p className="mt-2 text-[11px] leading-relaxed text-muted">
-        Solo se leen ficheros que elijas tú. Nada se descarga ni se raspa. El
-        winrate se ajusta con shrinkage; por debajo de 200 partidas el dato se
-        muestra pero no puntúa.
+        Solo se leen los ficheros que elijas tú: nada se descarga ni se comparte.
+        El winrate se ajusta para que pocas partidas no engañen; por debajo de
+        200 el dato se muestra pero no puntúa.
       </p>
 
       {active.length > 0 ? (
@@ -298,7 +301,7 @@ export function StatsDatasetsCard({
             value={patch}
             onChange={(event) => setPatch(event.target.value)}
             disabled={busy}
-            placeholder="16.22"
+            placeholder="16.23"
             className="field mt-1 w-full py-1.5 text-xs"
           />
         </div>

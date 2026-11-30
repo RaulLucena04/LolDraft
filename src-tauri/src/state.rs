@@ -101,8 +101,8 @@ pub struct AppState {
 
 impl AppState {
     pub fn new(mut db: Database) -> Result<Self, CommandError> {
+        let seed = default_seed()?;
         if db.champion_count()? == 0 {
-            let seed = default_seed()?;
             db.seed_champions(&seed)?;
 
             if let Some(version) = seed.dataset.ddragon_version.as_deref() {
@@ -116,6 +116,13 @@ impl AppState {
             }
             if let Some(fetched_at) = seed.dataset.fetched_at.as_deref() {
                 set_json_string(&db, "ddragon.seed_fetched_at", fetched_at)?;
+            }
+        } else if db.fill_missing_roles(&seed)? > 0 {
+            // Una base creada por una versión anterior no recibe la semilla
+            // otra vez. Rellenamos solo los roles que falten (p. ej. campeones
+            // nuevos) y dejamos intactos los ya guardados.
+            if let Some(roles_source) = seed.dataset.roles_source.as_deref() {
+                set_json_string(&db, "ddragon.roles_source", roles_source)?;
             }
         }
 

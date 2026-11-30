@@ -47,17 +47,34 @@ const meraki = await getJson(
   "https://cdn.merakianalytics.com/riot/lol/resources/latest/en-US/champions.json",
 );
 
+// Meraki aún no publica posiciones de estos campeones nuevos. Se completan a
+// mano desde la wiki oficial de League of Legends y se marcan con su origen.
+const MANUAL_ROLES = {
+  Locke: [{ role: "mid", proficiency: 1 }],
+  Zaahen: [
+    { role: "top", proficiency: 1 },
+    { role: "jungle", proficiency: 0.75 },
+  ],
+};
+
 const merakiById = new Map(Object.values(meraki).map((c) => [c.id, c]));
 const champions = Object.values(ddragon.data)
   .map((c) => {
     const played = merakiById.get(Number(c.key));
     const positions = (played?.positions ?? []).filter((p) => POSITION_MAP[p]);
-    const roles = positions.map((position, index) => ({
-      role: POSITION_MAP[position],
-      proficiency: index === 0 ? 1.0 : index === 1 ? 0.75 : 0.6,
-      confidence: 0.8,
-      source: "meraki",
-    }));
+    const roles =
+      positions.length > 0
+        ? positions.map((position, index) => ({
+            role: POSITION_MAP[position],
+            proficiency: index === 0 ? 1.0 : index === 1 ? 0.75 : 0.6,
+            confidence: 0.8,
+            source: "meraki",
+          }))
+        : (MANUAL_ROLES[c.id] ?? []).map((fit) => ({
+            ...fit,
+            confidence: 0.8,
+            source: "wiki",
+          }));
 
     return {
       riot_key: Number(c.key),
@@ -80,10 +97,10 @@ const dataset = {
     source: "ddragon+meraki",
     ddragon_version: version,
     ddragon_license: "Riot Games. Data Dragon assets, ver aviso legal.",
-    roles_source: "Meraki Analytics (MIT); atribución solicitada.",
+    roles_source: "Meraki Analytics (MIT); atribución solicitada. Locke y Zaahen: League of Legends Wiki.",
     roles_confidence: 0.8,
     fetched_at: new Date().toISOString(),
-    note: "Los roles provienen de posiciones publicadas; los campeones sin posición quedan sin rol.",
+    note: "Los roles provienen de posiciones publicadas; los campeones sin posición quedan sin rol. Locke y Zaahen se completan a mano desde la wiki oficial porque Meraki aún no publica sus posiciones.",
   },
   champions,
 };

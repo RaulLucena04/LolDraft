@@ -2375,17 +2375,20 @@ mod tests {
 
     #[test]
     fn unassigned_pick_reports_no_invented_role() {
-        let catalog = catalog();
+        let mut champions: Vec<loldraft_domain::Champion> =
+            catalog().iter().cloned().collect();
+        // La semilla asigna rol a los 173 campeones, así que el caso «sin rol»
+        // se construye aquí en lugar de depender de un hueco del catálogo.
+        champions[0].roles.clear();
+        let no_role_key = champions[0].key;
+        let catalog = ChampionCatalog::new(champions);
+
         let format = DraftFormat::standard();
         let mut active = ActiveSession::new("test-unassigned".to_string(), Side::Blue);
 
-        let no_role = catalog
-            .iter()
-            .find(|champion| champion.roles.is_empty())
-            .expect("catalog keeps champions without imported roles");
         let bans: Vec<_> = catalog
             .iter()
-            .filter(|champion| champion.key != no_role.key)
+            .filter(|champion| champion.key != no_role_key)
             .take(6)
             .map(|champion| champion.key)
             .collect();
@@ -2402,7 +2405,7 @@ mod tests {
         active
             .session
             .apply_in(
-                DraftAction::new(Side::Blue, loldraft_domain::ActionKind::Pick, no_role.key),
+                DraftAction::new(Side::Blue, loldraft_domain::ActionKind::Pick, no_role_key),
                 &catalog,
             )
             .expect("valid pick");

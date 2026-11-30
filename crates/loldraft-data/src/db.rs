@@ -300,6 +300,49 @@ impl Database {
         Ok(count)
     }
 
+    /// Completa los roles de los campeones que aún no tienen ninguno usando la
+    /// semilla empaquetada. No toca a los que ya tienen roles: así una
+    /// actualización de la app rellena huecos sin pisar roles sincronizados o
+    /// curados.
+    pub fn fill_missing_roles(&mut self, seed: &ChampionSeedFile) -> Result<usize, DataError> {
+        let tx = self.conn.transaction()?;
+        let mut filled = 0usize;
+
+        for champion in &seed.champions {
+            if champion.roles.is_empty() {
+                continue;
+            }
+            let existing: i64 = tx.query_row(
+                "SELECT COUNT(*) FROM champion_roles WHERE champion_key = ?1",
+                params![champion.riot_key],
+                |row| row.get(0),
+            )?;
+            if existing > 0 {
+                continue;
+            }
+            for fit in &champion.roles {
+                tx.execute(
+                    r#"
+                    INSERT OR REPLACE INTO champion_roles
+                        (champion_key, role_id, proficiency, confidence, source)
+                    VALUES (?1, ?2, ?3, ?4, ?5)
+                    "#,
+                    params![
+                        champion.riot_key,
+                        fit.role.as_str(),
+                        fit.proficiency,
+                        fit.confidence,
+                        fit.source
+                    ],
+                )?;
+                filled += 1;
+            }
+        }
+
+        tx.commit()?;
+        Ok(filled)
+    }
+
     /// Actualiza solo la identidad de los campeones. No borra sus roles ni
     /// perfiles: una sincronización de Data Dragon no debe destruir datos
     /// estratégicos ya curados.
@@ -629,6 +672,44 @@ mod tests {
         assert_eq!(db.champion_count().unwrap(), 2);
         let catalog = db.load_catalog().unwrap();
         assert_eq!(catalog.get(ChampionKey(1)).unwrap().roles.len(), 2);
+    }
+
+    #[test]
+    fn fill_missing_roles_only_touches_champions_without_roles() {
+        let mut db = Database::open_in_memory().unwrap();
+        let without_beta_roles = TEST_SEED.replace(
+            r#""roles": [{"role":"mid","proficiency":1.0,"confidence":0.8,"source":"test"}]"#,
+            r#""roles": []"#,
+        );
+        db.seed_champions(&parse_seed(&without_beta_roles).unwrap())
+            .unwrap();
+        assert!(
+            db.load_catalog()
+                .unwrap()
+                .get(ChampionKey(2))
+                .unwrap()
+                .roles
+                .is_empty()
+        );
+
+        let seed = parse_seed(TEST_SEED).unwrap();
+        assert_eq!(db.fill_missing_roles(&seed).unwrap(), 1);
+
+        let catalog = db.load_catalog().unwrap();
+        assert_eq!(catalog.get(ChampionKey(1)).unwrap().roles.len(), 2);
+        assert_eq!(catalog.get(ChampionKey(2)).unwrap().roles.len(), 1);
+
+        // Repetirlo no duplica ni vuelve a tocar a nadie.
+        assert_eq!(db.fill_missing_roles(&seed).unwrap(), 0);
+        assert_eq!(
+            db.load_catalog()
+                .unwrap()
+                .get(ChampionKey(2))
+                .unwrap()
+                .roles
+                .len(),
+            1
+        );
     }
 
     #[test]
