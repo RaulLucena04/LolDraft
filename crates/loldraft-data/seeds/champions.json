@@ -2,11 +2,11 @@
   "dataset": {
     "kind": "champion_identity",
     "source": "ddragon+meraki",
-    "ddragon_version": "16.22.1",
+    "ddragon_version": "16.23.1",
     "ddragon_license": "Riot Games. Data Dragon assets, ver aviso legal.",
     "roles_source": "Meraki Analytics (MIT); atribución solicitada. Locke y Zaahen: League of Legends Wiki.",
     "roles_confidence": 0.8,
-    "fetched_at": "2026-11-11T23:04:33.932Z",
+    "fetched_at": "2026-12-02T00:06:39.056Z",
     "note": "Los roles provienen de posiciones publicadas; los campeones sin posición quedan sin rol. Locke y Zaahen se completan a mano desde la wiki oficial porque Meraki aún no publica sus posiciones."
   },
   "champions": [

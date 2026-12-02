@@ -13,6 +13,7 @@ use crate::dto::{
 use crate::error::CommandError;
 use crate::state::{new_session_id, summary_from_record, ActiveSession, AppState};
 use crate::updates::{self, Installer};
+use base64::{engine::general_purpose::STANDARD as BASE64_STANDARD, Engine as _};
 use loldraft_domain::{
     assign_roles_avoiding, assign_roles_with_locks, ChampionCatalog, ChampionKey, DraftAction,
     DraftError, DraftFormat, Role, Side,
@@ -92,6 +93,21 @@ pub async fn data_sync_ddragon(state: State<'_, AppState>) -> Result<DataStatusD
     let identities = client.champions(&version).await?;
     let fetched = identities.len();
 
+    // Descargamos retrato solo para campeones que aún no estaban en el
+    // catálogo: el resto ya viene empaquetado con la app.
+    let newcomers: Vec<_> = {
+        let catalog = state
+            .catalog
+            .read()
+            .map_err(|_| CommandError::internal("el catálogo está bloqueado"))?;
+        let known: HashSet<ChampionKey> = catalog.iter().map(|champion| champion.key).collect();
+        identities
+            .iter()
+            .filter(|identity| !known.contains(&ChampionKey(identity.riot_key)))
+            .cloned()
+            .collect()
+    };
+
     {
         let mut db = lock_db(&state)?;
         db.upsert_identities(&identities)?;
@@ -104,6 +120,41 @@ pub async fn data_sync_ddragon(state: State<'_, AppState>) -> Result<DataStatusD
     }
 
     state.reload_catalog()?;
+
+    let mut missing_portraits = Vec::new();
+    if !newcomers.is_empty() {
+        let dir = state.portraits_dir();
+        match std::fs::create_dir_all(&dir) {
+            Ok(()) => {
+                for champion in &newcomers {
+                    if champion.image.is_empty() {
+                        missing_portraits.push(champion.name.clone());
+                        continue;
+                    }
+                    let dest = dir.join(&champion.image);
+                    if dest.exists() {
+                        continue;
+                    }
+                    match client
+                        .download_champion_icon(&version, &champion.image)
+                        .await
+                    {
+                        Ok(bytes) => {
+                            if let Err(error) = std::fs::write(&dest, bytes) {
+                                missing_portraits.push(format!("{} ({error})", champion.name));
+                            }
+                        }
+                        Err(_) => missing_portraits.push(champion.name.clone()),
+                    }
+                }
+            }
+            Err(error) => missing_portraits.push(format!(
+                "no se pudo crear la carpeta de retratos {} ({error})",
+                dir.display()
+            )),
+        }
+    }
+
     let mut status = state.data_status()?;
     if status.champion_count != fetched {
         status.warnings.push(format!(
@@ -111,7 +162,50 @@ pub async fn data_sync_ddragon(state: State<'_, AppState>) -> Result<DataStatusD
             status.champion_count
         ));
     }
+    if !missing_portraits.is_empty() {
+        status.warnings.push(format!(
+            "No se pudieron descargar retratos para: {}. Reintenta la sincronización.",
+            missing_portraits.join(", ")
+        ));
+    }
     Ok(status)
+}
+
+/// Retrato de un campeón descargado en tiempo de ejecución y servido como
+/// data URL. Devuelve `None` si el retrato viene empaquetado con la app.
+#[tauri::command]
+pub fn champion_portrait(
+    state: State<'_, AppState>,
+    key: u16,
+) -> Result<Option<String>, CommandError> {
+    cached_portrait(&state, key)
+}
+
+fn cached_portrait(state: &AppState, key: u16) -> Result<Option<String>, CommandError> {
+    let image = {
+        let catalog = state
+            .catalog
+            .read()
+            .map_err(|_| CommandError::internal("el catálogo está bloqueado"))?;
+        let mut image = None;
+        if let Some(champion) = catalog.iter().find(|champion| champion.key.0 == key) {
+            image = Some(champion.image.clone());
+        }
+        image
+    };
+    let Some(image) = image else {
+        return Ok(None);
+    };
+    if image.is_empty() {
+        return Ok(None);
+    }
+    let path = state.portraits_dir().join(image);
+    let bytes = match std::fs::read(&path) {
+        Ok(bytes) => bytes,
+        Err(_) => return Ok(None),
+    };
+    let encoded = BASE64_STANDARD.encode(bytes);
+    Ok(Some(format!("data:image/png;base64,{encoded}")))
 }
 
 #[tauri::command]
@@ -2258,9 +2352,34 @@ mod tests {
 
     fn state_with_pilot() -> AppState {
         let db = Database::open_in_memory().expect("db");
-        let state = AppState::new(db).expect("state");
+        let state = AppState::new(db, std::env::temp_dir()).expect("state");
         import_proposal(&state, PILOT_PROFILE_PROPOSAL_JSON, true).expect("pilot");
         state
+    }
+
+    #[test]
+    fn cached_portrait_returns_a_data_url_only_when_the_file_exists() {
+        let dir = std::env::temp_dir().join(format!(
+            "loldraft-portrait-test-{}-{:?}",
+            std::process::id(),
+            std::thread::current().id()
+        ));
+        let portraits = dir.join("champions");
+        std::fs::create_dir_all(&portraits).expect("portraits dir");
+
+        let db = Database::open_in_memory().expect("db");
+        let state = AppState::new(db, &dir).expect("state");
+
+        assert_eq!(cached_portrait(&state, 103).expect("lookup"), None);
+
+        std::fs::write(portraits.join("Ahri.png"), b"fake-png").expect("write portrait");
+        let data_url = cached_portrait(&state, 103)
+            .expect("lookup")
+            .expect("portrait");
+        assert!(data_url.starts_with("data:image/png;base64,"));
+        assert!(data_url.len() > "data:image/png;base64,".len());
+
+        std::fs::remove_dir_all(&dir).expect("cleanup");
     }
 
     #[test]
@@ -2375,8 +2494,7 @@ mod tests {
 
     #[test]
     fn unassigned_pick_reports_no_invented_role() {
-        let mut champions: Vec<loldraft_domain::Champion> =
-            catalog().iter().cloned().collect();
+        let mut champions: Vec<loldraft_domain::Champion> = catalog().iter().cloned().collect();
         // La semilla asigna rol a los 173 campeones, así que el caso «sin rol»
         // se construye aquí en lugar de depender de un hueco del catálogo.
         champions[0].roles.clear();

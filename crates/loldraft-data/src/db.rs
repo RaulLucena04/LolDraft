@@ -683,14 +683,13 @@ mod tests {
         );
         db.seed_champions(&parse_seed(&without_beta_roles).unwrap())
             .unwrap();
-        assert!(
-            db.load_catalog()
-                .unwrap()
-                .get(ChampionKey(2))
-                .unwrap()
-                .roles
-                .is_empty()
-        );
+        assert!(db
+            .load_catalog()
+            .unwrap()
+            .get(ChampionKey(2))
+            .unwrap()
+            .roles
+            .is_empty());
 
         let seed = parse_seed(TEST_SEED).unwrap();
         assert_eq!(db.fill_missing_roles(&seed).unwrap(), 1);

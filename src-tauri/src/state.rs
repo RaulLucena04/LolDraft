@@ -6,6 +6,7 @@ use loldraft_domain::{
 };
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
+use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Mutex, RwLock};
 
@@ -97,10 +98,13 @@ pub struct AppState {
     pub db: Mutex<Database>,
     pub catalog: RwLock<ChampionCatalog>,
     pub active: Mutex<Option<ActiveSession>>,
+    /// Carpeta de datos de la app; ahí se cachean los retratos que la semilla
+    /// no incluye (campeones nuevos detectados al sincronizar).
+    data_dir: PathBuf,
 }
 
 impl AppState {
-    pub fn new(mut db: Database) -> Result<Self, CommandError> {
+    pub fn new(mut db: Database, data_dir: impl AsRef<Path>) -> Result<Self, CommandError> {
         let seed = default_seed()?;
         if db.champion_count()? == 0 {
             db.seed_champions(&seed)?;
@@ -131,7 +135,14 @@ impl AppState {
             db: Mutex::new(db),
             catalog: RwLock::new(catalog),
             active: Mutex::new(None),
+            data_dir: data_dir.as_ref().to_path_buf(),
         })
+    }
+
+    /// Retratos descargados en tiempo de ejecución. La semilla sigue
+    /// empaquetando los 173 actuales; esto cubre a los campeones posteriores.
+    pub fn portraits_dir(&self) -> PathBuf {
+        self.data_dir.join("champions")
     }
 
     pub fn reload_catalog(&self) -> Result<(), CommandError> {

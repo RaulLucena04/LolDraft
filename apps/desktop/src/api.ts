@@ -52,6 +52,8 @@ export const api = {
   champions: () => call<Champion[]>("champions_list"),
   dataStatus: () => call<Bootstrap["data"]>("data_status"),
   syncDdragon: () => call<Bootstrap["data"]>("data_sync_ddragon"),
+  championPortrait: (key: number) =>
+    call<string | null>("champion_portrait", { key }),
   newDraft: (side: Side) => call<DraftView>("draft_new", { side }),
   action: (championKey: number) =>
     call<DraftView>("draft_action", { championKey }),

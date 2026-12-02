@@ -30,7 +30,7 @@ pub fn run() {
                 )
             })?;
 
-            let state = AppState::new(db).map_err(|error| error.message)?;
+            let state = AppState::new(db, &data_dir).map_err(|error| error.message)?;
             app.manage(state);
             Ok(())
         })
@@ -39,6 +39,7 @@ pub fn run() {
             commands::champions_list,
             commands::data_status,
             commands::data_sync_ddragon,
+            commands::champion_portrait,
             commands::profiles_list,
             commands::profiles_import_pilot,
             commands::profiles_import_proposal,

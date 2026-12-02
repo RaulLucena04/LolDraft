@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { api } from "../api";
 
 type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "fill";
 
@@ -12,7 +13,7 @@ const SIZE_CLASS: Record<AvatarSize, string> = {
 };
 
 interface ChampionAvatarProps {
-  champion: { name: string; imagePath: string };
+  champion: { key?: number; name: string; imagePath: string };
   size?: AvatarSize;
   className?: string;
   dimmed?: boolean;
@@ -25,7 +26,29 @@ export function ChampionAvatar({
   dimmed = false,
 }: ChampionAvatarProps) {
   const [failed, setFailed] = useState(false);
+  const [src, setSrc] = useState(champion.imagePath);
+  const [triedCache, setTriedCache] = useState(false);
   const initials = champion.name.slice(0, 2).toUpperCase();
+
+  useEffect(() => {
+    setFailed(false);
+    setSrc(champion.imagePath);
+    setTriedCache(false);
+  }, [champion.imagePath]);
+
+  // La app empaqueta los retratos de la semilla. Si aparece un campeón nuevo,
+  // la sincronización lo descarga y aquí se recupera como data URL.
+  async function handleError() {
+    if (!triedCache && typeof champion.key === "number") {
+      setTriedCache(true);
+      const portrait = await api.championPortrait(champion.key).catch(() => null);
+      if (portrait) {
+        setSrc(portrait);
+        return;
+      }
+    }
+    setFailed(true);
+  }
 
   return (
     <span
@@ -37,13 +60,13 @@ export function ChampionAvatar({
         <span aria-hidden="true">{initials}</span>
       ) : (
         <img
-          key={champion.imagePath}
-          src={champion.imagePath}
+          key={src}
+          src={src}
           alt={champion.name}
           loading="lazy"
           decoding="async"
           draggable={false}
-          onError={() => setFailed(true)}
+          onError={handleError}
           className="h-full w-full object-cover"
         />
       )}

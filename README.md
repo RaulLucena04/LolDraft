@@ -4,7 +4,7 @@ Aplicación de escritorio para simular, analizar y asistir drafts competitivos d
 Núcleo en Rust, escritorio con Tauri v2 y UI en React + TypeScript + Tailwind CSS.
 
 > **Estado del repositorio:** fases 1–3 cerradas y fase 4 en curso, publicadas en
-> [Releases](https://github.com/RaulLucena04/LolDraft/releases/latest) (v0.1.11). El simulador de 20
+> [Releases](https://github.com/RaulLucena04/LolDraft/releases/latest) (v0.1.12). El simulador de 20
 > acciones, el análisis de composición y las recomendaciones de pick/ban explicables funcionan; el
 > modo SoloQ se sincroniza solo con el cliente de League of Legends, incluido tu propio pick. La
 > Fase 4 importa estadísticas observadas (CSV/JSON), conecta `power` a las recomendaciones con
@@ -36,10 +36,11 @@ puntuación. No habrá explicaciones generadas a posteriori ni un LLM inventando
 - **Asignación óptima de roles** por permutaciones (hasta 5!), con detección de ambigüedad y
   override manual para flex picks.
 - **Persistencia SQLite:** la sesión se guarda tras cada acción y se recupera al reabrir.
-- **Catálogo Data Dragon 16.22.1:** 173 campeones, retratos locales y los 173 con rol asignado.
+- **Catálogo Data Dragon 16.23.1:** 173 campeones, retratos locales y los 173 con rol asignado.
   `Locke` y `Zaahen` se completan a mano desde la wiki oficial porque Meraki aún no publica sus
   posiciones.
-- **Sincronización Data Dragon** desde la app para actualizar identidades sin borrar roles curados.
+- **Sincronización Data Dragon** desde la app para actualizar identidades sin borrar roles curados y
+  descargar los retratos de campeones nuevos.
 - **UI de escritorio:** inicio con una sola tarjeta de datos en lenguaje llano (importa sola los
   datos de análisis si faltan; lo técnico queda en desplegables), sesiones recientes, simulador con
   paneles azul/rojo, timeline compacta de 20 turnos, selector de campeones visible en la columna
@@ -227,7 +228,8 @@ La UI no recalcula reglas ni asignaciones: consume los DTOs que produce Rust.
 ## Datos y procedencia
 
 - **Identidad y retratos:** [Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon) de
-  Riot Games, parche 16.22.1. Los retratos están empaquetados para funcionar sin conexión.
+  Riot Games, parche 16.23.1. Los retratos están empaquetados para funcionar sin conexión; los
+  campeones que aparezcan entre versiones se descargan al sincronizar.
 - **Roles:** Meraki Analytics (`positions`), importados con `source: "meraki"` y confianza 0.8.
   La atribución se muestra en la UI. Los campeones sin dato quedan pendientes.
 - **Tipografía de títulos:** [Cinzel](https://github.com/NDISCOVER/Cinzel) bajo licencia

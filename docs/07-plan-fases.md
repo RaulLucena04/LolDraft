@@ -93,7 +93,8 @@ Criterio de salida: revisión y aprobación del usuario. No se escribe código d
 - [x] UI de inicio y simulador con drawer de campeón.
 - [x] Historial de deshacer reconstruido al reabrir una sesión guardada.
 - [x] Tests de dominio, datos, fuentes y vista de draft; build de UI.
-- [ ] Retratos de campeones nuevos descargados por sincronización (hoy se empaquetan con la semilla).
+- [x] Retratos de campeones nuevos descargados por sincronización y servidos como data URL
+      (la semilla sigue empaquetando los retratos actuales para funcionar sin conexión).
 - [x] Medición de referencia del backend (dev, IPC): bootstrap 3,9 ms; cargar sesión 1,2 ms;
       acción 1,1 ms; deshacer 1,6 ms; rehacer 1,5 ms (medianas, 173 campeones).
       No es un benchmark de la build de release ni incluye el render de React.

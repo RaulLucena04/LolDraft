@@ -87,7 +87,8 @@ GET https://ddragon.leagueoflegends.com/cdn/{version}/img/champion/loading/{id}_
    como "perfil pendiente", no con datos inventados.
 5. Detectar campeones retirados/renombrados: no se borran si hay drafts que los referencian; se
    marcan como `retired` o se mantiene el slug anterior.
-6. Descargar imágenes solo de los campeones que falten en caché; guardar con la versión en la ruta.
+6. Descargar el retrato solo de los campeones que no vengan empaquetados con la app y guardarlo en
+   `datos-de-la-app/champions/`. La UI lo recupera como data URL si el retrato empaquetado no existe.
 
 ### 3.3 Límites
 
