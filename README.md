@@ -4,7 +4,7 @@ Aplicación de escritorio para simular, analizar y asistir drafts competitivos d
 Núcleo en Rust, escritorio con Tauri v2 y UI en React + TypeScript + Tailwind CSS.
 
 > **Estado del repositorio:** fases 1–3 cerradas y fase 4 en curso, publicadas en
-> [Releases](https://github.com/RaulLucena04/LolDraft/releases/latest) (v0.1.13). El simulador de 20
+> [Releases](https://github.com/RaulLucena04/LolDraft/releases/latest) (v0.1.14). El simulador de 20
 > acciones, el análisis de composición y las recomendaciones de pick/ban explicables funcionan; el
 > modo SoloQ se sincroniza solo con el cliente de League of Legends, incluido tu propio pick. La
 > Fase 4 importa estadísticas observadas (CSV/JSON), conecta `power` a las recomendaciones con
@@ -242,9 +242,10 @@ La UI no recalcula reglas ni asignaciones: consume los DTOs que produce Rust.
 - **Catálogo de objetos y runas:** fichero curado `crates/loldraft-engine/data/items-v1.json`,
   versionado y validado con Serde. Describe qué hace cada objeto o página, sus iconos y nombres
   oficiales, sus etiquetas de encaje y las amenazas que contrarresta. Incluye plantillas por familia y
-  una asignación por campeón (con sobrescritura opcional de núcleo y runas); sin plantilla se aplican
-  reglas por función. La recomendación se etiqueta como plantilla curada o derivada de reglas
-  (`Inferred`), nunca como estadística observada; la revisión experta sigue pendiente.
+  una asignación por campeón. **54 campeones tienen núcleo propio**; el resto usa el núcleo de su
+  plantilla. Sin plantilla se aplican reglas por función. La recomendación se etiqueta como plantilla
+  curada o derivada de reglas (`Inferred`), nunca como estadística observada; la revisión experta sigue
+  pendiente.
   `scripts/audit-item-catalog.mjs` contrasta el catálogo con el parche en vivo: avisa de objetos
   legendarios sin catalogar y falla si un objeto o nombre ya no existe. No reescribe datos curados.
 - **CounterStats:** se enlaza la página pública de cada rival leído; no se scrapea, copia ni

@@ -1,6 +1,6 @@
 {
   "schema": "2",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "provenance": {
     "kind": "curated",
     "editor": "LolDraft",
@@ -5654,7 +5654,12 @@
     },
     {
       "champion": 2,
-      "template": "bruiser_ad"
+      "template": "bruiser_ad",
+      "core": [
+        "stridebreaker",
+        "black_cleaver",
+        "steraks_gage"
+      ]
     },
     {
       "champion": 3,
@@ -5699,7 +5704,7 @@
       "champion": 9,
       "template": "ap_support",
       "core": [
-        "blackfire_torch",
+        "malignance",
         "zhonyas_hourglass",
         "rabadons_deathcap"
       ]
@@ -5744,7 +5749,12 @@
     },
     {
       "champion": 17,
-      "template": "ap_fighter"
+      "template": "ap_fighter",
+      "core": [
+        "liandrys_torment",
+        "nashors_tooth",
+        "rabadons_deathcap"
+      ]
     },
     {
       "champion": 18,
@@ -5825,7 +5835,12 @@
     },
     {
       "champion": 31,
-      "template": "tank_top"
+      "template": "tank_top",
+      "core": [
+        "heartsteel",
+        "sunfire_aegis",
+        "jaksho"
+      ]
     },
     {
       "champion": 32,
@@ -5833,7 +5848,12 @@
     },
     {
       "champion": 33,
-      "template": "tank_top"
+      "template": "tank_top",
+      "core": [
+        "thornmail",
+        "dead_mans_plate",
+        "jaksho"
+      ]
     },
     {
       "champion": 34,
@@ -5845,7 +5865,12 @@
     },
     {
       "champion": 36,
-      "template": "tank_top"
+      "template": "tank_top",
+      "core": [
+        "heartsteel",
+        "titanic_hydra",
+        "warmogs"
+      ]
     },
     {
       "champion": 37,
@@ -5925,11 +5950,21 @@
     },
     {
       "champion": 55,
-      "template": "ap_assassin"
+      "template": "ap_assassin",
+      "core": [
+        "nashors_tooth",
+        "hextech_rocketbelt",
+        "rabadons_deathcap"
+      ]
     },
     {
       "champion": 56,
-      "template": "bruiser_ad"
+      "template": "bruiser_ad",
+      "core": [
+        "stridebreaker",
+        "black_cleaver",
+        "steraks_gage"
+      ]
     },
     {
       "champion": 57,
@@ -5983,7 +6018,12 @@
     },
     {
       "champion": 69,
-      "template": "mage_roa"
+      "template": "mage_roa",
+      "core": [
+        "liandrys_torment",
+        "rylais_crystal_scepter",
+        "rabadons_deathcap"
+      ]
     },
     {
       "champion": 72,
@@ -5991,7 +6031,12 @@
     },
     {
       "champion": 74,
-      "template": "ap_support"
+      "template": "ap_support",
+      "core": [
+        "liandrys_torment",
+        "zhonyas_hourglass",
+        "rabadons_deathcap"
+      ]
     },
     {
       "champion": 75,
@@ -6016,11 +6061,21 @@
     },
     {
       "champion": 79,
-      "template": "mage_burst"
+      "template": "mage_burst",
+      "core": [
+        "hextech_rocketbelt",
+        "zhonyas_hourglass",
+        "rabadons_deathcap"
+      ]
     },
     {
       "champion": 80,
-      "template": "bruiser_ad"
+      "template": "bruiser_ad",
+      "core": [
+        "eclipse",
+        "black_cleaver",
+        "death_dance"
+      ]
     },
     {
       "champion": 81,
@@ -6037,15 +6092,30 @@
     },
     {
       "champion": 83,
-      "template": "juggernaut"
+      "template": "juggernaut",
+      "core": [
+        "hullbreaker",
+        "trinity_force",
+        "steraks_gage"
+      ]
     },
     {
       "champion": 84,
-      "template": "ap_assassin"
+      "template": "ap_assassin",
+      "core": [
+        "hextech_rocketbelt",
+        "shadowflame",
+        "zhonyas_hourglass"
+      ]
     },
     {
       "champion": 85,
-      "template": "mage_burst"
+      "template": "mage_burst",
+      "core": [
+        "hextech_rocketbelt",
+        "zhonyas_hourglass",
+        "rabadons_deathcap"
+      ]
     },
     {
       "champion": 86,
@@ -6195,7 +6265,12 @@
     },
     {
       "champion": 133,
-      "template": "adc_crit"
+      "template": "adc_crit",
+      "core": [
+        "eclipse",
+        "collector",
+        "lord_dominiks_regards"
+      ]
     },
     {
       "champion": 134,
@@ -6207,7 +6282,12 @@
     },
     {
       "champion": 141,
-      "template": "bruiser_ad"
+      "template": "bruiser_ad",
+      "core": [
+        "black_cleaver",
+        "death_dance",
+        "steraks_gage"
+      ]
     },
     {
       "champion": 142,
@@ -6320,7 +6400,12 @@
     },
     {
       "champion": 236,
-      "template": "adc_crit"
+      "template": "adc_crit",
+      "core": [
+        "essence_reaver",
+        "navori_flickerblade",
+        "lord_dominiks_regards"
+      ]
     },
     {
       "champion": 238,
@@ -6332,7 +6417,12 @@
     },
     {
       "champion": 245,
-      "template": "ap_assassin"
+      "template": "ap_assassin",
+      "core": [
+        "hextech_rocketbelt",
+        "lich_bane",
+        "zhonyas_hourglass"
+      ]
     },
     {
       "champion": 246,
@@ -6344,7 +6434,12 @@
     },
     {
       "champion": 266,
-      "template": "bruiser_ad"
+      "template": "bruiser_ad",
+      "core": [
+        "eclipse",
+        "black_cleaver",
+        "death_dance"
+      ]
     },
     {
       "champion": 267,
@@ -6378,7 +6473,12 @@
     },
     {
       "champion": 420,
-      "template": "juggernaut"
+      "template": "juggernaut",
+      "core": [
+        "iceborn_gauntlet",
+        "black_cleaver",
+        "steraks_gage"
+      ]
     },
     {
       "champion": 421,
@@ -6415,7 +6515,12 @@
     },
     {
       "champion": 517,
-      "template": "mage_burst"
+      "template": "mage_burst",
+      "core": [
+        "hextech_rocketbelt",
+        "zhonyas_hourglass",
+        "rabadons_deathcap"
+      ]
     },
     {
       "champion": 518,
@@ -6431,7 +6536,12 @@
     },
     {
       "champion": 555,
-      "template": "ad_assassin"
+      "template": "ad_assassin",
+      "core": [
+        "umbral_glaive",
+        "youmuus_ghostblade",
+        "seryldas_grudge"
+      ]
     },
     {
       "champion": 711,

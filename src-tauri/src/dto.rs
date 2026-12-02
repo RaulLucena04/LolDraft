@@ -977,6 +977,8 @@ pub struct LoadoutDto {
     pub build_name: Option<String>,
     /// `template` o `rules`.
     pub build_source: &'static str,
+    /// `true` si el núcleo es específico del campeón.
+    pub custom_core: bool,
 }
 
 impl LoadoutDto {
@@ -1060,6 +1062,7 @@ impl LoadoutDto {
             enemy_confidence: recommendation.enemy_confidence,
             build_name: recommendation.build_name,
             build_source: recommendation.build_source.as_str(),
+            custom_core: recommendation.custom_core,
         }
     }
 }

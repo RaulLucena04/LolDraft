@@ -406,6 +406,14 @@ export function LoadoutPanel({
                 {loadout.buildName}
               </span>
             )}
+            {loadout?.customCore && (
+              <span
+                className="chip border-success/35 text-success"
+                title="El núcleo se ajusta al campeón, no solo a su familia de plantilla."
+              >
+                Núcleo propio
+              </span>
+            )}
             {loadout?.buildSource === "rules" && (
               <span className="chip border-line text-muted">
                 Reglas por función

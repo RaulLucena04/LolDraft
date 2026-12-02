@@ -579,6 +579,22 @@ fn jinx_buys_a_crit_core_in_order() {
 }
 
 #[test]
+fn champion_specific_cores_override_the_template_and_are_flagged() {
+    let tags = vec!["Mage".to_string(), "Assassin".to_string()];
+    let teemo = recommendation(17, "Teemo", Some(Role::Top), None, &tags, None);
+    assert_eq!(teemo.build_source, BuildSource::Template);
+    assert!(teemo.custom_core);
+    let core: Vec<&str> = teemo.core.iter().map(|item| item.id.as_str()).collect();
+    assert_eq!(
+        core,
+        vec!["liandrys_torment", "nashors_tooth", "rabadons_deathcap"]
+    );
+
+    let ashe = recommendation(22, "Ashe", Some(Role::Adc), None, &tags, None);
+    assert!(!ashe.custom_core);
+}
+
+#[test]
 fn curated_templates_cover_common_champions_with_their_own_items() {
     struct Case<'a> {
         key: u16,

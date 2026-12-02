@@ -662,6 +662,8 @@ export interface Loadout {
   buildName: string | null;
   /** `template` si hay plantilla curada, `rules` si se derivó por función. */
   buildSource: "template" | "rules";
+  /** `true` si el núcleo es específico del campeón. */
+  customCore: boolean;
 }
 
 /** Resultado de consultar el canal de actualizaciones. */

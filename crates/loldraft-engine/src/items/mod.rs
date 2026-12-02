@@ -22,7 +22,7 @@ use std::sync::OnceLock;
 /// Versión del esquema del documento del catálogo.
 pub const ITEM_CATALOG_SCHEMA: &str = "2";
 /// Versión del catálogo curado incluido en el binario.
-pub const ITEM_CATALOG_VERSION: &str = "2.1.0";
+pub const ITEM_CATALOG_VERSION: &str = "2.2.0";
 /// Versión de las reglas que puntúan objetos y runas.
 pub const LOADOUT_RULES_VERSION: &str = "2.0.0";
 
@@ -1061,6 +1061,9 @@ pub struct LoadoutRecommendation {
     /// Nombre de la plantilla curada aplicada, si existe.
     pub build_name: Option<String>,
     pub build_source: BuildSource,
+    /// `true` si el núcleo viene de un override del campeón y no de la
+    /// plantilla genérica.
+    pub custom_core: bool,
 }
 
 pub struct LoadoutRequest<'a> {
@@ -1098,6 +1101,7 @@ pub fn recommend_loadout(request: &LoadoutRequest<'_>) -> Result<LoadoutRecommen
         .or_else(|| request.profile.and_then(primary_role));
 
     let champion_build = request.catalog.champion_build(request.champion);
+    let custom_core = champion_build.is_some_and(|build| !build.core.is_empty());
     let template = champion_build.and_then(|build| request.catalog.template(&build.template));
     let build_source = if template.is_some() {
         BuildSource::Template
@@ -1334,6 +1338,7 @@ pub fn recommend_loadout(request: &LoadoutRequest<'_>) -> Result<LoadoutRecommen
         enemy_confidence: request.enemy.map(|enemy| enemy.confidence).unwrap_or(0.0),
         build_name,
         build_source,
+        custom_core,
     })
 }
 

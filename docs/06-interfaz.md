@@ -212,7 +212,9 @@ Estado .............. "Cliente conectado" / "cerrado" / "fuera de champ select"
   inicio, botas, núcleo (orden de compra) y situacionales; las runas muestran la página principal y
   alternativas con runa clave, ramas y fragmentos.
 - La base sale de una **plantilla curada por campeón** (inicio, botas, núcleo, situacionales y runas).
-  Si el campeón no tiene plantilla, se aplican **reglas por función** y se avisa. Las botas y los
+  Cuando el campeón tiene un **núcleo propio**, la interfaz lo marca como «Núcleo propio»; si no, usa
+  el núcleo de su familia. Si el campeón no tiene plantilla, se aplican **reglas por función** y se
+  avisa. Las botas y los
   situacionales se ajustan a las amenazas del rival (daño físico/mágico, CC duro, sustain, tanques,
   burst, poke, engage, movilidad…). Un objeto marcado como situacional no aparece si el rival no
   presenta la amenaza que contrarresta, y no se mezclan objetos de daño físico y mágico en campeones
