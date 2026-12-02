@@ -98,9 +98,10 @@ Inicio
 - Acción principal: **Empezar como Azul** o **Empezar como Rojo**; debajo, **Draft de SoloQ**.
 - Sesiones recientes con lado, progreso y fecha.
 - **Una sola tarjeta de datos, en lenguaje llano.** Muestra cuántos campeones hay, cuántos tienen
-  rol conocido y el estado ("Listo" / "Preparando datos"). Si faltan los datos de análisis, la app
-  los importa sola al arrancar porque el piloto viene empaquetado; si algo falla queda el botón
-  **Importar datos**. No se pide ninguna importación para jugar.
+  rol conocido, cuántos tienen perfil estratégico para análisis de composición y el estado ("Listo" /
+  "Preparando datos"). Si faltan los datos de análisis, la app los importa sola al arrancar porque el
+  piloto viene empaquetado; si algo falla queda el botón **Importar datos**. No se pide ninguna
+  importación para jugar.
 - Lo técnico vive en **Opciones avanzadas** (desplegable cerrado por defecto): actualizar el catálogo
   de Data Dragon, recargar el piloto inferido, importar un conjunto revisado por `loldraft-curate`,
   procedencia de identidad/roles/perfiles, última actualización y avisos de datos.

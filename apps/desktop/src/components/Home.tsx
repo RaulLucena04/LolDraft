@@ -288,6 +288,35 @@ export function Home({
               </div>
             </div>
 
+            {data.profileCount > 0 && (
+              <div className="mt-3">
+                <div className="flex items-center justify-between text-[11px] text-muted">
+                  <span>Análisis de composición</span>
+                  <span className="tabular">
+                    {data.profileCount} / {data.championCount}
+                  </span>
+                </div>
+                <div className="bar mt-1.5">
+                  <span
+                    className="bg-gold"
+                    style={{
+                      width: `${
+                        data.championCount > 0
+                          ? Math.round(
+                              (data.profileCount / data.championCount) * 100,
+                            )
+                          : 0
+                      }%`,
+                    }}
+                  />
+                </div>
+                <p className="mt-1.5 text-[10px] leading-relaxed text-muted/70">
+                  Los campeones sin perfil se muestran como pendientes; nunca se
+                  rellenan con datos inventados.
+                </p>
+              </div>
+            )}
+
             {dataReady ? (
               <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted">
                 <span className="mt-0.5 text-success" aria-hidden="true">
