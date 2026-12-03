@@ -212,7 +212,9 @@ Estado .............. "Cliente conectado" / "cerrado" / "fuera de champ select"
   inicio, botas, núcleo (orden de compra) y situacionales; las runas muestran la página principal y
   alternativas con runa clave, ramas y fragmentos.
 - La base sale de una **plantilla curada por campeón** (inicio, botas, núcleo, situacionales y runas).
-  Cuando el campeón tiene un **núcleo propio**, la interfaz lo marca como «Núcleo propio»; si no, usa
+  El **inicio se ajusta al rol real**: un campeón flexible jugado de support recibe Atlas mundial y uno
+  jugado de jungla recibe una mascota, en vez del inicio de su carril habitual. Cuando el campeón tiene
+  un **núcleo propio**, la interfaz lo marca como «Núcleo propio»; si no, usa
   el núcleo de su familia. Si el campeón no tiene plantilla, se aplican **reglas por función** y se
   avisa. Las botas y los
   situacionales se ajustan a las amenazas del rival (daño físico/mágico, CC duro, sustain, tanques,

@@ -4,7 +4,7 @@ Aplicación de escritorio para simular, analizar y asistir drafts competitivos d
 Núcleo en Rust, escritorio con Tauri v2 y UI en React + TypeScript + Tailwind CSS.
 
 > **Estado del repositorio:** fases 1–3 cerradas y fase 4 en curso, publicadas en
-> [Releases](https://github.com/RaulLucena04/LolDraft/releases/latest) (v0.1.14). El simulador de 20
+> [Releases](https://github.com/RaulLucena04/LolDraft/releases/latest) (v0.1.15). El simulador de 20
 > acciones, el análisis de composición y las recomendaciones de pick/ban explicables funcionan; el
 > modo SoloQ se sincroniza solo con el cliente de League of Legends, incluido tu propio pick. La
 > Fase 4 importa estadísticas observadas (CSV/JSON), conecta `power` a las recomendaciones con
@@ -62,7 +62,8 @@ puntuación. No habrá explicaciones generadas a posteriori ni un LLM inventando
   (id, parche, fuente, licencia y filas). Sin dataset, la señal se marca ausente.
 - **Objetos y runas por función:** dos paneles separados con iconos y nombres oficiales. Cada campeón
   parte de una plantilla curada (inicio, botas, núcleo, situacionales y runas) incluida en el binario;
-  si no existe, se aplican reglas por función. La build se ajusta a las amenazas del rival (daño
+  si no existe, se aplican reglas por función. El inicio se ajusta al rol real (Atlas mundial de support
+  o mascota de jungla) y la build se ajusta a las amenazas del rival (daño
   físico/mágico, CC, sustain, tanques…), exige coherencia de daño AD/AP y solo muestra objetos
   situacionales cuando el rival presenta la amenaza que contrarrestan. Explica cada sugerencia y
   etiqueta el encaje como plantilla/regla, nunca como winrate. No requiere importar JSON.

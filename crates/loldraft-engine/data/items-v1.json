@@ -1,6 +1,6 @@
 {
   "schema": "2",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "provenance": {
     "kind": "curated",
     "editor": "LolDraft",
@@ -68,7 +68,8 @@
       ],
       "roles": [
         "top",
-        "mid"
+        "mid",
+        "adc"
       ],
       "baseline": 0.75
     },
@@ -106,7 +107,8 @@
       ],
       "roles": [
         "top",
-        "mid"
+        "mid",
+        "adc"
       ],
       "baseline": 0.75
     },

@@ -22,7 +22,7 @@ use std::sync::OnceLock;
 /// Versión del esquema del documento del catálogo.
 pub const ITEM_CATALOG_SCHEMA: &str = "2";
 /// Versión del catálogo curado incluido en el binario.
-pub const ITEM_CATALOG_VERSION: &str = "2.2.0";
+pub const ITEM_CATALOG_VERSION: &str = "2.2.1";
 /// Versión de las reglas que puntúan objetos y runas.
 pub const LOADOUT_RULES_VERSION: &str = "2.0.0";
 
@@ -1110,7 +1110,7 @@ pub fn recommend_loadout(request: &LoadoutRequest<'_>) -> Result<LoadoutRecommen
     };
     let build_name = template.map(|template| template.name.clone());
 
-    let starter;
+    let mut starter;
     let boots;
     let core;
     let situational;
@@ -1125,6 +1125,21 @@ pub fn recommend_loadout(request: &LoadoutRequest<'_>) -> Result<LoadoutRecommen
             profile_source,
             role,
         );
+        // El inicio curado puede no existir para el rol real (un asesino
+        // jugado de support recibiría Doran). Si el objeto elegido no admite
+        // el rol, se busca un inicio del catálogo que sí lo admita.
+        if let Some(role) = role {
+            let allowed = starter.as_ref().is_some_and(|item| {
+                request
+                    .catalog
+                    .item(&item.id)
+                    .is_some_and(|entry| role_allows(&entry.roles, Some(role)))
+            });
+            if !allowed {
+                starter = starter_for_role(request, &affinity, &threats, profile_source, role)
+                    .or(starter);
+            }
+        }
         boots = best_ordered_item(
             &template.boots,
             request,
@@ -1411,6 +1426,39 @@ fn best_ordered_item_for_role(
         let rank = suggestion.score + 0.02 * (ids.len() as f32 - order) / ids.len() as f32;
         if best.as_ref().is_none_or(|(score, _)| rank > *score) {
             best = Some((rank, suggestion));
+        }
+    }
+    best.map(|(_, suggestion)| suggestion)
+}
+
+/// Elige el mejor inicio del catálogo que el rol real permite. Evita que un
+/// campeón flexible reciba el inicio de su carril cuando juega de support o
+/// jungla (Atlas mundial o mascota de jungla, respectivamente).
+fn starter_for_role(
+    request: &LoadoutRequest<'_>,
+    affinity: &Affinity,
+    threats: &[ThreatSignal],
+    profile_source: ProfileSource,
+    role: Role,
+) -> Option<ItemSuggestion> {
+    let mut best: Option<(f32, ItemSuggestion)> = None;
+    for entry in &request.catalog.items {
+        if entry.slot != ItemSlot::Starter
+            || !role_allows(&entry.roles, Some(role))
+            || !damage_compatible(entry, affinity)
+        {
+            continue;
+        }
+        let Some(suggestion) =
+            item_suggestion(entry, affinity, threats, profile_source, 0.0, false)
+        else {
+            continue;
+        };
+        if best
+            .as_ref()
+            .is_none_or(|(score, _)| suggestion.score > *score)
+        {
+            best = Some((suggestion.score, suggestion));
         }
     }
     best.map(|(_, suggestion)| suggestion)

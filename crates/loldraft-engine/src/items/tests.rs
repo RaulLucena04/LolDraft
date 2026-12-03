@@ -678,9 +678,69 @@ fn a_champion_played_off_role_keeps_its_curated_build() {
     let tags = vec!["Marksman".to_string(), "Support".to_string()];
     let ashe = recommendation(22, "Ashe", Some(Role::Support), None, &tags, None);
     assert_eq!(ashe.build_source, BuildSource::Template);
-    assert!(ashe.starter.is_some(), "Ashe support quedó sin inicio");
+    assert_eq!(
+        ashe.starter.as_ref().map(|item| item.id.as_str()),
+        Some("world_atlas")
+    );
     assert!(!ashe.core.is_empty(), "Ashe support quedó sin núcleo");
     assert!(!ashe.runes.is_empty(), "Ashe support quedó sin runas");
+}
+
+#[test]
+fn starter_follows_the_actual_role_for_flex_champions() {
+    // Pyke tiene plantilla de asesino, pero su rol real es support: debe
+    // recibir el inicio de support, no una Espada de Doran.
+    let pyke = recommendation(
+        555,
+        "Pyke",
+        Some(Role::Support),
+        None,
+        &["Support".to_string(), "Assassin".to_string()],
+        None,
+    );
+    assert_eq!(
+        pyke.starter.as_ref().map(|item| item.id.as_str()),
+        Some("world_atlas")
+    );
+
+    // Graves usa plantilla de tirador, pero juega de jungla: debe recibir una
+    // mascota de jungla en lugar del Arco de Doran.
+    let graves = recommendation(
+        104,
+        "Graves",
+        Some(Role::Jungle),
+        None,
+        &["Marksman".to_string()],
+        None,
+    );
+    let graves_starter = graves
+        .starter
+        .as_ref()
+        .map(|item| item.id.as_str())
+        .unwrap_or_default();
+    assert!(
+        [
+            "mosstomper_seedling",
+            "gustwalker_hatchling",
+            "scorchclaw_pup"
+        ]
+        .contains(&graves_starter),
+        "Graves jungla recibió {graves_starter}"
+    );
+
+    // Un mago jugado de ADC puede comprar Anillo de Doran.
+    let ziggs = recommendation(
+        115,
+        "Ziggs",
+        Some(Role::Adc),
+        None,
+        &["Mage".to_string()],
+        None,
+    );
+    assert_eq!(
+        ziggs.starter.as_ref().map(|item| item.id.as_str()),
+        Some("dorans_ring")
+    );
 }
 
 #[test]
