@@ -1,4 +1,4 @@
-name: Release
+﻿name: Release
 
 # Publica el instalador NSIS y latest.json en GitHub Releases.
 #
@@ -8,7 +8,7 @@ name: Release
 #   release o corregir sus assets.
 #
 # Las notas se leen de `.github/release-notes/<etiqueta>.md` si existe; si no,
-# se usa el texto pasado a mano o un mensaje genérico. La release local
+# se usa el texto pasado a mano o un mensaje genÃ©rico. La release local
 # (`npm run release`) sigue funcionando igual.
 
 on:
@@ -95,7 +95,7 @@ jobs:
             "--skip-build",
             "--github",
             "--repo", "${{ github.repository }}",
-            "--out", ".release-assets"
+            "--out", "release-assets"
           )
           if (Test-Path $notesFile) {
             node @common --notes-file $notesFile
@@ -104,19 +104,19 @@ jobs:
           }
 
       - name: Verify channel
-        run: node scripts/verify-channel.mjs .release-assets
+        run: node scripts/verify-channel.mjs release-assets
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: loldraft-release-${{ env.RELEASE_VERSION }}
-          path: .release-assets/
+          path: release-assets/
           if-no-files-found: error
 
       - name: Summary
         shell: pwsh
         run: |
-          $manifest = Get-Content ".release-assets/latest.json" -Raw | ConvertFrom-Json
+          $manifest = Get-Content "release-assets/latest.json" -Raw | ConvertFrom-Json
           @(
             "## LolDraft $($manifest.version)",
             "",
