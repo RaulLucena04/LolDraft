@@ -3,8 +3,11 @@
 Aplicación de escritorio para simular, analizar y asistir drafts competitivos de League of Legends.
 Núcleo en Rust, escritorio con Tauri v2 y UI en React + TypeScript + Tailwind CSS.
 
+[![CI](https://github.com/RaulLucena04/LolDraft/actions/workflows/ci.yml/badge.svg)](https://github.com/RaulLucena04/LolDraft/actions/workflows/ci.yml)
+[![Release](https://github.com/RaulLucena04/LolDraft/actions/workflows/release.yml/badge.svg)](https://github.com/RaulLucena04/LolDraft/actions/workflows/release.yml)
+
 > **Estado del repositorio:** fases 1–3 cerradas y fase 4 en curso, publicadas en
-> [Releases](https://github.com/RaulLucena04/LolDraft/releases/latest) (v0.1.15). El simulador de 20
+> la [última release](https://github.com/RaulLucena04/LolDraft/releases/latest). El simulador de 20
 > acciones, el análisis de composición y las recomendaciones de pick/ban explicables funcionan; el
 > modo SoloQ se sincroniza solo con el cliente de League of Legends, incluido tu propio pick. La
 > Fase 4 importa estadísticas observadas (CSV/JSON), conecta `power` a las recomendaciones con
