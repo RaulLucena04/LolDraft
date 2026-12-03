@@ -4,6 +4,9 @@
 //   npm run release -- --version 0.2.0
 //   npm run release -- --no-bump    recompila sin cambiar la versión
 //   npm run release -- --skip-build publica el último bundle ya compilado
+//   npm run release -- --bump-only  solo sincroniza la versión, sin compilar
+//                                   ni publicar (para etiquetar y dejar que CI
+//                                   compile y publique)
 //   npm run release -- --out "D:\\updates"   publica en otra carpeta
 //   npm run release -- --notes-file notas.md
 //   npm run release -- --github     además crea la release de GitHub con
@@ -39,6 +42,7 @@ function parseArgs(argv) {
     bump: true,
     build: true,
     github: false,
+    bumpOnly: false,
     repo: null,
     version: null,
     notes: null,
@@ -69,9 +73,11 @@ function parseArgs(argv) {
       options.build = false;
     } else if (arg === "--github") {
       options.github = true;
+    } else if (arg === "--bump-only") {
+      options.bumpOnly = true;
     } else if (arg === "--help" || arg === "-h") {
       console.log(
-        "Uso: npm run release -- [--version X.Y.Z] [--no-bump] [--skip-build] [--notes TEXTO] [--notes-file RUTA] [--out CARPETA] [--github] [--repo OWNER/NOMBRE]",
+        "Uso: npm run release -- [--version X.Y.Z] [--no-bump] [--skip-build] [--bump-only] [--notes TEXTO] [--notes-file RUTA] [--out CARPETA] [--github] [--repo OWNER/NOMBRE]",
       );
       process.exit(0);
     } else {
@@ -284,6 +290,13 @@ async function main() {
     await writeLockVersion(PACKAGE_LOCK, version);
   } else {
     console.log(`\nSe mantiene la versión ${version}`);
+  }
+
+  if (options.bumpOnly) {
+    console.log(
+      `\nVersión ${version} sincronizada. Haz commit, crea la etiqueta v${version} y empújala para publicar.`,
+    );
+    return;
   }
 
   if (options.build) {

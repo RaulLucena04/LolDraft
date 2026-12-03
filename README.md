@@ -178,14 +178,16 @@ El instalador **no está firmado**, así que SmartScreen puede pedir confirmaci�
 en otro equipo. Detalles, formato del manifiesto, publicación y límites en
 [11 — Instalación y actualizaciones](docs/11-instalacion-actualizaciones.md).
 
-También puedes publicar desde GitHub Actions: sube la versión en los manifiestos,
-crea la etiqueta y empújala. El workflow **Release** comprueba que la etiqueta
+También puedes publicar desde GitHub Actions. Prepara la versión, haz commit,
+crea la etiqueta y empújala; el workflow **Release** comprueba que la etiqueta
 coincide con todos los manifiestos, repite formato, clippy y pruebas, compila el
 instalador, genera y verifica `latest.json` y publica la release:
 
 ```powershell
+npm run release -- --bump-only --version 0.1.16
+git add -A; git commit -m "Prepara la versión 0.1.16"
 git tag v0.1.16
-git push origin v0.1.16
+git push origin main v0.1.16
 ```
 
 Las notas se leen de `.github/release-notes/v0.1.16.md` si existe; también se

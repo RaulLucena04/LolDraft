@@ -72,8 +72,9 @@ para la primera publicación.
 
 `.github/workflows/release.yml` publica una etiqueta ya preparada:
 
-1. Sube la versión en los manifiestos y haz commit.
-2. Crea y empuja la etiqueta: `git tag v0.1.16` y `git push origin v0.1.16`.
+1. Prepara la versión con `npm run release -- --bump-only --version 0.1.16`,
+   haz commit y crea la etiqueta.
+2. Empuja la etiqueta: `git push origin main v0.1.16`.
 3. El workflow comprueba que la etiqueta coincide con `package.json`,
    `apps/desktop/package.json`, `package-lock.json`, `src-tauri/tauri.conf.json`
    y `Cargo.toml`; repite formato, clippy y pruebas; compila el instalador;
