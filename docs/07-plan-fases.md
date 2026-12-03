@@ -85,6 +85,8 @@ Criterio de salida: revisión y aprobación del usuario. No se escribe código d
 
 - [x] Entorno MSVC, Node y toolchain documentados.
 - [x] Workspace, formato, clippy y CI de GitHub Actions.
+- [x] Publicación reproducible por etiqueta: workflow Release, comprobación de versión en todos
+      los manifiestos y verificación del `sha256` antes de publicar.
 - [x] Formato estándar de 20 acciones, validación y undo/redo.
 - [x] Asignación óptima de roles y override manual.
 - [x] Migraciones SQLite, semilla, sesiones y ajustes.

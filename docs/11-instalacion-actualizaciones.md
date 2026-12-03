@@ -68,6 +68,29 @@ Por defecto **nunca reutiliza la misma versión sin avisar**: si no indicas
 estrictamente más nuevas. `--no-bump` existe para reconstruir un instalador o
 para la primera publicación.
 
+### Publicación automática en CI
+
+`.github/workflows/release.yml` publica una etiqueta ya preparada:
+
+1. Sube la versión en los manifiestos y haz commit.
+2. Crea y empuja la etiqueta: `git tag v0.1.16` y `git push origin v0.1.16`.
+3. El workflow comprueba que la etiqueta coincide con `package.json`,
+   `apps/desktop/package.json`, `package-lock.json`, `src-tauri/tauri.conf.json`
+   y `Cargo.toml`; repite formato, clippy y pruebas; compila el instalador;
+   genera `latest.json`; verifica su `sha256`; y publica la release.
+
+Las notas se leen de `.github/release-notes/<etiqueta>.md` si existe. También se
+puede lanzar a mano desde **Actions → Release** indicando una etiqueta existente
+y unas notas opcionales. Para comprobar el canal antes de publicar:
+
+```powershell
+npm run release:check         # todos los manifiestos con la misma versión
+npm run release:verify        # latest.json + sha256 del canal local
+```
+
+El flujo local con `npm run release -- --github` sigue siendo válido; el
+workflow es la alternativa reproducible y sirve para republicar una release.
+
 ## 3. Actualización al arrancar
 
 Al abrir la app se consulta el canal **una vez, en segundo plano**. Si hay una

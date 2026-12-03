@@ -178,6 +178,20 @@ El instalador **no está firmado**, así que SmartScreen puede pedir confirmaci�
 en otro equipo. Detalles, formato del manifiesto, publicación y límites en
 [11 — Instalación y actualizaciones](docs/11-instalacion-actualizaciones.md).
 
+También puedes publicar desde GitHub Actions: sube la versión en los manifiestos,
+crea la etiqueta y empújala. El workflow **Release** comprueba que la etiqueta
+coincide con todos los manifiestos, repite formato, clippy y pruebas, compila el
+instalador, genera y verifica `latest.json` y publica la release:
+
+```powershell
+git tag v0.1.16
+git push origin v0.1.16
+```
+
+Las notas se leen de `.github/release-notes/v0.1.16.md` si existe; también se
+puede lanzar a mano desde **Actions → Release** indicando la etiqueta. El flujo
+local con `npm run release -- --github` sigue funcionando igual.
+
 Si `cargo` no está en el `PATH` del shell:
 
 ```powershell
@@ -191,9 +205,12 @@ cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 npm run build:ui
+npm run release:check    # versión sincronizada en todos los manifiestos
+npm run release:verify   # latest.json y sha256 del instalador local
 ```
 
-La CI de GitHub Actions ejecuta exactamente estas comprobaciones en Windows.
+La CI de GitHub Actions ejecuta estas comprobaciones en Windows; el workflow
+**Release** las repite al publicar y valida el canal antes de subirlo.
 
 ## Estructura
 

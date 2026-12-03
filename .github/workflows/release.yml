@@ -1,0 +1,126 @@
+name: Release
+
+# Publica el instalador NSIS y latest.json en GitHub Releases.
+#
+# - Al empujar una etiqueta `vX.Y.Z` se compila, se prueban los manifiestos y
+#   se publica la release de esa etiqueta.
+# - Manualmente, indica una etiqueta ya existente. Sirve para republicar una
+#   release o corregir sus assets.
+#
+# Las notas se leen de `.github/release-notes/<etiqueta>.md` si existe; si no,
+# se usa el texto pasado a mano o un mensaje genérico. La release local
+# (`npm run release`) sigue funcionando igual.
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Etiqueta existente a publicar (por ejemplo v0.1.15)"
+        required: true
+        type: string
+      notes:
+        description: "Notas de la release (opcional; se guardan en UTF-8)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RELEASE_VERSION: ${{ inputs.tag || github.ref_name }}
+      RELEASE_NOTES: ${{ inputs.notes }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Rust
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install UI dependencies
+        run: npm ci
+
+      - name: Verify version
+        run: node scripts/check-release-version.mjs "$env:RELEASE_VERSION"
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace
+
+      - name: Build installer
+        run: npm run app:build
+
+      - name: Prepare and publish release
+        shell: pwsh
+        run: |
+          $notesFile = ".github/release-notes/$env:RELEASE_VERSION.md"
+          if (-not (Test-Path $notesFile) -and $env:RELEASE_NOTES) {
+            $notesFile = Join-Path $env:RUNNER_TEMP "release-notes.md"
+            [System.IO.File]::WriteAllText(
+              $notesFile,
+              $env:RELEASE_NOTES,
+              [System.Text.UTF8Encoding]::new($false)
+            )
+          }
+          $common = @(
+            "scripts/release.mjs",
+            "--no-bump",
+            "--skip-build",
+            "--github",
+            "--repo", "${{ github.repository }}",
+            "--out", ".release-assets"
+          )
+          if (Test-Path $notesFile) {
+            node @common --notes-file $notesFile
+          } else {
+            node @common
+          }
+
+      - name: Verify channel
+        run: node scripts/verify-channel.mjs .release-assets
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: loldraft-release-${{ env.RELEASE_VERSION }}
+          path: .release-assets/
+          if-no-files-found: error
+
+      - name: Summary
+        shell: pwsh
+        run: |
+          $manifest = Get-Content ".release-assets/latest.json" -Raw | ConvertFrom-Json
+          @(
+            "## LolDraft $($manifest.version)",
+            "",
+            "- Instalador: ``$($manifest.installer)``",
+            "- SHA-256: ``$($manifest.sha256)``",
+            "- Release: https://github.com/${{ github.repository }}/releases/tag/$env:RELEASE_VERSION"
+          ) | Add-Content $env:GITHUB_STEP_SUMMARY
