@@ -177,8 +177,8 @@ export function Home({
                   ARAM: Caos
                 </span>
                 <span className="mt-1 block text-xs leading-relaxed text-muted">
-                  Elige tu campeón y los cinco rivales: objetos adaptados y
-                  aumentos priorizados. Sin runas.
+                  Detecta tu partida y rellena tu campeón y los cinco rivales:
+                  objetos adaptados y aumentos priorizados. Sin runas.
                 </span>
               </span>
               <span className="text-lg text-teal/70 transition group-hover:translate-x-0.5">
