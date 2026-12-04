@@ -2,9 +2,11 @@
 // Uso: node scripts/audit-item-catalog.mjs [--strict]
 //
 // Qué comprueba:
-//  1. Fallo: objetos del catálogo que ya no existen o no se pueden comprar y
-//     objetos cuyo nombre oficial en español cambió (el catálogo debe corregirse
-//     a mano; este script no reescribe datos curados).
+//  1. Fallo: objetos de la Grieta del catálogo que ya no existen o no se pueden
+//     comprar y objetos cuyo nombre oficial en español cambió (el catálogo debe
+//     corregirse a mano; este script no reescribe datos curados). Los objetos
+//     marcados `aram_only` se saltan la comprobación de tienda, pero no la del
+//     icono ni la del nombre.
 //  2. Fallo: iconos locales que faltan en `apps/desktop/public/items`.
 //  3. Aviso: objetos legendarios comprables en la Grieta que el catálogo aún
 //     no recoge. El catálogo es curado, no exhaustivo: la lista sirve para
@@ -58,7 +60,10 @@ for (const item of catalog.items) {
     problems.push(`${item.id}: el icono ${item.icon} no existe en los datos del parche`);
     continue;
   }
-  if (entry.inStore !== true || entry.displayInItemSets !== true || !(entry.priceTotal > 0)) {
+  if (
+    !item.aram_only &&
+    (entry.inStore !== true || entry.displayInItemSets !== true || !(entry.priceTotal > 0))
+  ) {
     problems.push(`${item.id}: «${official.name}» ya no se compra en la Grieta`);
   }
   if (official.name !== item.name) {
