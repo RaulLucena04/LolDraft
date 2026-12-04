@@ -1192,6 +1192,24 @@ impl AramLoadoutDto {
     }
 }
 
+/// Partida de ARAM detectada en la Live Client Data API.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AramLiveDto {
+    /// `true` si el modo es ARAM: Caos (`KIWI`) o ARAM normal.
+    pub aram: bool,
+    /// `true` solo para ARAM: Caos (`KIWI`).
+    pub mayhem: bool,
+    /// Modo interno que reporta el juego (`KIWI`, `ARAM`, ...).
+    pub game_mode: String,
+    pub map_number: u32,
+    pub game_time_seconds: u32,
+    pub own_champion: Option<ChampionRefDto>,
+    pub enemy_champions: Vec<ChampionRefDto>,
+    /// Nombres que el juego reporta y el catálogo local no reconoce.
+    pub unknown_champions: Vec<String>,
+}
+
 /// Resultado de consultar el canal de actualizaciones.
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]

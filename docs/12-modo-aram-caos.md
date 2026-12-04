@@ -16,6 +16,20 @@ campeón propio y la composición rival.
 - **Sin datos inventados:** no se promete una probabilidad de que un aumento
   salga; las ofertas de la partida son aleatorias.
 
+## Seguimiento en vivo
+
+Con una partida abierta, la app lee la **Live Client Data API** local
+(`https://127.0.0.1:2999/liveclientdata/allgamedata`) cada tres segundos y
+rellena tu campeón y los cinco rivales sola. Es el equivalente al draft en vivo
+de SoloQ, pero para lo que ya estás jugando.
+
+- Solo aplica la lectura cuando el modo es ARAM: Caos. La cola 2400 del cliente
+  y el modo interno `KIWI` identifican el modo; una partida de ARAM normal (cola
+  450) o de la Grieta no reemplaza la composición manual.
+- La lectura es de solo lectura: no envía acciones al juego.
+- Si el cliente está cerrado o no hay partida, se conserva lo elegido a mano.
+- «Seguimiento pausado» detiene las lecturas; «Actualizar» fuerza una.
+
 ## Procedencia de los datos
 
 | Dato | Fuente | Uso |

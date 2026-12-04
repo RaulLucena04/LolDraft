@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import type { AramAugment, AramLoadout, Champion, CommandError } from "../types";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { AramAugment, AramLive, AramLoadout, Champion, CommandError } from "../types";
 import { api } from "../api";
 import { ChampionAvatar } from "./ChampionAvatar";
 import { ItemCard } from "./LoadoutPanel";
@@ -13,6 +13,16 @@ interface AramScreenProps {
 }
 
 type Editing = { team: "own" } | { team: "enemy"; index: number };
+
+/** Cada cuánto se relee la partida en curso. */
+const SYNC_INTERVAL_MS = 3000;
+
+type Sync =
+  | { kind: "live"; mayhem: boolean; gameMode: string; seconds: number }
+  | { kind: "idle" }
+  | { kind: "other"; gameMode: string }
+  | { kind: "error"; message: string }
+  | { kind: "off" };
 
 const RARITY_LABEL: Record<AramAugment["rarity"], string> = {
   silver: "Plata",
@@ -41,6 +51,21 @@ function normalize(value: string): string {
 
 function filled(values: (number | null)[]): number[] {
   return values.filter((key): key is number => key !== null);
+}
+
+/** Coloca los rivales leídos en cinco huecos sin inventar campeones. */
+function padSlots(keys: number[], size: number): (number | null)[] {
+  const next: (number | null)[] = Array.from({ length: size }, () => null);
+  keys.slice(0, size).forEach((key, index) => {
+    next[index] = key;
+  });
+  return next;
+}
+
+function formatClock(seconds: number): string {
+  const safe = Math.max(0, Math.floor(seconds));
+  const minutes = Math.floor(safe / 60);
+  return `${minutes}:${String(safe % 60).padStart(2, "0")}`;
 }
 
 function errorMessage(error: unknown): string {
@@ -163,7 +188,12 @@ export function AramScreen({
   const [result, setResult] = useState<AramLoadout | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [autoSync, setAutoSync] = useState(true);
+  const [sync, setSync] = useState<Sync>({ kind: "idle" });
+  const [refreshing, setRefreshing] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
   const requestSeq = useRef(0);
+  const lastPayload = useRef("");
 
   const byKey = useMemo(() => {
     const map = new Map<number, Champion>();
@@ -211,6 +241,89 @@ export function AramScreen({
     };
   }, [ownPick, enemyKeys]);
 
+  /** Vuelca una lectura de la partida sin inventar huecos ni campeones. */
+  const applyLive = useCallback((live: AramLive) => {
+    if (live.ownChampion) setOwnPick(live.ownChampion.key);
+    setEnemies(padSlots(live.enemyChampions.map((champion) => champion.key), 5));
+  }, []);
+
+  /** Una lectura de la Live Client Data API; solo aplica si el estado cambió. */
+  const readLive = useCallback(
+    async (announce: boolean) => {
+      try {
+        const live = await api.aramLive();
+        if (!live.mayhem) {
+          lastPayload.current = "";
+          setSync({ kind: "other", gameMode: live.gameMode });
+          return;
+        }
+        const key = JSON.stringify({
+          aram: live.aram,
+          mode: live.gameMode,
+          own: live.ownChampion?.key ?? null,
+          enemies: live.enemyChampions.map((champion) => champion.key),
+        });
+        if (key !== lastPayload.current) {
+          lastPayload.current = key;
+          applyLive(live);
+          if (announce) {
+            setNotice(
+              live.unknownChampions.length > 0
+                ? `Partida leída: tu campeón y ${live.enemyChampions.length} rivales. ${live.unknownChampions.length} nombre(s) del juego no están en el catálogo y se omitieron.`
+                : `Partida leída: tu campeón y ${live.enemyChampions.length} rivales. Objetos y aumentos actualizados.`,
+            );
+          }
+        }
+        setSync({
+          kind: "live",
+          mayhem: live.mayhem,
+          gameMode: live.gameMode,
+          seconds: live.gameTimeSeconds,
+        });
+      } catch (caught) {
+        lastPayload.current = "";
+        const code = (caught as CommandError).code;
+        if (code === "aram_not_in_game") {
+          setSync({ kind: "idle" });
+        } else if (code === "aram_live_unreachable") {
+          setSync({ kind: "idle" });
+        } else {
+          setSync({ kind: "error", message: errorMessage(caught) });
+        }
+      }
+    },
+    [applyLive],
+  );
+
+  // Seguimiento continuo: mientras la pantalla está abierta se relee la
+  // partida cada tres segundos. Un fallo nunca borra la composición manual.
+  useEffect(() => {
+    if (!autoSync) {
+      setSync({ kind: "off" });
+      return;
+    }
+    let cancelled = false;
+    let timer: number | undefined;
+    const tick = async () => {
+      await readLive(false);
+      if (!cancelled) timer = window.setTimeout(tick, SYNC_INTERVAL_MS);
+    };
+    void tick();
+    return () => {
+      cancelled = true;
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
+  }, [autoSync, readLive]);
+
+  const refreshNow = async () => {
+    setRefreshing(true);
+    try {
+      await readLive(true);
+    } finally {
+      setRefreshing(false);
+    }
+  };
+
   const setSlotChampion = (target: Editing, key: number | null) => {
     if (target.team === "own") {
       setOwnPick(key);
@@ -244,6 +357,9 @@ export function AramScreen({
     setError(null);
     setEditing(null);
     setQuery("");
+    setNotice(null);
+    // Si sigues en partida, la siguiente lectura vuelve a rellenar la composición.
+    lastPayload.current = "";
   };
 
   const renderSlot = (
@@ -360,16 +476,71 @@ export function AramScreen({
           <span className="chip border-line text-muted" title="En este modo las runas están desactivadas">
             Sin runas
           </span>
+          <button
+            type="button"
+            onClick={() => setAutoSync((value) => !value)}
+            aria-pressed={autoSync}
+            className={`px-3 py-1.5 text-xs ${autoSync ? "btn-ghost border-success/40 text-success" : "btn-ghost"}`}
+            title="Lee tu partida de ARAM cada tres segundos (solo lectura)"
+          >
+            {autoSync ? "● Siguiendo partida" : "○ Seguimiento pausado"}
+          </button>
+          <button
+            type="button"
+            onClick={() => void refreshNow()}
+            disabled={refreshing}
+            className="btn-ghost px-3 py-1.5 text-xs"
+            title="Leer la partida ahora mismo"
+          >
+            {refreshing ? "Leyendo…" : "Actualizar"}
+          </button>
           <button type="button" onClick={clearAll} className="btn-ghost px-3 py-1.5 text-xs">
             Limpiar
           </button>
         </div>
       </header>
 
+      <p
+        className={`mt-2 flex items-center gap-1.5 text-[11px] ${
+          sync.kind === "live"
+            ? "text-success"
+            : sync.kind === "other" || sync.kind === "error"
+              ? "text-warning"
+              : "text-muted"
+        }`}
+      >
+        <span
+          aria-hidden="true"
+          className={`h-1.5 w-1.5 rounded-full ${
+            sync.kind === "live"
+              ? "bg-success"
+              : sync.kind === "other" || sync.kind === "error"
+                ? "bg-warning"
+                : "bg-muted/60"
+          }`}
+        />
+        {sync.kind === "live"
+          ? `${sync.mayhem ? "ARAM: Caos" : "ARAM"} detectado · ${formatClock(sync.seconds)} · tu campeón y los rivales se actualizan solos.`
+          : sync.kind === "other"
+            ? `Partida detectada en modo ${sync.gameMode || "desconocido"}: no es ARAM: Caos. La composición no se toca.`
+            : sync.kind === "off"
+              ? "Seguimiento pausado: rellena la composición a mano."
+              : sync.kind === "error"
+                ? sync.message
+                : "Buscando una partida de ARAM en curso… Si no estás jugando, elige tu campeón a mano."}
+      </p>
+
+      {notice && (
+        <p className="mt-2 rounded-md border border-line bg-surface2/60 px-3 py-2 text-[11px] text-muted">
+          {notice}
+        </p>
+      )}
+
       <p className="mt-2 text-[11px] leading-relaxed text-muted">
-        Elige tu campeón y hasta cinco rivales. La lista de aumentos es una
-        prioridad de encaje para tu campeón y su composición, no una promesa de
-        que vayan a salir.
+        Con una partida abierta, ARAM: Caos lee tu campeón y los cinco rivales.
+        También puedes elegirlos a mano. La lista de aumentos es una prioridad de
+        encaje para tu campeón y su composición, no una promesa de que vayan a
+        salir.
       </p>
 
       <main className="mt-4 grid flex-1 grid-cols-1 gap-4 xl:grid-cols-12">

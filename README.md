@@ -70,12 +70,13 @@ puntuación. No habrá explicaciones generadas a posteriori ni un LLM inventando
   físico/mágico, CC, sustain, tanques…), exige coherencia de daño AD/AP y solo muestra objetos
   situacionales cuando el rival presenta la amenaza que contrarrestan. Explica cada sugerencia y
   etiqueta el encaje como plantilla/regla, nunca como winrate. No requiere importar JSON.
-- **ARAM: Caos:** pantalla propia para elegir tu campeón y los cinco rivales. Recomienda objetos
-  adaptados (inicio de Guardián, sin objetos de carril/jungla/support) y una lista priorizada de
-  aumentos según el campeón y la composición. Las runas no aparecen porque en este modo están
-  desactivadas. El catálogo de aumentos viene de CommunityDragon (nombre, rareza, etiquetas e icono);
-  solo los que tienen función curada se puntúan, y la lista se presenta como prioridad de encaje, no
-  como probabilidad de que salgan.
+- **ARAM: Caos:** pantalla propia que, con una partida abierta, lee tu campeón y los cinco rivales de la
+  Live Client Data API y los mantiene sincronizados como el draft de SoloQ. También permite elegirlos a
+  mano. Recomienda objetos adaptados (inicio de Guardián, sin objetos de carril/jungla/support) y una
+  lista priorizada de aumentos según el campeón y la composición. Las runas no aparecen porque en este
+  modo están desactivadas. El catálogo de aumentos viene de CommunityDragon (nombre, rareza, etiquetas e
+  icono); solo los que tienen función curada se puntúan, y la lista se presenta como prioridad de
+  encaje, no como probabilidad de que salgan.
 - **CounterStats:** los rivales leídos enlazan a su página pública de CounterStats. La app no copia ni
   redistribuye esas estadísticas; abre la fuente externa para quien quiera consultar el enfrentamiento.
 - **Builds importadas (opcional):** dataset JSON por campeón, rol y cola para quien quiera una build
@@ -249,7 +250,7 @@ La CI de GitHub Actions ejecuta estas comprobaciones en Windows; el workflow
 `draft_undo`, `draft_redo`, `draft_set_role`, `draft_list`, `draft_load`, `draft_delete`,
 `profiles_list`, `profiles_import_pilot`, `profiles_import_proposal`, `profiles_import_set`,
 `profiles_activate`, `profile_champion`, `analysis_current`, `recommendations_current`,
-`soloq_recommend`, `loadout_recommend`, `aram_recommend`, `lcu_champ_select`, `stats_list`,
+`soloq_recommend`, `loadout_recommend`, `aram_recommend`, `aram_live`, `lcu_champ_select`, `stats_list`,
 `stats_import_json`,
 `stats_import_csv`, `stats_activate`, `stats_delete`, `builds_list`, `builds_import_json`,
 `builds_activate`, `builds_delete`, `builds_for`, `settings_get`, `settings_update`, `update_check`,

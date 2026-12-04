@@ -1,14 +1,15 @@
 use crate::dto::{
-    AdvantageDto, AramLoadoutDto, AssignmentDto, BanContributionDto, BanRecommendationDto,
-    BootstrapDto, BuildDatasetDto, BuildLookupDto, BuildsProvenanceDto, ChampionBuildDto,
-    ChampionDto, ChampionProfileContextDto, ChampionProfileDto, ChampionRefDto, ContributionDto,
-    CoverageDto, DamageProfileDto, DataStatusDto, DraftAnalysisDto, DraftStepViewDto, DraftViewDto,
-    FormatDto, LaneMatchupDto, LoadoutDto, NeedDto, NextStepDto, PickViewDto, ProfileDamageDto,
-    ProfileProvenanceDto, ProfileRatingDto, ProfileRoleDto, ProfileSetDto, ReasonDto,
-    RecommendationDto, RecommendationSetDto, RiskContributionDto, SessionSummaryDto, SignalDto,
-    SoloqDraftInput, SoloqImportDto, StatsCsvMetaDto, StatsDatasetDto, StatsDiscardedRowDto,
-    StatsImportDto, StatsProvenanceDto, SynergyChampionDto, SynergyDto, TeamAnalysisDto,
-    TeamMatchupDto, TeamViewDto, TeamsDto, UpdateCheckDto, UpdateInstallDto, WinConditionDto,
+    AdvantageDto, AramLiveDto, AramLoadoutDto, AssignmentDto, BanContributionDto,
+    BanRecommendationDto, BootstrapDto, BuildDatasetDto, BuildLookupDto, BuildsProvenanceDto,
+    ChampionBuildDto, ChampionDto, ChampionProfileContextDto, ChampionProfileDto, ChampionRefDto,
+    ContributionDto, CoverageDto, DamageProfileDto, DataStatusDto, DraftAnalysisDto,
+    DraftStepViewDto, DraftViewDto, FormatDto, LaneMatchupDto, LoadoutDto, NeedDto, NextStepDto,
+    PickViewDto, ProfileDamageDto, ProfileProvenanceDto, ProfileRatingDto, ProfileRoleDto,
+    ProfileSetDto, ReasonDto, RecommendationDto, RecommendationSetDto, RiskContributionDto,
+    SessionSummaryDto, SignalDto, SoloqDraftInput, SoloqImportDto, StatsCsvMetaDto,
+    StatsDatasetDto, StatsDiscardedRowDto, StatsImportDto, StatsProvenanceDto, SynergyChampionDto,
+    SynergyDto, TeamAnalysisDto, TeamMatchupDto, TeamViewDto, TeamsDto, UpdateCheckDto,
+    UpdateInstallDto, WinConditionDto,
 };
 use crate::error::CommandError;
 use crate::state::{new_session_id, summary_from_record, ActiveSession, AppState};
@@ -585,6 +586,140 @@ pub fn aram_recommend(
         })?;
 
     Ok(AramLoadoutDto::new(recommendation, item_catalog))
+}
+
+/// Compara nombres de campeón sin espacios, puntos, apóstrofos ni mayúsculas.
+fn normalize_live_name(value: &str) -> String {
+    value
+        .chars()
+        .filter(|character| character.is_alphanumeric())
+        .collect::<String>()
+        .to_lowercase()
+}
+
+/// Busca un campeón del catálogo por el nombre visible o interno del juego.
+fn champion_key_from_live_name(catalog: &ChampionCatalog, name: &str) -> Option<ChampionKey> {
+    let trimmed = name.trim();
+    if trimmed.is_empty() {
+        return None;
+    }
+    let mut candidates = vec![normalize_live_name(trimmed)];
+    if let Some(raw) = trimmed.strip_prefix("game_character_displayname_") {
+        candidates.push(normalize_live_name(raw));
+    }
+    if let Some((_, raw)) = trimmed.rsplit_once('_') {
+        candidates.push(normalize_live_name(raw));
+    }
+    catalog
+        .iter()
+        .find(|champion| {
+            let slug = normalize_live_name(&champion.slug);
+            let display = normalize_live_name(&champion.name);
+            candidates
+                .iter()
+                .any(|candidate| candidate == &slug || candidate == &display)
+        })
+        .map(|champion| champion.key)
+}
+
+fn live_player_key(
+    catalog: &ChampionCatalog,
+    player: &loldraft_sources::LivePlayer,
+) -> Option<ChampionKey> {
+    champion_key_from_live_name(catalog, &player.champion_name)
+        .or_else(|| champion_key_from_live_name(catalog, &player.raw_champion_name))
+}
+
+/// Sigue la partida en curso con la Live Client Data API.
+///
+/// Riot llama `KIWI` a ARAM: Caos. El juego conoce a los diez jugadores durante
+/// la partida, así que esta lectura rellena tu campeón y los cinco rivales sin
+/// pedir nada a mano. Fuera de partida devuelve `aram_not_in_game`.
+#[tauri::command]
+pub async fn aram_live(state: State<'_, AppState>) -> Result<AramLiveDto, CommandError> {
+    let game = loldraft_sources::LiveClient::new()
+        .all_game_data()
+        .await
+        .map_err(|error| match error {
+            loldraft_sources::LiveError::NotInGame => CommandError::new(
+                "aram_not_in_game",
+                "No hay una partida en curso. Abre ARAM: Caos o rellena la composición a mano.",
+            ),
+            loldraft_sources::LiveError::Http(status) => CommandError::new(
+                "aram_live_unreachable",
+                format!("La partida respondió con estado {status}."),
+            ),
+            other => CommandError::new(
+                "aram_live_unreachable",
+                format!("No se pudo leer la partida en curso: {other}"),
+            ),
+        })?;
+
+    // La cola 2400 es ARAM: Caos. El modo interno suele ser `KIWI`, pero la
+    // cola del cliente desambigua ARAM normal (450) de Caos (2400).
+    let mayhem_queue = match loldraft_sources::LcuClient::connect() {
+        Ok(client) => {
+            client.gameflow_queue_id().await.ok().flatten()
+                == Some(loldraft_sources::MAYHEM_QUEUE_ID)
+        }
+        Err(_) => false,
+    };
+    let mayhem = game.is_mayhem() || mayhem_queue;
+    let aram = game.is_aram() || mayhem;
+
+    let catalog = state
+        .catalog
+        .read()
+        .map_err(|_| CommandError::internal("el catálogo está bloqueado"))?;
+
+    let own_champion = game
+        .own_champion
+        .as_deref()
+        .and_then(|name| champion_key_from_live_name(&catalog, name))
+        .and_then(|key| catalog.get(key))
+        .map(ChampionRefDto::from);
+
+    let mut unknown_champions = Vec::new();
+    let mut enemy_champions = Vec::with_capacity(game.enemies.len());
+    for enemy in &game.enemies {
+        match live_player_key(&catalog, enemy) {
+            Some(key) => {
+                if let Some(champion) = catalog.get(key) {
+                    if enemy_champions
+                        .iter()
+                        .all(|existing: &ChampionRefDto| existing.key != key.0)
+                    {
+                        enemy_champions.push(ChampionRefDto::from(champion));
+                    }
+                }
+            }
+            None => {
+                let name = if enemy.champion_name.trim().is_empty() {
+                    enemy.raw_champion_name.clone()
+                } else {
+                    enemy.champion_name.clone()
+                };
+                if !name.trim().is_empty() && !unknown_champions.contains(&name) {
+                    unknown_champions.push(name);
+                }
+            }
+        }
+    }
+
+    if let Some(own) = &own_champion {
+        enemy_champions.retain(|enemy| enemy.key != own.key);
+    }
+
+    Ok(AramLiveDto {
+        aram,
+        mayhem,
+        game_mode: game.game_mode,
+        map_number: game.map_number,
+        game_time_seconds: game.game_time_seconds,
+        own_champion,
+        enemy_champions,
+        unknown_champions,
+    })
 }
 
 #[tauri::command]
@@ -2645,5 +2780,33 @@ mod tests {
         ] {
             assert!(validate_external_url(url).is_err(), "{url}");
         }
+    }
+
+    #[test]
+    fn live_names_resolve_to_catalog_champions() {
+        let catalog = catalog();
+
+        assert_eq!(
+            champion_key_from_live_name(&catalog, "MonkeyKing"),
+            Some(ChampionKey(62))
+        );
+        assert_eq!(
+            champion_key_from_live_name(&catalog, "Dr. Mundo"),
+            Some(ChampionKey(36))
+        );
+        assert_eq!(
+            champion_key_from_live_name(&catalog, "game_character_displayname_Nunu"),
+            Some(ChampionKey(20))
+        );
+        // Los apóstrofos y espacios no deben romper la búsqueda.
+        assert_eq!(
+            champion_key_from_live_name(&catalog, "Kai'Sa"),
+            Some(ChampionKey(145))
+        );
+        assert_eq!(champion_key_from_live_name(&catalog, "   "), None);
+        assert_eq!(
+            champion_key_from_live_name(&catalog, "Campeón Inventado"),
+            None
+        );
     }
 }

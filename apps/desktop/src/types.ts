@@ -685,8 +685,7 @@ export interface AramAugment {
 }
 
 /** Objetos y aumentos recomendados para ARAM: Caos. */
-export interface AramLoadout {
-  champion: number;
+export interface AramLoadout {  champion: number;
   championName: string;
   starter: LoadoutItem | null;
   boots: LoadoutItem | null;
@@ -706,6 +705,18 @@ export interface AramLoadout {
   augmentCurated: number;
   enemyPicks: number;
   enemyConfidence: number;
+}
+
+/** Partida de ARAM detectada en la Live Client Data API. */
+export interface AramLive {
+  aram: boolean;
+  mayhem: boolean;
+  gameMode: string;
+  mapNumber: number;
+  gameTimeSeconds: number;
+  ownChampion: ChampionRef | null;
+  enemyChampions: ChampionRef[];
+  unknownChampions: string[];
 }
 
 /** Resultado de consultar el canal de actualizaciones. */

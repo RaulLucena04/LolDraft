@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import type {
+  AramLive,
   AramLoadout,
   Bootstrap,
   BuildDataset,
@@ -97,6 +98,7 @@ export const api = {
     call<Loadout>("loadout_recommend", { champion, role, enemyPicks }),
   aramRecommend: (champion: number, enemyPicks: number[]) =>
     call<AramLoadout>("aram_recommend", { champion, enemyPicks }),
+  aramLive: () => call<AramLive>("aram_live"),
   championProfile: (championKey: number) =>
     call<ChampionProfileDetail>("profile_champion", { championKey }),
   settingGet: (key: string) => call<unknown | null>("settings_get", { key }),

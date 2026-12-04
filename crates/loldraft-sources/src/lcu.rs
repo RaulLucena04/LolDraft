@@ -130,6 +130,37 @@ impl LcuClient {
         Self::new(parse_lockfile(&text)?)
     }
 
+    /// Lee el id de la cola de la sesión actual (champ select o partida).
+    ///
+    /// Devuelve `None` si el cliente está abierto pero no hay sesión de juego.
+    pub async fn gameflow_queue_id(&self) -> Result<Option<u64>, LcuError> {
+        let url = format!(
+            "https://127.0.0.1:{}/lol-gameflow/v1/session",
+            self.credentials.port
+        );
+        let response = self
+            .http
+            .get(url)
+            .basic_auth("riot", Some(&self.credentials.password))
+            .send()
+            .await
+            .map_err(|error| LcuError::Transport(error.to_string()))?;
+
+        let status = response.status();
+        if status == reqwest::StatusCode::NOT_FOUND {
+            return Ok(None);
+        }
+        if !status.is_success() {
+            return Err(LcuError::Http(status.as_u16()));
+        }
+
+        let body: serde_json::Value = response
+            .json()
+            .await
+            .map_err(|error| LcuError::Transport(error.to_string()))?;
+        Ok(queue_id_from_gameflow(&body))
+    }
+
     pub async fn champ_select(&self) -> Result<ChampSelectDraft, LcuError> {
         let url = format!(
             "https://127.0.0.1:{}/lol-champ-select/v1/session",
@@ -157,6 +188,16 @@ impl LcuClient {
             .map_err(|error| LcuError::Transport(error.to_string()))?;
         draft_from_session(&body)
     }
+}
+
+/// Extrae el id de cola de `/lol-gameflow/v1/session`.
+///
+/// Devuelve `None` si la sesión no expone una cola (por ejemplo, fuera de
+/// partida o en una pantalla sin cola asociada).
+pub fn queue_id_from_gameflow(session: &serde_json::Value) -> Option<u64> {
+    session
+        .pointer("/gameData/queue/id")
+        .and_then(serde_json::Value::as_u64)
 }
 
 /// Traduce el JSON de `/lol-champ-select/v1/session` al estado que usa la app.
@@ -396,6 +437,23 @@ pub fn role_from_position(position: &str) -> Option<Role> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn gameflow_reads_the_queue_id_and_tolerates_missing_data() {
+        let mayhem = serde_json::json!({
+            "gameData": {"queue": {"id": 2400, "type": "KIWI"}}
+        });
+        assert_eq!(queue_id_from_gameflow(&mayhem), Some(2400));
+
+        let aram = serde_json::json!({"gameData": {"queue": {"id": 450}}});
+        assert_eq!(queue_id_from_gameflow(&aram), Some(450));
+
+        assert_eq!(queue_id_from_gameflow(&serde_json::json!({})), None);
+        assert_eq!(
+            queue_id_from_gameflow(&serde_json::json!({"gameData": {}})),
+            None
+        );
+    }
 
     fn session_fixture() -> serde_json::Value {
         serde_json::json!({
