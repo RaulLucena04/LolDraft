@@ -1,6 +1,6 @@
 {
   "schema": "2",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "provenance": {
     "kind": "curated",
     "editor": "LolDraft",
@@ -4328,6 +4328,256 @@
         "support"
       ],
       "baseline": 0.76
+    },
+    {
+      "id": "guardian_horn",
+      "name": "Cuerno del guardián",
+      "icon": 2051,
+      "category": "defense",
+      "slot": "starter",
+      "situational_only": false,
+      "function": "Inicio de ARAM para quien recibe el foco: vida, regeneración y bloqueo de daño de campeones.",
+      "fit": [
+        {
+          "tag": "tank",
+          "weight": 0.9
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.8
+        },
+        {
+          "tag": "durability",
+          "weight": 0.8
+        },
+        {
+          "tag": "bruiser",
+          "weight": 0.5
+        },
+        {
+          "tag": "sustain",
+          "weight": 0.4
+        }
+      ],
+      "counters": [
+        {
+          "threat": "burst",
+          "weight": 0.5
+        },
+        {
+          "threat": "poke",
+          "weight": 0.4
+        }
+      ],
+      "roles": [],
+      "baseline": 0.8,
+      "aram_only": true
+    },
+    {
+      "id": "guardian_orb",
+      "name": "Orbe del guardián",
+      "icon": 3112,
+      "category": "damage",
+      "slot": "starter",
+      "situational_only": false,
+      "function": "Inicio de ARAM para magos: poder de habilidad, vida y maná para sostener el intercambio.",
+      "fit": [
+        {
+          "tag": "mage",
+          "weight": 1
+        },
+        {
+          "tag": "ap",
+          "weight": 0.9
+        },
+        {
+          "tag": "mana",
+          "weight": 0.6
+        },
+        {
+          "tag": "poke",
+          "weight": 0.5
+        },
+        {
+          "tag": "late_game",
+          "weight": 0.4
+        }
+      ],
+      "counters": [],
+      "roles": [],
+      "baseline": 0.8,
+      "aram_only": true
+    },
+    {
+      "id": "guardian_blade",
+      "name": "Espada del guardián",
+      "icon": 3177,
+      "category": "damage",
+      "slot": "starter",
+      "situational_only": false,
+      "function": "Inicio de ARAM para campeones de daño físico: ataque, vida y velocidad de habilidades.",
+      "fit": [
+        {
+          "tag": "ad",
+          "weight": 0.9
+        },
+        {
+          "tag": "bruiser",
+          "weight": 0.7
+        },
+        {
+          "tag": "assassin",
+          "weight": 0.6
+        },
+        {
+          "tag": "dps",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "roles": [],
+      "baseline": 0.8,
+      "aram_only": true
+    },
+    {
+      "id": "guardian_hammer",
+      "name": "Martillo del guardián",
+      "icon": 3184,
+      "category": "damage",
+      "slot": "starter",
+      "situational_only": false,
+      "function": "Inicio de ARAM para duelistas: ataque, vida y robo de vida para aguantar el intercambio.",
+      "fit": [
+        {
+          "tag": "ad",
+          "weight": 0.9
+        },
+        {
+          "tag": "bruiser",
+          "weight": 0.7
+        },
+        {
+          "tag": "sustain",
+          "weight": 0.6
+        },
+        {
+          "tag": "auto_attack",
+          "weight": 0.5
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.4
+        }
+      ],
+      "counters": [],
+      "roles": [],
+      "baseline": 0.8,
+      "aram_only": true
+    },
+    {
+      "id": "atmas_reckoning",
+      "name": "Juicio de Atma",
+      "icon": 3039,
+      "category": "defense",
+      "slot": "item",
+      "situational_only": false,
+      "function": "Vida y crítico para campeones resistentes: convierte la vida adicional en probabilidad de crítico.",
+      "fit": [
+        {
+          "tag": "tank",
+          "weight": 0.7
+        },
+        {
+          "tag": "bruiser",
+          "weight": 0.7
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.6
+        },
+        {
+          "tag": "crit",
+          "weight": 0.5
+        },
+        {
+          "tag": "durability",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "roles": [],
+      "baseline": 0.7,
+      "aram_only": true
+    },
+    {
+      "id": "rite_of_ruin",
+      "name": "Rito de la ruina",
+      "icon": 123430,
+      "category": "damage",
+      "slot": "item",
+      "situational_only": false,
+      "function": "Poder de habilidad y crítico: los hechizos pueden escudar a un aliado según tu probabilidad de crítico.",
+      "fit": [
+        {
+          "tag": "ap",
+          "weight": 0.8
+        },
+        {
+          "tag": "mage",
+          "weight": 0.7
+        },
+        {
+          "tag": "crit",
+          "weight": 0.7
+        },
+        {
+          "tag": "burst",
+          "weight": 0.5
+        },
+        {
+          "tag": "utility",
+          "weight": 0.4
+        }
+      ],
+      "counters": [],
+      "roles": [],
+      "baseline": 0.7,
+      "aram_only": true
+    },
+    {
+      "id": "sword_of_blossoming_dawn",
+      "name": "Espada del amanecer floreciente",
+      "icon": 124011,
+      "category": "utility",
+      "slot": "item",
+      "situational_only": false,
+      "function": "Poder de curación y escudos con vida: al golpear cura al aliado más herido cercano.",
+      "fit": [
+        {
+          "tag": "enchanter",
+          "weight": 0.9
+        },
+        {
+          "tag": "heal_shield",
+          "weight": 0.9
+        },
+        {
+          "tag": "support",
+          "weight": 0.7
+        },
+        {
+          "tag": "on_hit",
+          "weight": 0.5
+        },
+        {
+          "tag": "auto_attack",
+          "weight": 0.4
+        }
+      ],
+      "counters": [],
+      "roles": [],
+      "baseline": 0.7,
+      "aram_only": true
     }
   ],
   "rune_pages": [

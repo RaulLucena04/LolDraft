@@ -1,0 +1,59 @@
+# 12 — Modo ARAM: Caos
+
+ARAM: Caos (Mayhem) es un modo sin runas y sin carriles. La app adapta la
+recomendación de objetos y añade una lista de aumentos priorizados por el
+campeón propio y la composición rival.
+
+## Alcance
+
+- Se elige **un campeón propio** y hasta **cinco rivales**. No hay bando, turnos
+  ni baneos.
+- **Objetos:** inicio limitado a los Guardianes (Cuerno, Orbe, Espada y Martillo),
+  botas, núcleo y situacionales. Quedan excluidos los inicios de carril, jungla
+  y support.
+- **Aumentos:** lista ordenada por encaje. No hay runas: en ARAM: Caos están
+  desactivadas.
+- **Sin datos inventados:** no se promete una probabilidad de que un aumento
+  salga; las ofertas de la partida son aleatorias.
+
+## Procedencia de los datos
+
+| Dato | Fuente | Uso |
+| --- | --- | --- |
+| Lista de aumentos del modo | CommunityDragon `augment-lists.json` (`KIWI_JADE`) | Universo de aumentos del parche |
+| Nombre, rareza y etiquetas | CommunityDragon `cherry-augments.json` (es_es) | Identidad y etiquetas oficiales de Riot |
+| Icono | CommunityDragon `assets/ux/{cherry,kiwi}/augments/icons` | Imagen local en `apps/desktop/public/augments` |
+| Función, encaje y contramedidas | Curación propia en `scripts/aram-augment-curation.json` | Puntuación y explicación |
+
+El catálogo generado vive en
+`crates/loldraft-engine/data/aram-augments-v1.json` y se valida al cargar. Los
+aumentos sin función curada se conservan con su rareza y etiquetas oficiales,
+pero **no se puntúan ni se presentan como recomendación**.
+
+Los objetos exclusivos de ARAM se marcan con `aram_only` en
+`crates/loldraft-engine/data/items-v1.json` para que nunca aparezcan en la
+Grieta.
+
+## Reglas de puntuación
+
+- Los objetos reutilizan el encaje funcional del motor: perfil estratégico del
+  campeón (o tags Riot si no hay perfil), coherencia de daño y amenazas
+  confirmadas del rival.
+- Los aumentos usan `0.08 + 0.55·encaje + 0.27·amenaza + 0.10·rareza`, con la
+  rareza solo como desempate. Sin encaje ni amenaza no se muestran.
+- Cada aumento explica su función, las amenazas que responde y el encaje con el
+  campeón. La rareza se muestra como contexto, no como recomendación.
+
+## Regenerar el catálogo
+
+```bash
+node scripts/sync-aram-augments.mjs
+```
+
+El script descarga la lista del parche, fusiona la curación, valida etiquetas de
+encaje y amenazas, y vuelve a descargar los iconos que falten. Para no tocar
+red durante una prueba:
+
+```bash
+node scripts/sync-aram-augments.mjs --no-icons
+```

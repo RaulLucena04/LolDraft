@@ -264,6 +264,34 @@ fn find_item<'a>(
 }
 
 #[test]
+fn aram_only_items_never_appear_in_a_rift_loadout() {
+    let profile = own_mage();
+    let loadout = recommendation(
+        103,
+        "SYNTH_MAGE",
+        Some(Role::Mid),
+        Some(&profile),
+        &[],
+        None,
+    );
+    let aram_only = [
+        "guardian_horn",
+        "guardian_orb",
+        "guardian_blade",
+        "guardian_hammer",
+        "atmas_reckoning",
+        "rite_of_ruin",
+        "sword_of_blossoming_dawn",
+    ];
+    for id in aram_only {
+        assert!(
+            find_item(&loadout, id).is_none(),
+            "{id} es exclusivo de ARAM y no debe proponerse en la Grieta"
+        );
+    }
+}
+
+#[test]
 fn the_seed_catalog_is_valid_and_has_key_functions() {
     let catalog = item_catalog();
     assert_eq!(catalog.schema, ITEM_CATALOG_SCHEMA);

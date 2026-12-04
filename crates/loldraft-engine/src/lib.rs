@@ -17,6 +17,11 @@ pub use builds::{
     BuildBasis, BuildChoice, BuildsError, BuildsProvenance, ChampionBuildRow, ObservedBuilds,
     RunePage, BUILDS_SCHEMA_VERSION, MAX_BUILD_ROWS, MAX_BUILD_TEXT, MAX_ITEMS_PER_LIST,
 };
+pub use items::aram::{
+    aram_augment_catalog, recommend_aram_loadout, AramLoadoutRecommendation, AramLoadoutRequest,
+    AramParams, AugmentCatalog, AugmentEntry, AugmentRarity, AugmentSuggestion,
+    ARAM_AUGMENT_SCHEMA, ARAM_RULES_VERSION,
+};
 pub use items::{
     detect_threats, item_catalog, recommend_loadout, FitTag, FitWeight, ItemCatalog, ItemCategory,
     ItemEntry, ItemError, ItemSlot, ItemSuggestion, LoadoutParams, LoadoutReason,

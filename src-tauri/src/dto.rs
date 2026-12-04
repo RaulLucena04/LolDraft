@@ -1067,6 +1067,131 @@ impl LoadoutDto {
     }
 }
 
+/// Aumento priorizado para ARAM: Caos.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AramAugmentDto {
+    pub id: String,
+    pub name: String,
+    /// `silver`, `gold` o `prismatic`.
+    pub rarity: &'static str,
+    /// Etiquetas oficiales de Riot (`damage`, `resilience`, ...).
+    pub tags: Vec<String>,
+    /// Nombre del archivo local en `/augments/<icon>.png`.
+    pub icon: String,
+    pub function: String,
+    pub notes: Vec<String>,
+    /// Encaje funcional 0..100; no es una probabilidad de que salga.
+    pub score: f32,
+    pub reasons: Vec<LoadoutReasonDto>,
+}
+
+/// Objetos y aumentos recomendados para ARAM: Caos.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AramLoadoutDto {
+    pub champion: u16,
+    pub champion_name: String,
+    pub starter: Option<LoadoutItemDto>,
+    pub boots: Option<LoadoutItemDto>,
+    pub core: Vec<LoadoutItemDto>,
+    pub situational: Vec<LoadoutItemDto>,
+    pub augments: Vec<AramAugmentDto>,
+    pub threats: Vec<LoadoutThreatDto>,
+    pub profile_source: &'static str,
+    pub profile_inferred: bool,
+    pub caveats: Vec<String>,
+    pub catalog_version: String,
+    pub augment_catalog_version: String,
+    pub rules_version: String,
+    pub augment_rules_version: String,
+    pub catalog_item_count: usize,
+    pub augment_total: usize,
+    pub augment_curated: usize,
+    pub enemy_picks: usize,
+    pub enemy_confidence: f32,
+}
+
+impl AramLoadoutDto {
+    pub fn new(
+        recommendation: loldraft_engine::AramLoadoutRecommendation,
+        catalog: &loldraft_engine::ItemCatalog,
+    ) -> Self {
+        let map_reasons = |reasons: Vec<loldraft_engine::LoadoutReason>| {
+            reasons
+                .into_iter()
+                .map(|reason| LoadoutReasonDto {
+                    code: reason.code,
+                    label: reason.label,
+                    detail: reason.detail,
+                })
+                .collect()
+        };
+        let map_item = |item: loldraft_engine::ItemSuggestion| LoadoutItemDto {
+            id: item.id,
+            name: item.name,
+            icon: item.icon,
+            category: item.category.as_str(),
+            function: item.function,
+            score: item.score,
+            reasons: map_reasons(item.reasons),
+        };
+
+        Self {
+            champion: recommendation.champion.0,
+            champion_name: recommendation.champion_name,
+            starter: recommendation.starter.map(map_item),
+            boots: recommendation.boots.map(map_item),
+            core: recommendation.core.into_iter().map(map_item).collect(),
+            situational: recommendation
+                .situational
+                .into_iter()
+                .map(map_item)
+                .collect(),
+            augments: recommendation
+                .augments
+                .into_iter()
+                .map(|augment| AramAugmentDto {
+                    id: augment.id,
+                    name: augment.name,
+                    rarity: augment.rarity.as_str(),
+                    tags: augment.tags,
+                    icon: augment.icon,
+                    function: augment.function,
+                    notes: augment.notes,
+                    score: augment.score,
+                    reasons: map_reasons(augment.reasons),
+                })
+                .collect(),
+            threats: recommendation
+                .threats
+                .into_iter()
+                .map(|threat| LoadoutThreatDto {
+                    id: threat.id.as_str(),
+                    label: threat.label_es,
+                    value_low: threat.value_low,
+                    value_high: threat.value_high,
+                    confidence: threat.confidence,
+                    severity: threat.severity,
+                    confirmed: threat.confirmed,
+                })
+                .collect(),
+            profile_source: recommendation.profile_source.as_str(),
+            profile_inferred: recommendation.profile_inferred,
+            caveats: recommendation.caveats,
+            catalog_version: recommendation.catalog_version,
+            augment_catalog_version: recommendation.augment_catalog_version,
+            rules_version: recommendation.rules_version,
+            augment_rules_version: recommendation.augment_rules_version,
+            catalog_item_count: catalog.items.len(),
+            augment_total: recommendation.augment_total,
+            augment_curated: recommendation.augment_curated,
+            enemy_picks: recommendation.enemy_picks,
+            enemy_confidence: recommendation.enemy_confidence,
+        }
+    }
+}
+
 /// Resultado de consultar el canal de actualizaciones.
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]

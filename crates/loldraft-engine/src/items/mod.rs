@@ -11,6 +11,8 @@
 #[cfg(test)]
 mod tests;
 
+pub mod aram;
+
 use crate::analysis::{Coverage, TeamAnalysis};
 use crate::profile::{ChampionProfile, Provenance};
 use crate::taxonomy::{ArchetypeId, TraitId};
@@ -22,9 +24,9 @@ use std::sync::OnceLock;
 /// Versión del esquema del documento del catálogo.
 pub const ITEM_CATALOG_SCHEMA: &str = "2";
 /// Versión del catálogo curado incluido en el binario.
-pub const ITEM_CATALOG_VERSION: &str = "2.2.1";
+pub const ITEM_CATALOG_VERSION: &str = "2.3.0";
 /// Versión de las reglas que puntúan objetos y runas.
-pub const LOADOUT_RULES_VERSION: &str = "2.0.0";
+pub const LOADOUT_RULES_VERSION: &str = "2.1.0";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -92,10 +94,11 @@ pub enum FitTag {
     Dps,
     Splitpush,
     Catch,
+    Economy,
 }
 
 impl FitTag {
-    pub const ALL: [FitTag; 28] = [
+    pub const ALL: [FitTag; 29] = [
         FitTag::Tank,
         FitTag::Frontline,
         FitTag::Bruiser,
@@ -124,6 +127,7 @@ impl FitTag {
         FitTag::Dps,
         FitTag::Splitpush,
         FitTag::Catch,
+        FitTag::Economy,
     ];
 
     pub fn as_str(self) -> &'static str {
@@ -156,6 +160,7 @@ impl FitTag {
             Self::Dps => "dps",
             Self::Splitpush => "splitpush",
             Self::Catch => "catch",
+            Self::Economy => "economy",
         }
     }
 
@@ -189,6 +194,7 @@ impl FitTag {
             Self::Dps => "DPS sostenido",
             Self::Splitpush => "splitpush",
             Self::Catch => "catch",
+            Self::Economy => "economía",
         }
     }
 }
@@ -315,6 +321,9 @@ pub struct ItemEntry {
     /// amenazas que el objeto contrarresta.
     #[serde(default)]
     pub situational_only: bool,
+    /// `true` para objetos exclusivos de ARAM: nunca se proponen en la Grieta.
+    #[serde(default)]
+    pub aram_only: bool,
     /// Qué hace el objeto y contra qué se usa. Es la definición curada.
     pub function: String,
     pub fit: Vec<FitWeight>,
@@ -618,6 +627,8 @@ pub enum ItemError {
     NoItems,
     #[error("el catálogo no tiene páginas de runas")]
     NoRunePages,
+    #[error("el catálogo no tiene aumentos")]
+    NoAugments,
     #[error("{section} `{id}` tiene el campo `{field}` vacío")]
     EmptyText {
         section: &'static str,
@@ -1215,7 +1226,10 @@ pub fn recommend_loadout(request: &LoadoutRequest<'_>) -> Result<LoadoutRecommen
         let mut identity: Vec<ItemSuggestion> = Vec::new();
         let mut extras: Vec<ItemSuggestion> = Vec::new();
         for entry in &request.catalog.items {
-            if !role_allows(&entry.roles, role) || !damage_compatible(entry, &affinity) {
+            if entry.aram_only
+                || !role_allows(&entry.roles, role)
+                || !damage_compatible(entry, &affinity)
+            {
                 continue;
             }
             let Some(suggestion) = item_suggestion(
@@ -1444,6 +1458,7 @@ fn starter_for_role(
     let mut best: Option<(f32, ItemSuggestion)> = None;
     for entry in &request.catalog.items {
         if entry.slot != ItemSlot::Starter
+            || entry.aram_only
             || !role_allows(&entry.roles, Some(role))
             || !damage_compatible(entry, affinity)
         {

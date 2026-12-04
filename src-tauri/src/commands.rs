@@ -1,9 +1,9 @@
 use crate::dto::{
-    AdvantageDto, AssignmentDto, BanContributionDto, BanRecommendationDto, BootstrapDto,
-    BuildDatasetDto, BuildLookupDto, BuildsProvenanceDto, ChampionBuildDto, ChampionDto,
-    ChampionProfileContextDto, ChampionProfileDto, ChampionRefDto, ContributionDto, CoverageDto,
-    DamageProfileDto, DataStatusDto, DraftAnalysisDto, DraftStepViewDto, DraftViewDto, FormatDto,
-    LaneMatchupDto, LoadoutDto, NeedDto, NextStepDto, PickViewDto, ProfileDamageDto,
+    AdvantageDto, AramLoadoutDto, AssignmentDto, BanContributionDto, BanRecommendationDto,
+    BootstrapDto, BuildDatasetDto, BuildLookupDto, BuildsProvenanceDto, ChampionBuildDto,
+    ChampionDto, ChampionProfileContextDto, ChampionProfileDto, ChampionRefDto, ContributionDto,
+    CoverageDto, DamageProfileDto, DataStatusDto, DraftAnalysisDto, DraftStepViewDto, DraftViewDto,
+    FormatDto, LaneMatchupDto, LoadoutDto, NeedDto, NextStepDto, PickViewDto, ProfileDamageDto,
     ProfileProvenanceDto, ProfileRatingDto, ProfileRoleDto, ProfileSetDto, ReasonDto,
     RecommendationDto, RecommendationSetDto, RiskContributionDto, SessionSummaryDto, SignalDto,
     SoloqDraftInput, SoloqImportDto, StatsCsvMetaDto, StatsDatasetDto, StatsDiscardedRowDto,
@@ -506,6 +506,85 @@ fn loadout_for(
     })?;
 
     Ok(LoadoutDto::new(recommendation, item_catalog))
+}
+
+/// Recomienda objetos y aumentos para ARAM: Caos.
+///
+/// En este modo no hay runas ni carriles: el inicio se limita a los Guardianes y
+/// los aumentos se ordenan por encaje con el campeón y por las amenazas del
+/// rival. Los aumentos sin curación no se presentan como recomendación.
+#[tauri::command]
+pub fn aram_recommend(
+    state: State<'_, AppState>,
+    champion: u16,
+    enemy_picks: Vec<u16>,
+) -> Result<AramLoadoutDto, CommandError> {
+    let key = ChampionKey(champion);
+    let catalog = state
+        .catalog
+        .read()
+        .map_err(|_| CommandError::internal("el catálogo está bloqueado"))?;
+    let champion_entry = catalog.get(key).ok_or_else(|| {
+        CommandError::new(
+            "loadout_unknown_champion",
+            format!(
+                "El campeón #{} no existe en el catálogo local. Actualiza los datos para usarlo.",
+                key.0
+            ),
+        )
+    })?;
+
+    let mut enemy_keys: Vec<ChampionKey> = Vec::with_capacity(enemy_picks.len());
+    for raw in enemy_picks {
+        let enemy = ChampionKey(raw);
+        if enemy == key {
+            return Err(CommandError::new(
+                "loadout_invalid_enemy",
+                "El campeón propio no puede aparecer como rival.",
+            ));
+        }
+        if catalog.get(enemy).is_none() {
+            return Err(CommandError::new(
+                "loadout_unknown_champion",
+                format!(
+                    "El campeón rival #{} no existe en el catálogo local. Actualiza los datos para usarlo.",
+                    enemy.0
+                ),
+            ));
+        }
+        if !enemy_keys.contains(&enemy) {
+            enemy_keys.push(enemy);
+        }
+    }
+
+    let (profile_set, _) = active_profile_set(state.inner())?;
+    let own_profile = profile_set.get(key);
+    let (enemy_champions, _) =
+        picks_from_keys(&enemy_keys, &catalog, &HashMap::new(), Side::Red, &[]);
+    let enemy_analysis = analyze_team(
+        Side::Red,
+        &enemy_champions,
+        &profile_set,
+        &AnalysisParams::default(),
+    )?;
+
+    let item_catalog = loldraft_engine::item_catalog();
+    let augment_catalog = loldraft_engine::aram_augment_catalog();
+    let params = loldraft_engine::AramParams::default();
+    let recommendation =
+        loldraft_engine::recommend_aram_loadout(&loldraft_engine::AramLoadoutRequest {
+            champion: key,
+            champion_name: &champion_entry.name,
+            riot_tags: &champion_entry.tags,
+            profile: own_profile,
+            enemy: Some(&enemy_analysis),
+            enemy_picks: enemy_champions.len(),
+            catalog: item_catalog,
+            augments: augment_catalog,
+            params: &params,
+        })?;
+
+    Ok(AramLoadoutDto::new(recommendation, item_catalog))
 }
 
 #[tauri::command]

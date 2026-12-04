@@ -1,0 +1,799 @@
+{
+  "ARAM_ADAPt": {
+    "function": "Convierte todo tu daño de ataque adicional en poder de habilidad y aumenta tu AP un 15%.",
+    "fit": [
+      { "tag": "mage", "weight": 1.0 },
+      { "tag": "ap", "weight": 1.0 },
+      { "tag": "burst", "weight": 0.5 },
+      { "tag": "late_game", "weight": 0.4 }
+    ],
+    "notes": [
+      "Solo aporta si generas daño de ataque adicional; en un campeón de AP puro no hace nada."
+    ]
+  },
+  "ARAM_BluntForce": {
+    "function": "Aumenta tu daño de ataque un 20%.",
+    "fit": [
+      { "tag": "ad", "weight": 0.9 },
+      { "tag": "marksman", "weight": 0.7 },
+      { "tag": "bruiser", "weight": 0.7 },
+      { "tag": "assassin", "weight": 0.7 },
+      { "tag": "dps", "weight": 0.5 }
+    ]
+  },
+  "ARAM_Deft": {
+    "function": "Otorga un 60% de velocidad de ataque adicional.",
+    "fit": [
+      { "tag": "auto_attack", "weight": 0.9 },
+      { "tag": "marksman", "weight": 0.9 },
+      { "tag": "on_hit", "weight": 0.8 },
+      { "tag": "dps", "weight": 0.7 },
+      { "tag": "ad", "weight": 0.4 }
+    ]
+  },
+  "ARAM_DiveBomber": {
+    "function": "Al morir explotas e infliges daño verdadero igual al 20% de la vida máxima de los rivales cercanos.",
+    "fit": [
+      { "tag": "engage", "weight": 0.7 },
+      { "tag": "frontline", "weight": 0.5 },
+      { "tag": "tank", "weight": 0.5 },
+      { "tag": "anti_tank", "weight": 0.4 }
+    ],
+    "counters": [{ "threat": "tanks", "weight": 0.5 }],
+    "notes": ["Depende de morir; no es una fuente de daño fiable mientras estás vivo."]
+  },
+  "ARAM_DontBlink": {
+    "function": "Ganas un 1% de daño por cada 10 de velocidad de movimiento que tengas por encima del rival.",
+    "fit": [
+      { "tag": "mobility", "weight": 0.9 },
+      { "tag": "dps", "weight": 0.5 },
+      { "tag": "marksman", "weight": 0.4 }
+    ]
+  },
+  "ARAM_Erosion": {
+    "function": "Cada instancia de daño reduce la armadura y la resistencia mágica del rival un 1,5%, hasta 20 acumulaciones (30%).",
+    "fit": [
+      { "tag": "dps", "weight": 0.8 },
+      { "tag": "anti_tank", "weight": 0.8 },
+      { "tag": "on_hit", "weight": 0.6 },
+      { "tag": "ad", "weight": 0.5 },
+      { "tag": "ap", "weight": 0.5 }
+    ],
+    "counters": [{ "threat": "tanks", "weight": 0.8 }]
+  },
+  "EscapePlan": {
+    "function": "Bajo el 35% de vida obtienes un escudo del 65% de tu vida máxima y 150% de velocidad de movimiento durante 5,5 s.",
+    "fit": [
+      { "tag": "durability", "weight": 0.8 },
+      { "tag": "tank", "weight": 0.6 },
+      { "tag": "frontline", "weight": 0.6 },
+      { "tag": "mobility", "weight": 0.4 }
+    ],
+    "counters": [
+      { "threat": "burst", "weight": 0.8 },
+      { "threat": "dps", "weight": 0.5 }
+    ]
+  },
+  "ARAM_FirstAidKit": {
+    "function": "Aumenta un 20% el poder de curación y de escudos.",
+    "fit": [
+      { "tag": "heal_shield", "weight": 0.9 },
+      { "tag": "enchanter", "weight": 0.9 },
+      { "tag": "support", "weight": 0.8 }
+    ]
+  },
+  "ARAM_Goredrink": {
+    "function": "Otorga un 15% de omnivampirismo.",
+    "fit": [
+      { "tag": "bruiser", "weight": 0.7 },
+      { "tag": "assassin", "weight": 0.7 },
+      { "tag": "dps", "weight": 0.7 },
+      { "tag": "sustain", "weight": 0.6 },
+      { "tag": "frontline", "weight": 0.5 }
+    ]
+  },
+  "ARAM_HeavyHitter": {
+    "function": "Tus ataques básicos infligen daño físico adicional igual al 3,5% de tu vida máxima.",
+    "fit": [
+      { "tag": "bruiser", "weight": 0.8 },
+      { "tag": "tank", "weight": 0.7 },
+      { "tag": "frontline", "weight": 0.7 },
+      { "tag": "on_hit", "weight": 0.7 },
+      { "tag": "dps", "weight": 0.6 }
+    ]
+  },
+  "ARAM_IceCold": {
+    "function": "Tus efectos de ralentización reducen 75 más la velocidad de movimiento del objetivo.",
+    "fit": [
+      { "tag": "catch", "weight": 0.8 },
+      { "tag": "utility", "weight": 0.7 },
+      { "tag": "engage", "weight": 0.5 },
+      { "tag": "tank", "weight": 0.5 }
+    ]
+  },
+  "ARAM_LegDay": {
+    "function": "Otorga 50 de velocidad de movimiento y un 50% de resistencia a ralentizaciones.",
+    "fit": [
+      { "tag": "mobility", "weight": 0.9 },
+      { "tag": "engage", "weight": 0.6 },
+      { "tag": "tank", "weight": 0.5 }
+    ]
+  },
+  "ARAM_LightemUp": {
+    "function": "Los ataques básicos acumulan cargas; la cuarta lanza 4 misiles con daño mágico y efectos on-hit.",
+    "fit": [
+      { "tag": "on_hit", "weight": 0.8 },
+      { "tag": "auto_attack", "weight": 0.8 },
+      { "tag": "marksman", "weight": 0.7 },
+      { "tag": "dps", "weight": 0.6 }
+    ]
+  },
+  "ARAM_MindtoMatter": {
+    "function": "Ganas vida adicional igual al 50% de tu maná máximo.",
+    "fit": [
+      { "tag": "mana", "weight": 0.9 },
+      { "tag": "tank", "weight": 0.7 },
+      { "tag": "frontline", "weight": 0.6 },
+      { "tag": "durability", "weight": 0.6 },
+      { "tag": "mage", "weight": 0.5 }
+    ]
+  },
+  "ARAM_ScopedWeapons": {
+    "function": "Aumenta tu alcance de ataque (75; 50 en ARAM).",
+    "fit": [
+      { "tag": "poke", "weight": 0.8 },
+      { "tag": "marksman", "weight": 0.8 },
+      { "tag": "mage", "weight": 0.6 },
+      { "tag": "late_game", "weight": 0.5 }
+    ]
+  },
+  "ARAM_ShadowRunner": {
+    "function": "Tras un dash, blink o salir de sigilo ganas 300 de velocidad de movimiento durante 2 s.",
+    "fit": [
+      { "tag": "mobility", "weight": 0.9 },
+      { "tag": "assassin", "weight": 0.8 },
+      { "tag": "engage", "weight": 0.5 }
+    ]
+  },
+  "ARAM_SonicBoom": {
+    "function": "Curar o escudar a un aliado inflige daño verdadero y ralentiza a los enemigos cercanos.",
+    "fit": [
+      { "tag": "heal_shield", "weight": 0.8 },
+      { "tag": "enchanter", "weight": 0.8 },
+      { "tag": "support", "weight": 0.7 },
+      { "tag": "catch", "weight": 0.5 }
+    ]
+  },
+  "SwiftAndSafe": {
+    "function": "Tras un dash o blink obtienes un escudo que absorbe daño durante 2 s.",
+    "fit": [
+      { "tag": "mobility", "weight": 0.7 },
+      { "tag": "assassin", "weight": 0.7 },
+      { "tag": "durability", "weight": 0.5 },
+      { "tag": "frontline", "weight": 0.5 }
+    ],
+    "counters": [{ "threat": "burst", "weight": 0.6 }]
+  },
+  "ARAM_TankItOrLeaveIt": {
+    "function": "Ganas probabilidad de reducir un 20% un golpe según tu probabilidad de crítico, más un 25% de crítico.",
+    "fit": [
+      { "tag": "tank", "weight": 0.8 },
+      { "tag": "frontline", "weight": 0.8 },
+      { "tag": "durability", "weight": 0.8 }
+    ],
+    "counters": [
+      { "threat": "burst", "weight": 0.7 },
+      { "threat": "dps", "weight": 0.6 }
+    ]
+  },
+  "ARAM_TransmuteGold": {
+    "function": "Ganas un aumento aleatorio de rareza oro.",
+    "fit": [
+      { "tag": "utility", "weight": 1.0 },
+      { "tag": "economy", "weight": 1.0 }
+    ],
+    "notes": ["El resultado es aleatorio: no se puede evaluar por composición."]
+  },
+  "ARAM_Typhoon": {
+    "function": "Tus ataques básicos lanzan un misil a un enemigo cercano con un 30% de tu daño de ataque y efectos on-hit.",
+    "fit": [
+      { "tag": "on_hit", "weight": 0.8 },
+      { "tag": "auto_attack", "weight": 0.8 },
+      { "tag": "dps", "weight": 0.7 },
+      { "tag": "marksman", "weight": 0.6 }
+    ]
+  },
+  "ARAM_UltimateUnstoppable": {
+    "function": "Lanzar tu definitiva te otorga inmunidad a control de masas durante 3 s.",
+    "fit": [
+      { "tag": "durability", "weight": 0.7 },
+      { "tag": "engage", "weight": 0.7 },
+      { "tag": "frontline", "weight": 0.6 },
+      { "tag": "tank", "weight": 0.5 }
+    ],
+    "counters": [{ "threat": "hard_cc", "weight": 0.7 }]
+  },
+  "VeilOfWarding": {
+    "function": "Obtienes un escudo mágico que bloquea la siguiente habilidad hostil (30 s de enfriamiento).",
+    "fit": [
+      { "tag": "durability", "weight": 0.7 },
+      { "tag": "tank", "weight": 0.5 },
+      { "tag": "utility", "weight": 0.5 }
+    ],
+    "counters": [
+      { "threat": "poke", "weight": 0.8 },
+      { "threat": "catch", "weight": 0.7 },
+      { "threat": "magic", "weight": 0.5 }
+    ]
+  },
+  "ARAM_WitchfulThinking": {
+    "function": "Otorga entre 20 y 80 de poder de habilidad según el nivel.",
+    "fit": [
+      { "tag": "ap", "weight": 0.9 },
+      { "tag": "mage", "weight": 0.8 },
+      { "tag": "burst", "weight": 0.6 }
+    ]
+  },
+  "ARAM_SlapAround": {
+    "function": "Inmovilizar o groundear a un rival te otorga fuerza adaptativa acumulable.",
+    "fit": [
+      { "tag": "engage", "weight": 0.8 },
+      { "tag": "tank", "weight": 0.6 },
+      { "tag": "frontline", "weight": 0.6 },
+      { "tag": "bruiser", "weight": 0.6 }
+    ]
+  },
+  "MightyShield": {
+    "function": "Al ganar un escudo obtienes fuerza adaptativa durante 3 s.",
+    "fit": [
+      { "tag": "heal_shield", "weight": 0.7 },
+      { "tag": "tank", "weight": 0.5 },
+      { "tag": "bruiser", "weight": 0.5 }
+    ]
+  },
+  "ARAM_AllForYou": {
+    "function": "Tus curaciones y escudos sobre aliados son un 30% más efectivos.",
+    "fit": [
+      { "tag": "heal_shield", "weight": 1.0 },
+      { "tag": "enchanter", "weight": 1.0 },
+      { "tag": "support", "weight": 0.9 }
+    ]
+  },
+  "ARAM_BigBrain": {
+    "function": "Obtienes un escudo que absorbe un 300% de tu AP; se repone al reaparecer y cada 70 s.",
+    "fit": [
+      { "tag": "ap", "weight": 0.9 },
+      { "tag": "mage", "weight": 0.8 },
+      { "tag": "durability", "weight": 0.7 },
+      { "tag": "late_game", "weight": 0.6 }
+    ]
+  },
+  "ARAM_CelestialBody": {
+    "function": "Ganas 1500 de vida, pero infliges un 10% menos de daño.",
+    "fit": [
+      { "tag": "tank", "weight": 1.0 },
+      { "tag": "frontline", "weight": 1.0 },
+      { "tag": "durability", "weight": 0.9 },
+      { "tag": "late_game", "weight": 0.6 }
+    ],
+    "counters": [{ "threat": "burst", "weight": 0.7 }],
+    "notes": ["Pierdes daño: rinde mejor en campeones que ya aportan utilidad o frontline."]
+  },
+  "ARAM_CriticalHealing": {
+    "function": "Tus curas y escudos pueden crítico según tu probabilidad de crítico; además ganas un 25% de crítico.",
+    "fit": [
+      { "tag": "heal_shield", "weight": 0.9 },
+      { "tag": "crit", "weight": 0.8 },
+      { "tag": "enchanter", "weight": 0.7 },
+      { "tag": "support", "weight": 0.6 }
+    ]
+  },
+  "ARAM_CriticalRhythm": {
+    "function": "Los críticos te dan un 6% de velocidad de ataque acumulable hasta 10 veces; además ganas un 25% de crítico.",
+    "fit": [
+      { "tag": "crit", "weight": 0.9 },
+      { "tag": "marksman", "weight": 0.9 },
+      { "tag": "auto_attack", "weight": 0.8 },
+      { "tag": "dps", "weight": 0.8 }
+    ]
+  },
+  "ARAM_DawnbringersResolve": {
+    "function": "Bajo el 50% de vida te curas un 30% de tu vida máxima durante 3 s.",
+    "fit": [
+      { "tag": "tank", "weight": 0.8 },
+      { "tag": "bruiser", "weight": 0.8 },
+      { "tag": "frontline", "weight": 0.8 },
+      { "tag": "sustain", "weight": 0.7 }
+    ],
+    "counters": [{ "threat": "dps", "weight": 0.6 }]
+  },
+  "ARAM_DivineIntervention": {
+    "function": "Lanza automáticamente la definitiva de Taric: tú y los aliados cercanos os volvéis invulnerables 2,5 s.",
+    "fit": [
+      { "tag": "support", "weight": 0.9 },
+      { "tag": "heal_shield", "weight": 0.8 },
+      { "tag": "utility", "weight": 0.7 },
+      { "tag": "frontline", "weight": 0.6 }
+    ],
+    "counters": [{ "threat": "burst", "weight": 0.7 }]
+  },
+  "ARAM_EtherealWeapon": {
+    "function": "Tus habilidades aplican efectos on-hit.",
+    "fit": [
+      { "tag": "on_hit", "weight": 0.9 },
+      { "tag": "mage", "weight": 0.7 },
+      { "tag": "ap", "weight": 0.6 },
+      { "tag": "auto_attack", "weight": 0.5 }
+    ]
+  },
+  "ARAM_Firebrand": {
+    "function": "Tus ataques aplican una quemadura que inflige daño mágico según la vida máxima y se acumula sin límite.",
+    "fit": [
+      { "tag": "on_hit", "weight": 0.8 },
+      { "tag": "dps", "weight": 0.8 },
+      { "tag": "anti_tank", "weight": 0.7 },
+      { "tag": "auto_attack", "weight": 0.7 }
+    ],
+    "counters": [{ "threat": "tanks", "weight": 0.8 }]
+  },
+  "ARAM_GetExcited": {
+    "function": "Al conseguir una muerte ganas un 100% de velocidad de movimiento y un 15% de velocidad de ataque durante 4 s.",
+    "fit": [
+      { "tag": "assassin", "weight": 0.8 },
+      { "tag": "mobility", "weight": 0.7 },
+      { "tag": "dps", "weight": 0.6 },
+      { "tag": "marksman", "weight": 0.5 }
+    ]
+  },
+  "ARAM_ItsCritical": {
+    "function": "Otorga un 50% de probabilidad de crítico.",
+    "fit": [
+      { "tag": "crit", "weight": 1.0 },
+      { "tag": "marksman", "weight": 0.8 },
+      { "tag": "auto_attack", "weight": 0.6 }
+    ]
+  },
+  "ARAM_ItsKillingTime": {
+    "function": "Al lanzar tu definitiva aplicas la marca de Zed a todos los rivales.",
+    "fit": [
+      { "tag": "assassin", "weight": 0.9 },
+      { "tag": "burst", "weight": 0.8 },
+      { "tag": "ad", "weight": 0.7 },
+      { "tag": "ap", "weight": 0.5 }
+    ]
+  },
+  "ARAM_MagicMissile": {
+    "function": "Al dañar con una habilidad lanzas 3 misiles que infligen daño verdadero según la vida máxima del rival.",
+    "fit": [
+      { "tag": "poke", "weight": 0.8 },
+      { "tag": "mage", "weight": 0.8 },
+      { "tag": "ap", "weight": 0.7 },
+      { "tag": "burst", "weight": 0.6 },
+      { "tag": "anti_tank", "weight": 0.6 }
+    ],
+    "counters": [{ "threat": "tanks", "weight": 0.8 }]
+  },
+  "ARAM_Marksmage": {
+    "function": "Tus ataques básicos infligen daño físico adicional igual al 75% de tu AP.",
+    "fit": [
+      { "tag": "ap", "weight": 0.9 },
+      { "tag": "mage", "weight": 0.8 },
+      { "tag": "auto_attack", "weight": 0.7 },
+      { "tag": "on_hit", "weight": 0.7 }
+    ]
+  },
+  "ARAM_Minionmancer": {
+    "function": "Tus mascotas infligen un 40% más de daño y ganan un 40% de vida y tamaño.",
+    "fit": [
+      { "tag": "utility", "weight": 0.6 },
+      { "tag": "late_game", "weight": 0.6 },
+      { "tag": "splitpush", "weight": 0.6 },
+      { "tag": "dps", "weight": 0.5 }
+    ],
+    "notes": ["Solo aporta en campeones con mascotas (por ejemplo, invocadores o domadores)."]
+  },
+  "Nightstalking": {
+    "function": "Al matar a un rival en menos de 3 s te vuelves invisible 1,5 s y ganas un 40% de velocidad de movimiento.",
+    "fit": [
+      { "tag": "assassin", "weight": 0.9 },
+      { "tag": "mobility", "weight": 0.8 },
+      { "tag": "burst", "weight": 0.7 }
+    ]
+  },
+  "ARAM_OkBoomerang": {
+    "function": "Lanza automáticamente un bumerán al rival más cercano cada 10 s.",
+    "fit": [
+      { "tag": "poke", "weight": 0.7 },
+      { "tag": "mage", "weight": 0.5 },
+      { "tag": "ad", "weight": 0.5 },
+      { "tag": "utility", "weight": 0.5 }
+    ]
+  },
+  "ARAM_OutlawsGrit": {
+    "function": "Hacer dash o blink otorga armadura y resistencia mágica acumulables hasta 5 veces.",
+    "fit": [
+      { "tag": "mobility", "weight": 0.7 },
+      { "tag": "tank", "weight": 0.6 },
+      { "tag": "frontline", "weight": 0.6 },
+      { "tag": "bruiser", "weight": 0.5 }
+    ]
+  },
+  "ARAM_Overflow": {
+    "function": "Tus habilidades cuestan el doble de maná, pero ganas daño y curación/escudo según tu maná máximo.",
+    "fit": [
+      { "tag": "mana", "weight": 0.9 },
+      { "tag": "mage", "weight": 0.8 },
+      { "tag": "ap", "weight": 0.7 },
+      { "tag": "late_game", "weight": 0.6 }
+    ]
+  },
+  "ARAM_ScopierWeapons": {
+    "function": "Aumenta tu alcance de ataque (200; 100 en ARAM).",
+    "fit": [
+      { "tag": "poke", "weight": 0.9 },
+      { "tag": "marksman", "weight": 0.8 },
+      { "tag": "mage", "weight": 0.6 },
+      { "tag": "late_game", "weight": 0.6 }
+    ]
+  },
+  "ARAM_SearingDawn": {
+    "function": "Tus habilidades marcan al rival para que el siguiente golpe aliado inflija daño mágico extra.",
+    "fit": [
+      { "tag": "support", "weight": 0.7 },
+      { "tag": "mage", "weight": 0.7 },
+      { "tag": "ap", "weight": 0.7 },
+      { "tag": "utility", "weight": 0.6 }
+    ]
+  },
+  "ARAM_ShrinkRay": {
+    "function": "Tus ataques reducen el daño infligido por el rival un 15% durante 3 s.",
+    "fit": [
+      { "tag": "utility", "weight": 0.7 },
+      { "tag": "tank", "weight": 0.6 },
+      { "tag": "on_hit", "weight": 0.6 },
+      { "tag": "frontline", "weight": 0.5 }
+    ]
+  },
+  "ARAM_SkilledSniper": {
+    "function": "Acertar una habilidad básica a 600 o más unidades reduce gran parte de su enfriamiento actual.",
+    "fit": [
+      { "tag": "poke", "weight": 0.9 },
+      { "tag": "mage", "weight": 0.8 },
+      { "tag": "ap", "weight": 0.7 },
+      { "tag": "late_game", "weight": 0.6 }
+    ]
+  },
+  "ARAM_SoulSiphon": {
+    "function": "Tus críticos te curan un 12% del daño infligido; además ganas un 25% de crítico.",
+    "fit": [
+      { "tag": "crit", "weight": 0.9 },
+      { "tag": "marksman", "weight": 0.8 },
+      { "tag": "auto_attack", "weight": 0.7 },
+      { "tag": "sustain", "weight": 0.6 }
+    ]
+  },
+  "ARAM_TankEngine": {
+    "function": "Cada muerte acumula un 5% de vida máxima y tamaño; pierdes el 65% de las acumulaciones al morir.",
+    "fit": [
+      { "tag": "tank", "weight": 0.8 },
+      { "tag": "frontline", "weight": 0.8 },
+      { "tag": "durability", "weight": 0.8 }
+    ]
+  },
+  "ARAM_ThreadtheNeedle": {
+    "function": "Otorga un 18% de penetración de armadura y de resistencia mágica.",
+    "fit": [
+      { "tag": "anti_tank", "weight": 0.9 },
+      { "tag": "dps", "weight": 0.8 },
+      { "tag": "burst", "weight": 0.7 },
+      { "tag": "ad", "weight": 0.5 },
+      { "tag": "ap", "weight": 0.5 }
+    ],
+    "counters": [{ "threat": "tanks", "weight": 0.9 }]
+  },
+  "ARAM_TransmutePrismatic": {
+    "function": "Ganas un aumento aleatorio de rareza prismática.",
+    "fit": [
+      { "tag": "utility", "weight": 1.0 },
+      { "tag": "economy", "weight": 1.0 }
+    ],
+    "notes": ["El resultado es aleatorio: no se puede evaluar por composición."]
+  },
+  "ARAM_Vulnerability": {
+    "function": "El daño de objetos y de efectos de daño en el tiempo puede crítico; además ganas un 25% de crítico.",
+    "fit": [
+      { "tag": "crit", "weight": 0.9 },
+      { "tag": "dps", "weight": 0.8 },
+      { "tag": "on_hit", "weight": 0.7 },
+      { "tag": "ap", "weight": 0.5 }
+    ]
+  },
+  "Donation": {
+    "function": "Ganas 1750 de oro al obtener el aumento.",
+    "fit": [
+      { "tag": "economy", "weight": 1.0 },
+      { "tag": "utility", "weight": 0.8 },
+      { "tag": "late_game", "weight": 0.5 }
+    ]
+  },
+  "ARAM_DoubleTap": {
+    "function": "Los ataques que hacen crítico aplican efectos on-hit una vez más; además ganas un 25% de crítico.",
+    "fit": [
+      { "tag": "crit", "weight": 1.0 },
+      { "tag": "on_hit", "weight": 0.9 },
+      { "tag": "auto_attack", "weight": 0.8 },
+      { "tag": "marksman", "weight": 0.7 }
+    ]
+  },
+  "BiggestSnowballEver": {
+    "function": "Mejora tu Marca: una bola de nieve enorme que atraviesa súbditos, explota, hace daño y derriba a los rivales.",
+    "fit": [
+      { "tag": "engage", "weight": 0.9 },
+      { "tag": "catch", "weight": 0.7 },
+      { "tag": "tank", "weight": 0.6 },
+      { "tag": "frontline", "weight": 0.6 }
+    ]
+  },
+  "ARAM_BladeWaltz": {
+    "function": "Reemplaza un hechizo por Blade Waltz: dashes entre rivales infligiendo daño físico y efectos on-hit.",
+    "fit": [
+      { "tag": "assassin", "weight": 0.9 },
+      { "tag": "mobility", "weight": 0.8 },
+      { "tag": "ad", "weight": 0.7 },
+      { "tag": "on_hit", "weight": 0.6 }
+    ]
+  },
+  "ARAM_CantTouchThis": {
+    "function": "Lanzar tu definitiva te otorga invulnerabilidad durante 2 s.",
+    "fit": [
+      { "tag": "durability", "weight": 0.8 },
+      { "tag": "tank", "weight": 0.7 },
+      { "tag": "frontline", "weight": 0.7 },
+      { "tag": "engage", "weight": 0.6 }
+    ],
+    "counters": [{ "threat": "burst", "weight": 0.8 }]
+  },
+  "ARAM_CircleofDeath": {
+    "function": "Tu curación y regeneración de vida infligen daño mágico al rival más cercano.",
+    "fit": [
+      { "tag": "sustain", "weight": 0.8 },
+      { "tag": "heal_shield", "weight": 0.8 },
+      { "tag": "mage", "weight": 0.6 },
+      { "tag": "tank", "weight": 0.6 }
+    ]
+  },
+  "ARAM_ClownCollege": {
+    "function": "Ganas las habilidades de Shaco y reemplazas un hechizo por Engañar.",
+    "fit": [
+      { "tag": "assassin", "weight": 0.9 },
+      { "tag": "mobility", "weight": 0.8 },
+      { "tag": "catch", "weight": 0.7 },
+      { "tag": "ad", "weight": 0.6 }
+    ]
+  },
+  "ARAM_CourageoftheColossus": {
+    "function": "Inmovilizar o groundear a un rival te otorga un escudo según tu vida máxima.",
+    "fit": [
+      { "tag": "engage", "weight": 0.9 },
+      { "tag": "tank", "weight": 0.8 },
+      { "tag": "frontline", "weight": 0.8 }
+    ],
+    "counters": [{ "threat": "burst", "weight": 0.6 }]
+  },
+  "ARAM_Cruelty": {
+    "function": "Inmovilizar o groundear invoca un cometa que inflige daño mágico en área.",
+    "fit": [
+      { "tag": "engage", "weight": 0.8 },
+      { "tag": "burst", "weight": 0.7 },
+      { "tag": "ap", "weight": 0.7 },
+      { "tag": "tank", "weight": 0.5 }
+    ]
+  },
+  "ARAM_DrawYourSword": {
+    "function": "Te vuelves cuerpo a cuerpo y ganas daño de ataque, velocidad de ataque, vida, velocidad de movimiento y robo de vida; solo para campeones a distancia.",
+    "fit": [
+      { "tag": "ad", "weight": 0.8 },
+      { "tag": "marksman", "weight": 0.7 },
+      { "tag": "bruiser", "weight": 0.7 },
+      { "tag": "auto_attack", "weight": 0.6 }
+    ]
+  },
+  "ARAM_DualWield": {
+    "function": "Tus ataques básicos lanzan un proyectil adicional que aplica efectos on-hit al 40%; además ganas un 10% de velocidad de ataque total.",
+    "fit": [
+      { "tag": "on_hit", "weight": 0.9 },
+      { "tag": "auto_attack", "weight": 0.9 },
+      { "tag": "marksman", "weight": 0.8 },
+      { "tag": "dps", "weight": 0.8 }
+    ]
+  },
+  "EmpyreanPromise": {
+    "function": "Reemplaza un hechizo por Vigilancia: dash a un aliado y escudo para ambos.",
+    "fit": [
+      { "tag": "support", "weight": 0.9 },
+      { "tag": "heal_shield", "weight": 0.9 },
+      { "tag": "enchanter", "weight": 0.7 },
+      { "tag": "mobility", "weight": 0.6 }
+    ]
+  },
+  "FinalForm": {
+    "function": "Lanzar tu definitiva te da un escudo del 50% de tu vida máxima, 20% de omnivampirismo y 30% de velocidad de movimiento durante 10 s.",
+    "fit": [
+      { "tag": "bruiser", "weight": 0.8 },
+      { "tag": "frontline", "weight": 0.8 },
+      { "tag": "tank", "weight": 0.8 },
+      { "tag": "sustain", "weight": 0.7 }
+    ],
+    "counters": [{ "threat": "burst", "weight": 0.7 }]
+  },
+  "ARAM_GiantSlayer": {
+    "function": "Te vuelves diminuto, ganas velocidad de movimiento y daño extra contra rivales más grandes.",
+    "fit": [
+      { "tag": "mobility", "weight": 0.8 },
+      { "tag": "marksman", "weight": 0.7 },
+      { "tag": "dps", "weight": 0.6 }
+    ]
+  },
+  "GlassCannon": {
+    "function": "Tu vida máxima se limita al 70%, pero infliges daño verdadero adicional igual al 25% del daño que haces.",
+    "fit": [
+      { "tag": "assassin", "weight": 0.9 },
+      { "tag": "burst", "weight": 0.9 },
+      { "tag": "marksman", "weight": 0.7 },
+      { "tag": "ap", "weight": 0.6 }
+    ],
+    "notes": ["Muy frágil: exige posicionamiento y entrar después que el rival."]
+  },
+  "Goldrend": {
+    "function": "Dañar a campeones con ataques o habilidades inflige daño mágico extra y otorga oro y velocidad durante 1,5 s.",
+    "fit": [
+      { "tag": "poke", "weight": 0.7 },
+      { "tag": "mage", "weight": 0.7 },
+      { "tag": "ad", "weight": 0.6 },
+      { "tag": "economy", "weight": 0.6 }
+    ]
+  },
+  "ARAM_Goliath": {
+    "function": "Otorga un 35% de vida adicional, un 15% de fuerza adaptativa y un 50% de tamaño.",
+    "fit": [
+      { "tag": "tank", "weight": 1.0 },
+      { "tag": "frontline", "weight": 1.0 },
+      { "tag": "bruiser", "weight": 0.8 },
+      { "tag": "durability", "weight": 0.8 }
+    ]
+  },
+  "ARAM_InfernalConduit": {
+    "function": "Tus habilidades aplican una quemadura acumulable y cada tick reduce los enfriamientos de tus habilidades básicas.",
+    "fit": [
+      { "tag": "ap", "weight": 0.9 },
+      { "tag": "mage", "weight": 0.8 },
+      { "tag": "dps", "weight": 0.8 },
+      { "tag": "anti_tank", "weight": 0.7 }
+    ],
+    "counters": [{ "threat": "tanks", "weight": 0.7 }]
+  },
+  "ARAM_JeweledGauntlet": {
+    "function": "Tus habilidades pueden hacer crítico; además ganas probabilidad de crítico según tu AP.",
+    "fit": [
+      { "tag": "ap", "weight": 0.9 },
+      { "tag": "mage", "weight": 0.8 },
+      { "tag": "burst", "weight": 0.8 },
+      { "tag": "crit", "weight": 0.7 }
+    ]
+  },
+  "ARAM_MasterofDuality": {
+    "function": "Tus ataques otorgan AP y tus habilidades otorgan daño de ataque, de forma acumulable.",
+    "fit": [
+      { "tag": "on_hit", "weight": 0.8 },
+      { "tag": "ap", "weight": 0.7 },
+      { "tag": "ad", "weight": 0.7 },
+      { "tag": "dps", "weight": 0.7 }
+    ]
+  },
+  "ARAM_MysticPunch": {
+    "function": "Tus ataques básicos reducen 1,25 s los enfriamientos de tus habilidades.",
+    "fit": [
+      { "tag": "on_hit", "weight": 0.9 },
+      { "tag": "auto_attack", "weight": 0.8 },
+      { "tag": "dps", "weight": 0.8 },
+      { "tag": "mage", "weight": 0.6 }
+    ]
+  },
+  "OminousPact": {
+    "function": "Tus habilidades cuestan vida; a cambio ganas AP, velocidad de movimiento y omnivampirismo según la vida que te falta.",
+    "fit": [
+      { "tag": "ap", "weight": 0.8 },
+      { "tag": "mage", "weight": 0.7 },
+      { "tag": "sustain", "weight": 0.7 },
+      { "tag": "tank", "weight": 0.5 }
+    ]
+  },
+  "ARAM_ProteinShake": {
+    "function": "Ganas poder de curación y escudos según tu armadura y resistencia mágica adicionales.",
+    "fit": [
+      { "tag": "heal_shield", "weight": 0.9 },
+      { "tag": "enchanter", "weight": 0.8 },
+      { "tag": "tank", "weight": 0.7 },
+      { "tag": "frontline", "weight": 0.6 }
+    ]
+  },
+  "ARAM_ScopiestWeapons": {
+    "function": "Aumenta tu alcance de ataque (250; 150 en ARAM).",
+    "fit": [
+      { "tag": "poke", "weight": 1.0 },
+      { "tag": "marksman", "weight": 0.9 },
+      { "tag": "mage", "weight": 0.7 },
+      { "tag": "late_game", "weight": 0.7 }
+    ]
+  },
+  "ARAM_TapDancer": {
+    "function": "Tus ataques acumulan velocidad de movimiento; además ganas velocidad de ataque según tu velocidad de movimiento total.",
+    "fit": [
+      { "tag": "mobility", "weight": 0.9 },
+      { "tag": "auto_attack", "weight": 0.8 },
+      { "tag": "on_hit", "weight": 0.7 },
+      { "tag": "dps", "weight": 0.7 }
+    ]
+  },
+  "ARAM_TransmuteChaos": {
+    "function": "Ganas dos aumentos completamente aleatorios.",
+    "fit": [
+      { "tag": "utility", "weight": 1.0 },
+      { "tag": "economy", "weight": 1.0 }
+    ],
+    "notes": ["El resultado es aleatorio: no se puede evaluar por composición."]
+  },
+  "ARAM_UltimateRevolution": {
+    "function": "Lanzar tu definitiva reinicia su enfriamiento (75 s; se reinicia al morir).",
+    "fit": [
+      { "tag": "burst", "weight": 0.8 },
+      { "tag": "mage", "weight": 0.7 },
+      { "tag": "assassin", "weight": 0.7 },
+      { "tag": "late_game", "weight": 0.6 }
+    ]
+  },
+  "ARAM_WindspeakersBlessing": {
+    "function": "Curar o escudar otorga armadura y resistencia mágica al objetivo durante 3 s.",
+    "fit": [
+      { "tag": "heal_shield", "weight": 0.9 },
+      { "tag": "enchanter", "weight": 0.9 },
+      { "tag": "support", "weight": 0.8 },
+      { "tag": "frontline", "weight": 0.5 }
+    ]
+  },
+  "ARAM_Earthwake": {
+    "function": "Hacer dash o blink deja un rastro que explota e inflige daño físico en área.",
+    "fit": [
+      { "tag": "mobility", "weight": 0.9 },
+      { "tag": "assassin", "weight": 0.8 },
+      { "tag": "engage", "weight": 0.6 },
+      { "tag": "tank", "weight": 0.6 }
+    ]
+  },
+  "ARAM_FeyMagic": {
+    "function": "Tu definitiva polimorfa a los enemigos dañados durante 2 s.",
+    "fit": [
+      { "tag": "utility", "weight": 0.8 },
+      { "tag": "mage", "weight": 0.8 },
+      { "tag": "catch", "weight": 0.7 }
+    ]
+  },
+  "ARAM_Archmage": {
+    "function": "Al lanzar una habilidad reduces un 30% el enfriamiento de otra habilidad aleatoria.",
+    "fit": [
+      { "tag": "mage", "weight": 0.9 },
+      { "tag": "ap", "weight": 0.8 },
+      { "tag": "burst", "weight": 0.7 }
+    ]
+  },
+  "ARAM_HeavyHitter": {
+    "function": "Tus ataques básicos infligen daño físico adicional igual al 3,5% de tu vida máxima.",
+    "fit": [
+      { "tag": "bruiser", "weight": 0.8 },
+      { "tag": "tank", "weight": 0.7 },
+      { "tag": "frontline", "weight": 0.7 },
+      { "tag": "on_hit", "weight": 0.7 },
+      { "tag": "dps", "weight": 0.6 }
+    ]
+  }
+}

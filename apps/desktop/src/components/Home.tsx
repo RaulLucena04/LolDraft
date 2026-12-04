@@ -17,6 +17,7 @@ interface HomeProps {
   autoImporting: boolean;
   onNewDraft: (side: Side) => void;
   onSoloq: () => void;
+  onAram: () => void;
   onOpenSession: (id: string) => void;
   onDeleteSession: (id: string) => void;
   onSync: () => void;
@@ -34,6 +35,7 @@ export function Home({
   autoImporting,
   onNewDraft,
   onSoloq,
+  onAram,
   onOpenSession,
   onDeleteSession,
   onSync,
@@ -157,6 +159,29 @@ export function Home({
                 </span>
               </span>
               <span className="text-lg text-gold/70 transition group-hover:translate-x-0.5">
+                →
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onAram}
+              className="group relative mt-3 flex w-full items-center gap-3 border border-teal/40 bg-teal/[0.06] px-4 py-3 pl-6 text-left transition hover:border-teal hover:bg-teal/10"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute inset-y-0 left-0 w-0.5 bg-teal"
+              />
+              <span className="relative flex-1">
+                <span className="flex items-center gap-2 font-display text-sm font-bold uppercase tracking-[0.08em] text-ink">
+                  ARAM: Caos
+                </span>
+                <span className="mt-1 block text-xs leading-relaxed text-muted">
+                  Elige tu campeón y los cinco rivales: objetos adaptados y
+                  aumentos priorizados. Sin runas.
+                </span>
+              </span>
+              <span className="text-lg text-teal/70 transition group-hover:translate-x-0.5">
                 →
               </span>
             </button>

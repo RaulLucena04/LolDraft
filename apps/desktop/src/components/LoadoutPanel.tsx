@@ -62,7 +62,7 @@ function reasonDetail(item: LoadoutItem): string {
   return [item.function, ...reasons].join("\n\n");
 }
 
-function ItemIcon({
+export function ItemIcon({
   item,
   size = "md",
 }: {
@@ -95,7 +95,7 @@ function ItemIcon({
   );
 }
 
-function ScoreChip({ score }: { score: number }) {
+export function ScoreChip({ score }: { score: number }) {
   return (
     <span
       className="chip tabular border-line/80 text-muted"
@@ -106,7 +106,7 @@ function ScoreChip({ score }: { score: number }) {
   );
 }
 
-function ItemCard({ item, dense = false }: { item: LoadoutItem; dense?: boolean }) {
+export function ItemCard({ item, dense = false }: { item: LoadoutItem; dense?: boolean }) {
   return (
     <div
       className={`rounded-lg border bg-bg/40 p-2 ${CATEGORY_BORDER[item.category]}`}

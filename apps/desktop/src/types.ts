@@ -666,6 +666,48 @@ export interface Loadout {
   customCore: boolean;
 }
 
+export type AugmentRarity = "silver" | "gold" | "prismatic";
+
+/** Aumento priorizado para ARAM: Caos. */
+export interface AramAugment {
+  id: string;
+  name: string;
+  rarity: AugmentRarity;
+  /** Etiquetas oficiales de Riot (`damage`, `resilience`, ...). */
+  tags: string[];
+  /** Nombre del archivo local en `/augments/<icon>.png`. */
+  icon: string;
+  function: string;
+  notes: string[];
+  /** Encaje funcional 0..100; no es una probabilidad de que salga. */
+  score: number;
+  reasons: LoadoutReason[];
+}
+
+/** Objetos y aumentos recomendados para ARAM: Caos. */
+export interface AramLoadout {
+  champion: number;
+  championName: string;
+  starter: LoadoutItem | null;
+  boots: LoadoutItem | null;
+  core: LoadoutItem[];
+  situational: LoadoutItem[];
+  augments: AramAugment[];
+  threats: LoadoutThreat[];
+  profileSource: LoadoutProfileSource;
+  profileInferred: boolean;
+  caveats: string[];
+  catalogVersion: string;
+  augmentCatalogVersion: string;
+  rulesVersion: string;
+  augmentRulesVersion: string;
+  catalogItemCount: number;
+  augmentTotal: number;
+  augmentCurated: number;
+  enemyPicks: number;
+  enemyConfidence: number;
+}
+
 /** Resultado de consultar el canal de actualizaciones. */
 export interface UpdateCheck {
   currentVersion: string;

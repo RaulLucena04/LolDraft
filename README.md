@@ -70,6 +70,12 @@ puntuación. No habrá explicaciones generadas a posteriori ni un LLM inventando
   físico/mágico, CC, sustain, tanques…), exige coherencia de daño AD/AP y solo muestra objetos
   situacionales cuando el rival presenta la amenaza que contrarrestan. Explica cada sugerencia y
   etiqueta el encaje como plantilla/regla, nunca como winrate. No requiere importar JSON.
+- **ARAM: Caos:** pantalla propia para elegir tu campeón y los cinco rivales. Recomienda objetos
+  adaptados (inicio de Guardián, sin objetos de carril/jungla/support) y una lista priorizada de
+  aumentos según el campeón y la composición. Las runas no aparecen porque en este modo están
+  desactivadas. El catálogo de aumentos viene de CommunityDragon (nombre, rareza, etiquetas e icono);
+  solo los que tienen función curada se puntúan, y la lista se presenta como prioridad de encaje, no
+  como probabilidad de que salgan.
 - **CounterStats:** los rivales leídos enlazan a su página pública de CounterStats. La app no copia ni
   redistribuye esas estadísticas; abre la fuente externa para quien quiera consultar el enfrentamiento.
 - **Builds importadas (opcional):** dataset JSON por campeón, rol y cola para quien quiera una build
@@ -187,13 +193,13 @@ coincide con todos los manifiestos, repite formato, clippy y pruebas, compila el
 instalador, genera y verifica `latest.json` y publica la release:
 
 ```powershell
-npm run release -- --bump-only --version 0.1.16
-git add -A; git commit -m "Prepara la versión 0.1.16"
-git tag v0.1.16
-git push origin main v0.1.16
+npm run release -- --bump-only --version 0.1.17
+git add -A; git commit -m "Prepara la versión 0.1.17"
+git tag v0.1.17
+git push origin main v0.1.17
 ```
 
-Las notas se leen de `.github/release-notes/v0.1.16.md` si existe; también se
+Las notas se leen de `.github/release-notes/v0.1.17.md` si existe; también se
 puede lanzar a mano desde **Actions → Release** indicando la etiqueta. El flujo
 local con `npm run release -- --github` sigue funcionando igual.
 
@@ -232,6 +238,8 @@ La CI de GitHub Actions ejecuta estas comprobaciones en Windows; el workflow
 | `apps/desktop/public/champions` | Retratos empaquetados de Data Dragon. |
 | `apps/desktop/public/items` | Iconos de objetos empaquetados de Data Dragon. |
 | `apps/desktop/public/runes` | Iconos de runas clave empaquetados de Data Dragon. |
+| `apps/desktop/public/augments` | Iconos de aumentos de ARAM: Caos (CommunityDragon). |
+| `crates/loldraft-engine/data/aram-augments-v1.json` | Catálogo de aumentos de ARAM: Caos generado y validado. |
 | `apps/desktop/public/fonts` | Tipografía de títulos Cinzel (SIL OFL, licencia incluida). |
 | `scripts/fetch-static-data.mjs` | Generador reproducible de la semilla, retratos, iconos y nombres oficiales del catálogo. |
 
@@ -241,7 +249,8 @@ La CI de GitHub Actions ejecuta estas comprobaciones en Windows; el workflow
 `draft_undo`, `draft_redo`, `draft_set_role`, `draft_list`, `draft_load`, `draft_delete`,
 `profiles_list`, `profiles_import_pilot`, `profiles_import_proposal`, `profiles_import_set`,
 `profiles_activate`, `profile_champion`, `analysis_current`, `recommendations_current`,
-`soloq_recommend`, `loadout_recommend`, `lcu_champ_select`, `stats_list`, `stats_import_json`,
+`soloq_recommend`, `loadout_recommend`, `aram_recommend`, `lcu_champ_select`, `stats_list`,
+`stats_import_json`,
 `stats_import_csv`, `stats_activate`, `stats_delete`, `builds_list`, `builds_import_json`,
 `builds_activate`, `builds_delete`, `builds_for`, `settings_get`, `settings_update`, `update_check`,
 `update_install`, `open_external`.
@@ -294,6 +303,7 @@ La UI no recalcula reglas ni asignaciones: consume los DTOs que produce Rust.
 | [09 — Curación de perfiles](docs/09-curacion-perfiles.md) | CLI, flujo de revisión, límites y honestidad |
 | [10 — Modo SoloQ](docs/10-modo-soloq.md) | Sincronización con el cliente, pick propio y mejor pick por turno |
 | [11 — Instalación y actualizaciones](docs/11-instalacion-actualizaciones.md) | Instalador NSIS, canal `latest.json`, botón de actualizar y límites |
+| [12 — Modo ARAM: Caos](docs/12-modo-aram-caos.md) | Objetos adaptados, aumentos priorizados y procedencia |
 
 ## Principios del proyecto
 

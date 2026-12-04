@@ -1,0 +1,3979 @@
+{
+  "schema": "1",
+  "version": "16.23",
+  "source": "CommunityDragon (Riot Games)",
+  "license": "Datos del juego de Riot Games; curación propia de LolDraft",
+  "augmentCount": 188,
+  "curatedCount": 84,
+  "augments": [
+    {
+      "id": "StabbyStabby",
+      "name": "¿A que te pincho?",
+      "rarity": "silver",
+      "tags": [
+        "classicish"
+      ],
+      "icon": "stabby_stabby",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_SlapAround",
+      "name": "A cachetazo limpio",
+      "rarity": "silver",
+      "tags": [
+        "damage",
+        "resilience"
+      ],
+      "icon": "slaparound",
+      "function": "Inmovilizar o groundear a un rival te otorga fuerza adaptativa acumulable.",
+      "fit": [
+        {
+          "tag": "engage",
+          "weight": 0.8
+        },
+        {
+          "tag": "tank",
+          "weight": 0.6
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.6
+        },
+        {
+          "tag": "bruiser",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ItsGoTime",
+      "name": "A ponerse en marca",
+      "rarity": "silver",
+      "tags": [
+        "speed"
+      ],
+      "icon": "genericabilityaugmenticon_silver",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_ADAPt",
+      "name": "A-DA-PH-TARSE",
+      "rarity": "silver",
+      "tags": [
+        "general"
+      ],
+      "icon": "adapt",
+      "function": "Convierte todo tu daño de ataque adicional en poder de habilidad y aumenta tu AP un 15%.",
+      "fit": [
+        {
+          "tag": "mage",
+          "weight": 1
+        },
+        {
+          "tag": "ap",
+          "weight": 1
+        },
+        {
+          "tag": "burst",
+          "weight": 0.5
+        },
+        {
+          "tag": "late_game",
+          "weight": 0.4
+        }
+      ],
+      "counters": [],
+      "notes": [
+        "Solo aporta si generas daño de ataque adicional; en un campeón de AP puro no hace nada."
+      ]
+    },
+    {
+      "id": "ARAM_StackosaurusRex",
+      "name": "Acumulasaurio Rex",
+      "rarity": "silver",
+      "tags": [
+        "utility"
+      ],
+      "icon": "stackosaurusrex",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "SwiftAndSafe",
+      "name": "Ágil e invulnerable",
+      "rarity": "silver",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "swiftandsafe",
+      "function": "Tras un dash o blink obtienes un escudo que absorbe daño durante 2 s.",
+      "fit": [
+        {
+          "tag": "mobility",
+          "weight": 0.7
+        },
+        {
+          "tag": "assassin",
+          "weight": 0.7
+        },
+        {
+          "tag": "durability",
+          "weight": 0.5
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.5
+        }
+      ],
+      "counters": [
+        {
+          "threat": "burst",
+          "weight": 0.6
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "ARAM_IceCold",
+      "name": "Algidez",
+      "rarity": "silver",
+      "tags": [
+        "utility"
+      ],
+      "icon": "icecold",
+      "function": "Tus efectos de ralentización reducen 75 más la velocidad de movimiento del objetivo.",
+      "fit": [
+        {
+          "tag": "catch",
+          "weight": 0.8
+        },
+        {
+          "tag": "utility",
+          "weight": 0.7
+        },
+        {
+          "tag": "engage",
+          "weight": 0.5
+        },
+        {
+          "tag": "tank",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "TrustyWeapon",
+      "name": "Arma de confianza",
+      "rarity": "silver",
+      "tags": [
+        "damage"
+      ],
+      "icon": "genericabilityaugmenticon_silver",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_ScopedWeapons",
+      "name": "Armas con mira telescópica",
+      "rarity": "silver",
+      "tags": [
+        "general"
+      ],
+      "icon": "scopedweapons",
+      "function": "Aumenta tu alcance de ataque (75; 50 en ARAM).",
+      "fit": [
+        {
+          "tag": "poke",
+          "weight": 0.8
+        },
+        {
+          "tag": "marksman",
+          "weight": 0.8
+        },
+        {
+          "tag": "mage",
+          "weight": 0.6
+        },
+        {
+          "tag": "late_game",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "KillSecured",
+      "name": "Asesinato asegurado",
+      "rarity": "silver",
+      "tags": [
+        "speed"
+      ],
+      "icon": "killsecure",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Juiced",
+      "name": "Bien exprimido",
+      "rarity": "silver",
+      "tags": [
+        "general"
+      ],
+      "icon": "juiced",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_FirstAidKit",
+      "name": "Botiquín",
+      "rarity": "silver",
+      "tags": [
+        "utility",
+        "resilience"
+      ],
+      "icon": "firstaidkit",
+      "function": "Aumenta un 20% el poder de curación y de escudos.",
+      "fit": [
+        {
+          "tag": "heal_shield",
+          "weight": 0.9
+        },
+        {
+          "tag": "enchanter",
+          "weight": 0.9
+        },
+        {
+          "tag": "support",
+          "weight": 0.8
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Goredrink",
+      "name": "Chupasangre",
+      "rarity": "silver",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "goredrink",
+      "function": "Otorga un 15% de omnivampirismo.",
+      "fit": [
+        {
+          "tag": "bruiser",
+          "weight": 0.7
+        },
+        {
+          "tag": "assassin",
+          "weight": 0.7
+        },
+        {
+          "tag": "dps",
+          "weight": 0.7
+        },
+        {
+          "tag": "sustain",
+          "weight": 0.6
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_BluntForce",
+      "name": "Con la mano abierta",
+      "rarity": "silver",
+      "tags": [
+        "damage"
+      ],
+      "icon": "bluntforce",
+      "function": "Aumenta tu daño de ataque un 20%.",
+      "fit": [
+        {
+          "tag": "ad",
+          "weight": 0.9
+        },
+        {
+          "tag": "marksman",
+          "weight": 0.7
+        },
+        {
+          "tag": "bruiser",
+          "weight": 0.7
+        },
+        {
+          "tag": "assassin",
+          "weight": 0.7
+        },
+        {
+          "tag": "dps",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_ShadowRunner",
+      "name": "Corredor de la penumbra",
+      "rarity": "silver",
+      "tags": [
+        "speed"
+      ],
+      "icon": "shadowrunner",
+      "function": "Tras un dash, blink o salir de sigilo ganas 300 de velocidad de movimiento durante 2 s.",
+      "fit": [
+        {
+          "tag": "mobility",
+          "weight": 0.9
+        },
+        {
+          "tag": "assassin",
+          "weight": 0.8
+        },
+        {
+          "tag": "engage",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "DoubleDefense",
+      "name": "Cuenta conmigo",
+      "rarity": "silver",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "genericabilityaugmenticon_silver",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "DrinkUp",
+      "name": "De un trago",
+      "rarity": "silver",
+      "tags": [
+        "classicish"
+      ],
+      "icon": "drink_up",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_UltimateUnstoppable",
+      "name": "Definitiva imparable",
+      "rarity": "silver",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "ultimateunstoppable",
+      "function": "Lanzar tu definitiva te otorga inmunidad a control de masas durante 3 s.",
+      "fit": [
+        {
+          "tag": "durability",
+          "weight": 0.7
+        },
+        {
+          "tag": "engage",
+          "weight": 0.7
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.6
+        },
+        {
+          "tag": "tank",
+          "weight": 0.5
+        }
+      ],
+      "counters": [
+        {
+          "threat": "hard_cc",
+          "weight": 0.7
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "Flash2",
+      "name": "Destello 2",
+      "rarity": "silver",
+      "tags": [
+        "general"
+      ],
+      "icon": "flash2",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Flashbang",
+      "name": "Destello explosivo",
+      "rarity": "silver",
+      "tags": [
+        "speed",
+        "damage"
+      ],
+      "icon": "flashbang",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Deft",
+      "name": "Destreza",
+      "rarity": "silver",
+      "tags": [
+        "speed"
+      ],
+      "icon": "deft",
+      "function": "Otorga un 60% de velocidad de ataque adicional.",
+      "fit": [
+        {
+          "tag": "auto_attack",
+          "weight": 0.9
+        },
+        {
+          "tag": "marksman",
+          "weight": 0.9
+        },
+        {
+          "tag": "on_hit",
+          "weight": 0.8
+        },
+        {
+          "tag": "dps",
+          "weight": 0.7
+        },
+        {
+          "tag": "ad",
+          "weight": 0.4
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Snowday",
+      "name": "Día de nieve",
+      "rarity": "silver",
+      "tags": [
+        "utility"
+      ],
+      "icon": "snowday",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_LegDay",
+      "name": "Día de pierna",
+      "rarity": "silver",
+      "tags": [
+        "speed"
+      ],
+      "icon": "legday",
+      "function": "Otorga 50 de velocidad de movimiento y un 50% de resistencia a ralentizaciones.",
+      "fit": [
+        {
+          "tag": "mobility",
+          "weight": 0.9
+        },
+        {
+          "tag": "engage",
+          "weight": 0.6
+        },
+        {
+          "tag": "tank",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Erosion",
+      "name": "Erosión",
+      "rarity": "silver",
+      "tags": [
+        "utility",
+        "damage"
+      ],
+      "icon": "erosion",
+      "function": "Cada instancia de daño reduce la armadura y la resistencia mágica del rival un 1,5%, hasta 20 acumulaciones (30%).",
+      "fit": [
+        {
+          "tag": "dps",
+          "weight": 0.8
+        },
+        {
+          "tag": "anti_tank",
+          "weight": 0.8
+        },
+        {
+          "tag": "on_hit",
+          "weight": 0.6
+        },
+        {
+          "tag": "ad",
+          "weight": 0.5
+        },
+        {
+          "tag": "ap",
+          "weight": 0.5
+        }
+      ],
+      "counters": [
+        {
+          "threat": "tanks",
+          "weight": 0.8
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "ARAM_escAPADe",
+      "name": "EscaPHaDA",
+      "rarity": "silver",
+      "tags": [
+        "general"
+      ],
+      "icon": "escapade",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "MightyShield",
+      "name": "Escudo de fuerza",
+      "rarity": "silver",
+      "tags": [
+        "damage"
+      ],
+      "icon": "mightyshield",
+      "function": "Al ganar un escudo obtienes fuerza adaptativa durante 3 s.",
+      "fit": [
+        {
+          "tag": "heal_shield",
+          "weight": 0.7
+        },
+        {
+          "tag": "tank",
+          "weight": 0.5
+        },
+        {
+          "tag": "bruiser",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_SonicBoom",
+      "name": "Explosión sónica",
+      "rarity": "silver",
+      "tags": [
+        "ally",
+        "utility"
+      ],
+      "icon": "sonicboom",
+      "function": "Curar o escudar a un aliado inflige daño verdadero y ralentiza a los enemigos cercanos.",
+      "fit": [
+        {
+          "tag": "heal_shield",
+          "weight": 0.8
+        },
+        {
+          "tag": "enchanter",
+          "weight": 0.8
+        },
+        {
+          "tag": "support",
+          "weight": 0.7
+        },
+        {
+          "tag": "catch",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "Adamant",
+      "name": "Firme",
+      "rarity": "silver",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "adamant",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "Twinfire",
+      "name": "Fuego gemelo",
+      "rarity": "silver",
+      "tags": [
+        "damage"
+      ],
+      "icon": "twinfire",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Firefox",
+      "name": "Fuego zorruno",
+      "rarity": "silver",
+      "tags": [
+        "speed",
+        "damage"
+      ],
+      "icon": "firfox",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "DoubleStrike",
+      "name": "Golpe doble",
+      "rarity": "silver",
+      "tags": [
+        "damage"
+      ],
+      "icon": "adamant",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "WardingWeapon",
+      "name": "Guardián adaptable",
+      "rarity": "silver",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "genericabilityaugmenticon_silver",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_WitchfulThinking",
+      "name": "Ideas mágicas",
+      "rarity": "silver",
+      "tags": [
+        "damage",
+        "general"
+      ],
+      "icon": "witchfulthinking",
+      "function": "Otorga entre 20 y 80 de poder de habilidad según el nivel.",
+      "fit": [
+        {
+          "tag": "ap",
+          "weight": 0.9
+        },
+        {
+          "tag": "mage",
+          "weight": 0.8
+        },
+        {
+          "tag": "burst",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_DiveBomber",
+      "name": "Incursión bombardera",
+      "rarity": "silver",
+      "tags": [
+        "ally",
+        "damage"
+      ],
+      "icon": "divebomber",
+      "function": "Al morir explotas e infliges daño verdadero igual al 20% de la vida máxima de los rivales cercanos.",
+      "fit": [
+        {
+          "tag": "engage",
+          "weight": 0.7
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.5
+        },
+        {
+          "tag": "tank",
+          "weight": 0.5
+        },
+        {
+          "tag": "anti_tank",
+          "weight": 0.4
+        }
+      ],
+      "counters": [
+        {
+          "threat": "tanks",
+          "weight": 0.5
+        }
+      ],
+      "notes": [
+        "Depende de morir; no es una fuente de daño fiable mientras estás vivo."
+      ]
+    },
+    {
+      "id": "DipDiveDodge",
+      "name": "Ira imparable",
+      "rarity": "silver",
+      "tags": [
+        "classicish"
+      ],
+      "icon": "stabby_stabby",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "Upgrade_ZzRotPortal",
+      "name": "Mejora: Portal Zz'Rot",
+      "rarity": "silver",
+      "tags": [
+        "classicish"
+      ],
+      "icon": "upgrade_zzrotportal",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_MindtoMatter",
+      "name": "Mente y materia",
+      "rarity": "silver",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "mindtomatter",
+      "function": "Ganas vida adicional igual al 50% de tu maná máximo.",
+      "fit": [
+        {
+          "tag": "mana",
+          "weight": 0.9
+        },
+        {
+          "tag": "tank",
+          "weight": 0.7
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.6
+        },
+        {
+          "tag": "durability",
+          "weight": 0.6
+        },
+        {
+          "tag": "mage",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "DontChangeTheChannel",
+      "name": "No cambies de canal",
+      "rarity": "silver",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "dontchangethechannel",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_DontBlink",
+      "name": "No parpadees",
+      "rarity": "silver",
+      "tags": [
+        "damage"
+      ],
+      "icon": "dontblink",
+      "function": "Ganas un 1% de daño por cada 10 de velocidad de movimiento que tengas por encima del rival.",
+      "fit": [
+        {
+          "tag": "mobility",
+          "weight": 0.9
+        },
+        {
+          "tag": "dps",
+          "weight": 0.5
+        },
+        {
+          "tag": "marksman",
+          "weight": 0.4
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_HeavyHitter",
+      "name": "Peso pesado",
+      "rarity": "silver",
+      "tags": [
+        "resilience",
+        "damage"
+      ],
+      "icon": "heavyhitter",
+      "function": "Tus ataques básicos infligen daño físico adicional igual al 3,5% de tu vida máxima.",
+      "fit": [
+        {
+          "tag": "bruiser",
+          "weight": 0.8
+        },
+        {
+          "tag": "tank",
+          "weight": 0.7
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.7
+        },
+        {
+          "tag": "on_hit",
+          "weight": 0.7
+        },
+        {
+          "tag": "dps",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "EscapePlan",
+      "name": "Plan de huida",
+      "rarity": "silver",
+      "tags": [
+        "speed",
+        "resilience"
+      ],
+      "icon": "escapeplan",
+      "function": "Bajo el 35% de vida obtienes un escudo del 65% de tu vida máxima y 150% de velocidad de movimiento durante 5,5 s.",
+      "fit": [
+        {
+          "tag": "durability",
+          "weight": 0.8
+        },
+        {
+          "tag": "tank",
+          "weight": 0.6
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.6
+        },
+        {
+          "tag": "mobility",
+          "weight": 0.4
+        }
+      ],
+      "counters": [
+        {
+          "threat": "burst",
+          "weight": 0.8
+        },
+        {
+          "threat": "dps",
+          "weight": 0.5
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "Poltergeist",
+      "name": "Poltergeist",
+      "rarity": "silver",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "poltergeist",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_LightemUp",
+      "name": "Que ardan",
+      "rarity": "silver",
+      "tags": [
+        "damage"
+      ],
+      "icon": "lightemup",
+      "function": "Los ataques básicos acumulan cargas; la cuarta lanza 4 misiles con daño mágico y efectos on-hit.",
+      "fit": [
+        {
+          "tag": "on_hit",
+          "weight": 0.8
+        },
+        {
+          "tag": "auto_attack",
+          "weight": 0.8
+        },
+        {
+          "tag": "marksman",
+          "weight": 0.7
+        },
+        {
+          "tag": "dps",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "TitansPulse",
+      "name": "Resolución constante",
+      "rarity": "silver",
+      "tags": [
+        "damage"
+      ],
+      "icon": "genericabilityaugmenticon_silver",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "SummonersSafari",
+      "name": "Safari del invocador",
+      "rarity": "silver",
+      "tags": [
+        "classicish"
+      ],
+      "icon": "stabby_stabby",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_SustainingStrike",
+      "name": "Sifón",
+      "rarity": "silver",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "genericabilityaugmenticon_silver",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_TankItOrLeaveIt",
+      "name": "Tanques y mazmorras",
+      "rarity": "silver",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "tankitorleaveit",
+      "function": "Ganas probabilidad de reducir un 20% un golpe según tu probabilidad de crítico, más un 25% de crítico.",
+      "fit": [
+        {
+          "tag": "tank",
+          "weight": 0.8
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.8
+        },
+        {
+          "tag": "durability",
+          "weight": 0.8
+        }
+      ],
+      "counters": [
+        {
+          "threat": "burst",
+          "weight": 0.7
+        },
+        {
+          "threat": "dps",
+          "weight": 0.6
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Typhoon",
+      "name": "Tifón",
+      "rarity": "silver",
+      "tags": [
+        "damage"
+      ],
+      "icon": "typhoon",
+      "function": "Tus ataques básicos lanzan un misil a un enemigo cercano con un 30% de tu daño de ataque y efectos on-hit.",
+      "fit": [
+        {
+          "tag": "on_hit",
+          "weight": 0.8
+        },
+        {
+          "tag": "auto_attack",
+          "weight": 0.8
+        },
+        {
+          "tag": "dps",
+          "weight": 0.7
+        },
+        {
+          "tag": "marksman",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_TransmuteGold",
+      "name": "Transmutar: Oro",
+      "rarity": "silver",
+      "tags": [
+        "utility"
+      ],
+      "icon": "transmutegold",
+      "function": "Ganas un aumento aleatorio de rareza oro.",
+      "fit": [
+        {
+          "tag": "utility",
+          "weight": 1
+        },
+        {
+          "tag": "economy",
+          "weight": 1
+        }
+      ],
+      "counters": [],
+      "notes": [
+        "El resultado es aleatorio: no se puede evaluar por composición."
+      ]
+    },
+    {
+      "id": "VeilOfWarding",
+      "name": "Velo de la protección",
+      "rarity": "silver",
+      "tags": [
+        "utility"
+      ],
+      "icon": "poltergeist",
+      "function": "Obtienes un escudo mágico que bloquea la siguiente habilidad hostil (30 s de enfriamiento).",
+      "fit": [
+        {
+          "tag": "durability",
+          "weight": 0.7
+        },
+        {
+          "tag": "tank",
+          "weight": 0.5
+        },
+        {
+          "tag": "utility",
+          "weight": 0.5
+        }
+      ],
+      "counters": [
+        {
+          "threat": "poke",
+          "weight": 0.8
+        },
+        {
+          "threat": "catch",
+          "weight": 0.7
+        },
+        {
+          "threat": "magic",
+          "weight": 0.5
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Zealot",
+      "name": "Zealot",
+      "rarity": "silver",
+      "tags": [
+        "general"
+      ],
+      "icon": "zealot",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_GetExcited",
+      "name": "¡A tope!",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "getexcited",
+      "function": "Al conseguir una muerte ganas un 100% de velocidad de movimiento y un 15% de velocidad de ataque durante 4 s.",
+      "fit": [
+        {
+          "tag": "assassin",
+          "weight": 0.8
+        },
+        {
+          "tag": "mobility",
+          "weight": 0.7
+        },
+        {
+          "tag": "dps",
+          "weight": 0.6
+        },
+        {
+          "tag": "marksman",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_YowchMyCoins",
+      "name": "¡Ay, mis monedas!",
+      "rarity": "gold",
+      "tags": [
+        "economy"
+      ],
+      "icon": "youchmycoins",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "Bonk",
+      "name": "¡PALAZO!",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "bonk",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_OkBoomerang",
+      "name": "A tope con el bumerán",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "okboomerang",
+      "function": "Lanza automáticamente un bumerán al rival más cercano cada 10 s.",
+      "fit": [
+        {
+          "tag": "poke",
+          "weight": 0.7
+        },
+        {
+          "tag": "mage",
+          "weight": 0.5
+        },
+        {
+          "tag": "ad",
+          "weight": 0.5
+        },
+        {
+          "tag": "utility",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_SoulSiphon",
+      "name": "Absorbealmas",
+      "rarity": "gold",
+      "tags": [
+        "damage",
+        "resilience"
+      ],
+      "icon": "soulsiphon",
+      "function": "Tus críticos te curan un 12% del daño infligido; además ganas un 25% de crítico.",
+      "fit": [
+        {
+          "tag": "crit",
+          "weight": 0.9
+        },
+        {
+          "tag": "marksman",
+          "weight": 0.8
+        },
+        {
+          "tag": "auto_attack",
+          "weight": 0.7
+        },
+        {
+          "tag": "sustain",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "Nightstalking",
+      "name": "Acecho nocturno",
+      "rarity": "gold",
+      "tags": [
+        "utility"
+      ],
+      "icon": "nightstalking",
+      "function": "Al matar a un rival en menos de 3 s te vuelves invisible 1,5 s y ganas un 40% de velocidad de movimiento.",
+      "fit": [
+        {
+          "tag": "assassin",
+          "weight": 0.9
+        },
+        {
+          "tag": "mobility",
+          "weight": 0.8
+        },
+        {
+          "tag": "burst",
+          "weight": 0.7
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "GrandmasChiliOil",
+      "name": "Aceite picante de la yaya",
+      "rarity": "gold",
+      "tags": [
+        "damage",
+        "utility"
+      ],
+      "icon": "grandmaschilioil",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_SearingDawn",
+      "name": "Albor incandescente",
+      "rarity": "gold",
+      "tags": [
+        "damage",
+        "ally"
+      ],
+      "icon": "searingdawn",
+      "function": "Tus habilidades marcan al rival para que el siguiente golpe aliado inflija daño mágico extra.",
+      "fit": [
+        {
+          "tag": "support",
+          "weight": 0.7
+        },
+        {
+          "tag": "mage",
+          "weight": 0.7
+        },
+        {
+          "tag": "ap",
+          "weight": 0.7
+        },
+        {
+          "tag": "utility",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_EtherealWeapon",
+      "name": "Arma etérea",
+      "rarity": "gold",
+      "tags": [
+        "damage",
+        "utility"
+      ],
+      "icon": "etherealweapon",
+      "function": "Tus habilidades aplican efectos on-hit.",
+      "fit": [
+        {
+          "tag": "on_hit",
+          "weight": 0.9
+        },
+        {
+          "tag": "mage",
+          "weight": 0.7
+        },
+        {
+          "tag": "ap",
+          "weight": 0.6
+        },
+        {
+          "tag": "auto_attack",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_ScopierWeapons",
+      "name": "Armas más telescópicas",
+      "rarity": "gold",
+      "tags": [
+        "general"
+      ],
+      "icon": "scopierweapons",
+      "function": "Aumenta tu alcance de ataque (200; 100 en ARAM).",
+      "fit": [
+        {
+          "tag": "poke",
+          "weight": 0.9
+        },
+        {
+          "tag": "marksman",
+          "weight": 0.8
+        },
+        {
+          "tag": "mage",
+          "weight": 0.6
+        },
+        {
+          "tag": "late_game",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "SpecializedEmpowerment",
+      "name": "Búsqueda del poder",
+      "rarity": "gold",
+      "tags": [
+        "damage",
+        "quest"
+      ],
+      "icon": "marksmage",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "FishBait",
+      "name": "Cebo para tiburones",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "fishbait",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_BigBrain",
+      "name": "Cerebro galaxia",
+      "rarity": "gold",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "bigbrain",
+      "function": "Obtienes un escudo que absorbe un 300% de tu AP; se repone al reaparecer y cada 70 s.",
+      "fit": [
+        {
+          "tag": "ap",
+          "weight": 0.9
+        },
+        {
+          "tag": "mage",
+          "weight": 0.8
+        },
+        {
+          "tag": "durability",
+          "weight": 0.7
+        },
+        {
+          "tag": "late_game",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "PressureCooker",
+      "name": "Cocina a presión",
+      "rarity": "gold",
+      "tags": [
+        "damage",
+        "questline"
+      ],
+      "icon": "questpressurecooker",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_OutlawsGrit",
+      "name": "Coraje del forajido",
+      "rarity": "gold",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "outlawsgrit",
+      "function": "Hacer dash o blink otorga armadura y resistencia mágica acumulables hasta 5 veces.",
+      "fit": [
+        {
+          "tag": "mobility",
+          "weight": 0.7
+        },
+        {
+          "tag": "tank",
+          "weight": 0.6
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.6
+        },
+        {
+          "tag": "bruiser",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "GrowthSpurt",
+      "name": "Crecimiento salvaje",
+      "rarity": "gold",
+      "tags": [
+        "utility"
+      ],
+      "icon": "growthspurt",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "DontStopCleavin",
+      "name": "Cuchilla negra porque negra tengo el alma",
+      "rarity": "gold",
+      "tags": [
+        "classicish"
+      ],
+      "icon": "dont_stop_cleaving",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_CelestialBody",
+      "name": "Cuerpo celeste",
+      "rarity": "gold",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "celestialbody",
+      "function": "Ganas 1500 de vida, pero infliges un 10% menos de daño.",
+      "fit": [
+        {
+          "tag": "tank",
+          "weight": 1
+        },
+        {
+          "tag": "frontline",
+          "weight": 1
+        },
+        {
+          "tag": "durability",
+          "weight": 0.9
+        },
+        {
+          "tag": "late_game",
+          "weight": 0.6
+        }
+      ],
+      "counters": [
+        {
+          "threat": "burst",
+          "weight": 0.7
+        }
+      ],
+      "notes": [
+        "Pierdes daño: rinde mejor en campeones que ya aportan utilidad o frontline."
+      ]
+    },
+    {
+      "id": "Equilibrium",
+      "name": "Curación comunal",
+      "rarity": "gold",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "equillibrium",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_CriticalHealing",
+      "name": "Curación crítica",
+      "rarity": "gold",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "criticalhealing",
+      "function": "Tus curas y escudos pueden crítico según tu probabilidad de crítico; además ganas un 25% de crítico.",
+      "fit": [
+        {
+          "tag": "heal_shield",
+          "weight": 0.9
+        },
+        {
+          "tag": "crit",
+          "weight": 0.8
+        },
+        {
+          "tag": "enchanter",
+          "weight": 0.7
+        },
+        {
+          "tag": "support",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_BangBang",
+      "name": "Desde el quinto pino",
+      "rarity": "gold",
+      "tags": [
+        "damage",
+        "quest"
+      ],
+      "icon": "questbangbang",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "VoidDash",
+      "name": "Deslizamiento del Vacío",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "genericabilityaugmenticon_gold",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "SoulEater",
+      "name": "Devorador de almas",
+      "rarity": "gold",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "souleater",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "EndlessDecimation",
+      "name": "Diezmo infinito",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "endlessdecimate",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "FutureSightHeartsteel",
+      "name": "Distorsión temporal: Corazón de acero",
+      "rarity": "gold",
+      "tags": [
+        "classicish",
+        "resilience"
+      ],
+      "icon": "fs_heart_steal",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "Donation",
+      "name": "Donación",
+      "rarity": "gold",
+      "tags": [
+        "utility"
+      ],
+      "icon": "donation",
+      "function": "Ganas 1750 de oro al obtener el aumento.",
+      "fit": [
+        {
+          "tag": "economy",
+          "weight": 1
+        },
+        {
+          "tag": "utility",
+          "weight": 0.8
+        },
+        {
+          "tag": "late_game",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_ThreadtheNeedle",
+      "name": "Enhebra la aguja",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "threadtheneedle",
+      "function": "Otorga un 18% de penetración de armadura y de resistencia mágica.",
+      "fit": [
+        {
+          "tag": "anti_tank",
+          "weight": 0.9
+        },
+        {
+          "tag": "dps",
+          "weight": 0.8
+        },
+        {
+          "tag": "burst",
+          "weight": 0.7
+        },
+        {
+          "tag": "ad",
+          "weight": 0.5
+        },
+        {
+          "tag": "ap",
+          "weight": 0.5
+        }
+      ],
+      "counters": [
+        {
+          "threat": "tanks",
+          "weight": 0.9
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "BrushPower",
+      "name": "Escondite entre la maleza",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "brushpower",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "SpiritOfTheJungleMain",
+      "name": "Espíritu de jungla absoluto",
+      "rarity": "gold",
+      "tags": [
+        "classicish"
+      ],
+      "icon": "spiritualpurification",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_ItsCritical",
+      "name": "Estado crítico",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "itscritical",
+      "function": "Otorga un 50% de probabilidad de crítico.",
+      "fit": [
+        {
+          "tag": "crit",
+          "weight": 1
+        },
+        {
+          "tag": "marksman",
+          "weight": 0.8
+        },
+        {
+          "tag": "auto_attack",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "Snowbomb",
+      "name": "Estallido nival",
+      "rarity": "gold",
+      "tags": [
+        "utility"
+      ],
+      "icon": "snowbomb",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_SkilledSniper",
+      "name": "Francotirador habilidoso",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "skilledsniper",
+      "function": "Acertar una habilidad básica a 600 o más unidades reduce gran parte de su enfriamiento actual.",
+      "fit": [
+        {
+          "tag": "poke",
+          "weight": 0.9
+        },
+        {
+          "tag": "mage",
+          "weight": 0.8
+        },
+        {
+          "tag": "ap",
+          "weight": 0.7
+        },
+        {
+          "tag": "late_game",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_ItsKillingTime",
+      "name": "Hora de la matanza",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "itskillingtime",
+      "function": "Al lanzar tu definitiva aplicas la marca de Zed a todos los rivales.",
+      "fit": [
+        {
+          "tag": "assassin",
+          "weight": 0.9
+        },
+        {
+          "tag": "burst",
+          "weight": 0.8
+        },
+        {
+          "tag": "ad",
+          "weight": 0.7
+        },
+        {
+          "tag": "ap",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "BloodMoneyBurn",
+      "name": "Interés explosivo",
+      "rarity": "gold",
+      "tags": [
+        "economy"
+      ],
+      "icon": "bloodmoney2",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_DivineIntervention",
+      "name": "Intervención divina",
+      "rarity": "gold",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "slowactingpainkillers",
+      "function": "Lanza automáticamente la definitiva de Taric: tú y los aliados cercanos os volvéis invulnerables 2,5 s.",
+      "fit": [
+        {
+          "tag": "support",
+          "weight": 0.9
+        },
+        {
+          "tag": "heal_shield",
+          "weight": 0.8
+        },
+        {
+          "tag": "utility",
+          "weight": 0.7
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.6
+        }
+      ],
+      "counters": [
+        {
+          "threat": "burst",
+          "weight": 0.7
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Flashy",
+      "name": "Llamativo",
+      "rarity": "gold",
+      "tags": [
+        "speed"
+      ],
+      "icon": "flashy",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_TankEngine",
+      "name": "Locomotora",
+      "rarity": "gold",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "tank_engine",
+      "function": "Cada muerte acumula un 5% de vida máxima y tamaño; pierdes el 65% de las acumulaciones al morir.",
+      "fit": [
+        {
+          "tag": "tank",
+          "weight": 0.8
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.8
+        },
+        {
+          "tag": "durability",
+          "weight": 0.8
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_PhenomenalEvil",
+      "name": "Maldad increíble",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "aram_phenomenalevil",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "SnowballUpgrade",
+      "name": "Mejora de Bola de nieve",
+      "rarity": "gold",
+      "tags": [
+        "utility"
+      ],
+      "icon": "snowballupgrade",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "Upgrade_InnervatingLocket",
+      "name": "Mejora: Medallón estimulante",
+      "rarity": "gold",
+      "tags": [
+        "classicish",
+        "utility"
+      ],
+      "icon": "upgrade_innervating",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "Upgrade_DeathFireGrasp",
+      "name": "Mejora: Tenaza de muerte ígnea",
+      "rarity": "gold",
+      "tags": [
+        "classicish",
+        "damage"
+      ],
+      "icon": "upgrade_deathfire",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "CriticalMissile",
+      "name": "Misil crítico",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "criticalmissile",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_MagicMissile",
+      "name": "Misil mágico",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "magicmissile",
+      "function": "Al dañar con una habilidad lanzas 3 misiles que infligen daño verdadero según la vida máxima del rival.",
+      "fit": [
+        {
+          "tag": "poke",
+          "weight": 0.8
+        },
+        {
+          "tag": "mage",
+          "weight": 0.8
+        },
+        {
+          "tag": "ap",
+          "weight": 0.7
+        },
+        {
+          "tag": "burst",
+          "weight": 0.6
+        },
+        {
+          "tag": "anti_tank",
+          "weight": 0.6
+        }
+      ],
+      "counters": [
+        {
+          "threat": "tanks",
+          "weight": 0.8
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "NatureIsHealing",
+      "name": "Naturaleza sanadora",
+      "rarity": "gold",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "natureishealing",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_WeeWooWeeWoo",
+      "name": "NIII NOO NIII NOOO",
+      "rarity": "gold",
+      "tags": [
+        "ally"
+      ],
+      "icon": "weewooweewoo",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "PatOnTheBack",
+      "name": "Palmadita en la espalda",
+      "rarity": "gold",
+      "tags": [],
+      "icon": "patontheback",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Quickstep",
+      "name": "Paso veloz",
+      "rarity": "gold",
+      "tags": [
+        "general"
+      ],
+      "icon": "genericabilityaugmenticon_gold",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Perseverance",
+      "name": "Perseverancia",
+      "rarity": "gold",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "perseverance",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "PinballSnowball",
+      "name": "Pinball",
+      "rarity": "gold",
+      "tags": [
+        "utility"
+      ],
+      "icon": "pinballsnowball",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Poro_Blast",
+      "name": "Porostola",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "poroblast",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "PinCushion",
+      "name": "Puercoespín",
+      "rarity": "gold",
+      "tags": [
+        "resilience",
+        "damage"
+      ],
+      "icon": "pincushion",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "SnapBack",
+      "name": "Punto de partida",
+      "rarity": "gold",
+      "tags": [
+        "damage",
+        "utility"
+      ],
+      "icon": "genericabilityaugmenticon_gold",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_SpiritualPurification",
+      "name": "Purificación espiritual",
+      "rarity": "gold",
+      "tags": [
+        "damage",
+        "utility"
+      ],
+      "icon": "spiritualpurification",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Firebrand",
+      "name": "Quemazón",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "firebrand",
+      "function": "Tus ataques aplican una quemadura que inflige daño mágico según la vida máxima y se acumula sin límite.",
+      "fit": [
+        {
+          "tag": "on_hit",
+          "weight": 0.8
+        },
+        {
+          "tag": "dps",
+          "weight": 0.8
+        },
+        {
+          "tag": "anti_tank",
+          "weight": 0.7
+        },
+        {
+          "tag": "auto_attack",
+          "weight": 0.7
+        }
+      ],
+      "counters": [
+        {
+          "threat": "tanks",
+          "weight": 0.8
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "BurstingTeeth",
+      "name": "Ratoncito Pérez",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "questburstingteeth",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_ShrinkRay",
+      "name": "Rayo reductor",
+      "rarity": "gold",
+      "tags": [
+        "utility"
+      ],
+      "icon": "shrinkray",
+      "function": "Tus ataques reducen el daño infligido por el rival un 15% durante 3 s.",
+      "fit": [
+        {
+          "tag": "utility",
+          "weight": 0.7
+        },
+        {
+          "tag": "tank",
+          "weight": 0.6
+        },
+        {
+          "tag": "on_hit",
+          "weight": 0.6
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ChainReaction",
+      "name": "Reacción en cadena",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "genericabilityaugmenticon_gold",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "KeepGoing",
+      "name": "Recarga",
+      "rarity": "gold",
+      "tags": [
+        "utility"
+      ],
+      "icon": "lightningstrikes",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_RabbleRousing",
+      "name": "Rejuvenecimiento",
+      "rarity": "gold",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "rabblerousing",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "CriticalRhythm",
+      "name": "Ritmo crítico",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "criticalrhythm",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "SnowballRoulette",
+      "name": "Ruleta de bolas de nieve",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "snowballupgrade",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Overflow",
+      "name": "Sobrecarga",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "overflow",
+      "function": "Tus habilidades cuestan el doble de maná, pero ganas daño y curación/escudo según tu maná máximo.",
+      "fit": [
+        {
+          "tag": "mana",
+          "weight": 0.9
+        },
+        {
+          "tag": "mage",
+          "weight": 0.8
+        },
+        {
+          "tag": "ap",
+          "weight": 0.7
+        },
+        {
+          "tag": "late_game",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "Sonata",
+      "name": "Sonata",
+      "rarity": "gold",
+      "tags": [
+        "utility",
+        "resilience"
+      ],
+      "icon": "sonata",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Minionmancer",
+      "name": "Subditomante",
+      "rarity": "gold",
+      "tags": [
+        "general"
+      ],
+      "icon": "minionmancer",
+      "function": "Tus mascotas infligen un 40% más de daño y ganan un 40% de vida y tamaño.",
+      "fit": [
+        {
+          "tag": "utility",
+          "weight": 0.6
+        },
+        {
+          "tag": "late_game",
+          "weight": 0.6
+        },
+        {
+          "tag": "splitpush",
+          "weight": 0.6
+        },
+        {
+          "tag": "dps",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": [
+        "Solo aporta en campeones con mascotas (por ejemplo, invocadores o domadores)."
+      ]
+    },
+    {
+      "id": "SharkTempest",
+      "name": "Tempestad de tiburones",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "sharktempest",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Terror",
+      "name": "Terror",
+      "rarity": "gold",
+      "tags": [
+        "general"
+      ],
+      "icon": "desecrator",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Marksmage",
+      "name": "Tirador mágico",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "marksmage",
+      "function": "Tus ataques básicos infligen daño físico adicional igual al 75% de tu AP.",
+      "fit": [
+        {
+          "tag": "ap",
+          "weight": 0.9
+        },
+        {
+          "tag": "mage",
+          "weight": 0.8
+        },
+        {
+          "tag": "auto_attack",
+          "weight": 0.7
+        },
+        {
+          "tag": "on_hit",
+          "weight": 0.7
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_AllForYou",
+      "name": "Todo por ti",
+      "rarity": "gold",
+      "tags": [
+        "resilience",
+        "ally"
+      ],
+      "icon": "allforyou",
+      "function": "Tus curaciones y escudos sobre aliados son un 30% más efectivos.",
+      "fit": [
+        {
+          "tag": "heal_shield",
+          "weight": 1
+        },
+        {
+          "tag": "enchanter",
+          "weight": 1
+        },
+        {
+          "tag": "support",
+          "weight": 0.9
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_TransmutePrismatic",
+      "name": "Transmutar: Prismático",
+      "rarity": "gold",
+      "tags": [
+        "utility"
+      ],
+      "icon": "transmuteprismatic",
+      "function": "Ganas un aumento aleatorio de rareza prismática.",
+      "fit": [
+        {
+          "tag": "utility",
+          "weight": 1
+        },
+        {
+          "tag": "economy",
+          "weight": 1
+        }
+      ],
+      "counters": [],
+      "notes": [
+        "El resultado es aleatorio: no se puede evaluar por composición."
+      ]
+    },
+    {
+      "id": "TrainOfTheDead",
+      "name": "Transporte de Último Bastión",
+      "rarity": "gold",
+      "tags": [
+        "utility"
+      ],
+      "icon": "nightstalking",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "LittleExtraHelp",
+      "name": "Una ayudita",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "genericabilityaugmenticon_gold",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_DawnbringersResolve",
+      "name": "Valor de los guerreros del orden",
+      "rarity": "gold",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "dawnbringersresolve",
+      "function": "Bajo el 50% de vida te curas un 30% de tu vida máxima durante 3 s.",
+      "fit": [
+        {
+          "tag": "tank",
+          "weight": 0.8
+        },
+        {
+          "tag": "bruiser",
+          "weight": 0.8
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.8
+        },
+        {
+          "tag": "sustain",
+          "weight": 0.7
+        }
+      ],
+      "counters": [
+        {
+          "threat": "dps",
+          "weight": 0.6
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "Vampirism",
+      "name": "Vampirismo",
+      "rarity": "gold",
+      "tags": [
+        "resilience",
+        "utility"
+      ],
+      "icon": "vampired",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "DarkWind",
+      "name": "Vínculo voraz",
+      "rarity": "gold",
+      "tags": [
+        "utility"
+      ],
+      "icon": "upgradehubris",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Vulnerability",
+      "name": "Vulnerabilidad",
+      "rarity": "gold",
+      "tags": [
+        "damage"
+      ],
+      "icon": "vulnerability",
+      "function": "El daño de objetos y de efectos de daño en el tiempo puede crítico; además ganas un 25% de crítico.",
+      "fit": [
+        {
+          "tag": "crit",
+          "weight": 0.9
+        },
+        {
+          "tag": "dps",
+          "weight": 0.8
+        },
+        {
+          "tag": "on_hit",
+          "weight": 0.7
+        },
+        {
+          "tag": "ap",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "WarlockJuicebox",
+      "name": "Zumito de brujo",
+      "rarity": "gold",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "warlockjuicebox",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_DrawYourSword",
+      "name": "¡Desenvaina la espada!",
+      "rarity": "prismatic",
+      "tags": [
+        "damage",
+        "resilience"
+      ],
+      "icon": "drawyoursword",
+      "function": "Te vuelves cuerpo a cuerpo y ganas daño de ataque, velocidad de ataque, vida, velocidad de movimiento y robo de vida; solo para campeones a distancia.",
+      "fit": [
+        {
+          "tag": "ad",
+          "weight": 0.8
+        },
+        {
+          "tag": "marksman",
+          "weight": 0.7
+        },
+        {
+          "tag": "bruiser",
+          "weight": 0.7
+        },
+        {
+          "tag": "auto_attack",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_MissingPingAugment",
+      "name": "¿¿??",
+      "rarity": "prismatic",
+      "tags": [
+        "damage"
+      ],
+      "icon": "missingping",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_DualWield",
+      "name": "A dos manos",
+      "rarity": "prismatic",
+      "tags": [
+        "damage"
+      ],
+      "icon": "dualwield",
+      "function": "Tus ataques básicos lanzan un proyectil adicional que aplica efectos on-hit al 40%; además ganas un 10% de velocidad de ataque total.",
+      "fit": [
+        {
+          "tag": "on_hit",
+          "weight": 0.9
+        },
+        {
+          "tag": "auto_attack",
+          "weight": 0.9
+        },
+        {
+          "tag": "marksman",
+          "weight": 0.8
+        },
+        {
+          "tag": "dps",
+          "weight": 0.8
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "Goldrend",
+      "name": "A precio de sangre",
+      "rarity": "prismatic",
+      "tags": [
+        "utility"
+      ],
+      "icon": "goldrend",
+      "function": "Dañar a campeones con ataques o habilidades inflige daño mágico extra y otorga oro y velocidad durante 1,5 s.",
+      "fit": [
+        {
+          "tag": "poke",
+          "weight": 0.7
+        },
+        {
+          "tag": "mage",
+          "weight": 0.7
+        },
+        {
+          "tag": "ad",
+          "weight": 0.6
+        },
+        {
+          "tag": "economy",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "SquishySlappyGrab",
+      "name": "Agarrón pringoso",
+      "rarity": "prismatic",
+      "tags": [],
+      "icon": "squishyslappygrab",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_EndlessHunt",
+      "name": "Al paso",
+      "rarity": "prismatic",
+      "tags": [
+        "utility"
+      ],
+      "icon": "dashing",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "Overkill",
+      "name": "Alfiletero",
+      "rarity": "prismatic",
+      "tags": [
+        "damage",
+        "speed"
+      ],
+      "icon": "symphonyofwar",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Archmage",
+      "name": "Archimago",
+      "rarity": "prismatic",
+      "tags": [
+        "utility"
+      ],
+      "icon": "eureka",
+      "function": "Al lanzar una habilidad reduces un 30% el enfriamiento de otra habilidad aleatoria.",
+      "fit": [
+        {
+          "tag": "mage",
+          "weight": 0.9
+        },
+        {
+          "tag": "ap",
+          "weight": 0.8
+        },
+        {
+          "tag": "burst",
+          "weight": 0.7
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_ScopiestWeapons",
+      "name": "Armas telescópicamente telescópicas",
+      "rarity": "prismatic",
+      "tags": [
+        "general"
+      ],
+      "icon": "scopiestweapons",
+      "function": "Aumenta tu alcance de ataque (250; 150 en ARAM).",
+      "fit": [
+        {
+          "tag": "poke",
+          "weight": 1
+        },
+        {
+          "tag": "marksman",
+          "weight": 0.9
+        },
+        {
+          "tag": "mage",
+          "weight": 0.7
+        },
+        {
+          "tag": "late_game",
+          "weight": 0.7
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_ProteinShake",
+      "name": "Batido de proteína",
+      "rarity": "prismatic",
+      "tags": [
+        "utility",
+        "resilience"
+      ],
+      "icon": "proteinshake",
+      "function": "Ganas poder de curación y escudos según tu armadura y resistencia mágica adicionales.",
+      "fit": [
+        {
+          "tag": "heal_shield",
+          "weight": 0.9
+        },
+        {
+          "tag": "enchanter",
+          "weight": 0.8
+        },
+        {
+          "tag": "tank",
+          "weight": 0.7
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_WindspeakersBlessing",
+      "name": "Bendición de hablavientos",
+      "rarity": "prismatic",
+      "tags": [
+        "utility",
+        "resilience"
+      ],
+      "icon": "windspeakersblessing",
+      "function": "Curar o escudar otorga armadura y resistencia mágica al objetivo durante 3 s.",
+      "fit": [
+        {
+          "tag": "heal_shield",
+          "weight": 0.9
+        },
+        {
+          "tag": "enchanter",
+          "weight": 0.9
+        },
+        {
+          "tag": "support",
+          "weight": 0.8
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_SpiritBomb",
+      "name": "Bomba espiritual",
+      "rarity": "prismatic",
+      "tags": [
+        "ally",
+        "resilience"
+      ],
+      "icon": "spiritbomb",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Hellbent",
+      "name": "Cabezonería",
+      "rarity": "prismatic",
+      "tags": [
+        "damage",
+        "resilience"
+      ],
+      "icon": "hellbent",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "DimensionShift_Active",
+      "name": "Cambio dimensional",
+      "rarity": "prismatic",
+      "tags": [
+        "utility"
+      ],
+      "icon": "whenthedarknesscomes",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "Dropybara_Active",
+      "name": "Capoeibara",
+      "rarity": "prismatic",
+      "tags": [
+        "damage"
+      ],
+      "icon": "orbitallaser",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_CircleofDeath",
+      "name": "Círculo de muerte",
+      "rarity": "prismatic",
+      "tags": [
+        "damage"
+      ],
+      "icon": "circleofdeath",
+      "function": "Tu curación y regeneración de vida infligen daño mágico al rival más cercano.",
+      "fit": [
+        {
+          "tag": "sustain",
+          "weight": 0.8
+        },
+        {
+          "tag": "heal_shield",
+          "weight": 0.8
+        },
+        {
+          "tag": "mage",
+          "weight": 0.6
+        },
+        {
+          "tag": "tank",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_InfernalConduit",
+      "name": "Conducto infernal",
+      "rarity": "prismatic",
+      "tags": [
+        "damage",
+        "speed"
+      ],
+      "icon": "infernalconduit",
+      "function": "Tus habilidades aplican una quemadura acumulable y cada tick reduce los enfriamientos de tus habilidades básicas.",
+      "fit": [
+        {
+          "tag": "ap",
+          "weight": 0.9
+        },
+        {
+          "tag": "mage",
+          "weight": 0.8
+        },
+        {
+          "tag": "dps",
+          "weight": 0.8
+        },
+        {
+          "tag": "anti_tank",
+          "weight": 0.7
+        }
+      ],
+      "counters": [
+        {
+          "threat": "tanks",
+          "weight": 0.7
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "ARAM_CourageoftheColossus",
+      "name": "Coraje del coloso",
+      "rarity": "prismatic",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "courageofthecolossus",
+      "function": "Inmovilizar o groundear a un rival te otorga un escudo según tu vida máxima.",
+      "fit": [
+        {
+          "tag": "engage",
+          "weight": 0.9
+        },
+        {
+          "tag": "tank",
+          "weight": 0.8
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.8
+        }
+      ],
+      "counters": [
+        {
+          "threat": "burst",
+          "weight": 0.6
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Cruelty",
+      "name": "Crueldad",
+      "rarity": "prismatic",
+      "tags": [
+        "damage"
+      ],
+      "icon": "cruelty",
+      "function": "Inmovilizar o groundear invoca un cometa que inflige daño mágico en área.",
+      "fit": [
+        {
+          "tag": "engage",
+          "weight": 0.8
+        },
+        {
+          "tag": "burst",
+          "weight": 0.7
+        },
+        {
+          "tag": "ap",
+          "weight": 0.7
+        },
+        {
+          "tag": "tank",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "LaserHeal",
+      "name": "Curación láser",
+      "rarity": "prismatic",
+      "tags": [
+        "damage",
+        "resilience"
+      ],
+      "icon": "laseheal",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_BladeWaltz",
+      "name": "Danza de la espada",
+      "rarity": "prismatic",
+      "tags": [
+        "damage",
+        "utility"
+      ],
+      "icon": "bladewaltz",
+      "function": "Reemplaza un hechizo por Blade Waltz: dashes entre rivales infligiendo daño físico y efectos on-hit.",
+      "fit": [
+        {
+          "tag": "assassin",
+          "weight": 0.9
+        },
+        {
+          "tag": "mobility",
+          "weight": 0.8
+        },
+        {
+          "tag": "ad",
+          "weight": 0.7
+        },
+        {
+          "tag": "on_hit",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_LittleDevil",
+      "name": "Diablillo susurrante",
+      "rarity": "prismatic",
+      "tags": [
+        "general"
+      ],
+      "icon": "littledevil",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Multishot",
+      "name": "Disparo múltiple",
+      "rarity": "prismatic",
+      "tags": [
+        "damage",
+        "questline"
+      ],
+      "icon": "genericabilityaugmenticon_prismatic",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "SpellVolley",
+      "name": "Disparo triple",
+      "rarity": "prismatic",
+      "tags": [
+        "damage"
+      ],
+      "icon": "genericabilityaugmenticon_prismatic",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "Missile_Split",
+      "name": "División de hechizos",
+      "rarity": "prismatic",
+      "tags": [
+        "damage"
+      ],
+      "icon": "genericabilityaugmenticon_prismatic",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_MasterofDuality",
+      "name": "Dualidad",
+      "rarity": "prismatic",
+      "tags": [
+        "damage"
+      ],
+      "icon": "masterofduality",
+      "function": "Tus ataques otorgan AP y tus habilidades otorgan daño de ataque, de forma acumulable.",
+      "fit": [
+        {
+          "tag": "on_hit",
+          "weight": 0.8
+        },
+        {
+          "tag": "ap",
+          "weight": 0.7
+        },
+        {
+          "tag": "ad",
+          "weight": 0.7
+        },
+        {
+          "tag": "dps",
+          "weight": 0.7
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "TrueEternity",
+      "name": "Eternidad real",
+      "rarity": "prismatic",
+      "tags": [
+        "classicish"
+      ],
+      "icon": "do_or_die",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "GlassCannon",
+      "name": "Fuerte pero frágil",
+      "rarity": "prismatic",
+      "tags": [
+        "damage"
+      ],
+      "icon": "glasscannon",
+      "function": "Tu vida máxima se limita al 70%, pero infliges daño verdadero adicional igual al 25% del daño que haces.",
+      "fit": [
+        {
+          "tag": "assassin",
+          "weight": 0.9
+        },
+        {
+          "tag": "burst",
+          "weight": 0.9
+        },
+        {
+          "tag": "marksman",
+          "weight": 0.7
+        },
+        {
+          "tag": "ap",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": [
+        "Muy frágil: exige posicionamiento y entrar después que el rival."
+      ]
+    },
+    {
+      "id": "ARAM_InfernoTriggered",
+      "name": "Gatillo infernal a muerte",
+      "rarity": "prismatic",
+      "tags": [
+        "damage"
+      ],
+      "icon": "madscientist",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_DropBear",
+      "name": "Gener-oso",
+      "rarity": "prismatic",
+      "tags": [
+        "damage"
+      ],
+      "icon": "drop_bear",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Goliath",
+      "name": "Goliat",
+      "rarity": "prismatic",
+      "tags": [
+        "resilience",
+        "damage"
+      ],
+      "icon": "goliath",
+      "function": "Otorga un 35% de vida adicional, un 15% de fuerza adaptativa y un 50% de tamaño.",
+      "fit": [
+        {
+          "tag": "tank",
+          "weight": 1
+        },
+        {
+          "tag": "frontline",
+          "weight": 1
+        },
+        {
+          "tag": "bruiser",
+          "weight": 0.8
+        },
+        {
+          "tag": "durability",
+          "weight": 0.8
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_MysticPunch",
+      "name": "Guantazo místico",
+      "rarity": "prismatic",
+      "tags": [
+        "speed"
+      ],
+      "icon": "mysticpunch",
+      "function": "Tus ataques básicos reducen 1,25 s los enfriamientos de tus habilidades.",
+      "fit": [
+        {
+          "tag": "on_hit",
+          "weight": 0.9
+        },
+        {
+          "tag": "auto_attack",
+          "weight": 0.8
+        },
+        {
+          "tag": "dps",
+          "weight": 0.8
+        },
+        {
+          "tag": "mage",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_JeweledGauntlet",
+      "name": "Guantelete enjoyado",
+      "rarity": "prismatic",
+      "tags": [
+        "damage"
+      ],
+      "icon": "jeweledgauntlet",
+      "function": "Tus habilidades pueden hacer crítico; además ganas probabilidad de crítico según tu AP.",
+      "fit": [
+        {
+          "tag": "ap",
+          "weight": 0.9
+        },
+        {
+          "tag": "mage",
+          "weight": 0.8
+        },
+        {
+          "tag": "burst",
+          "weight": 0.8
+        },
+        {
+          "tag": "crit",
+          "weight": 0.7
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_QuantumComputing",
+      "name": "Informática cuántica",
+      "rarity": "prismatic",
+      "tags": [
+        "damage",
+        "resilience"
+      ],
+      "icon": "quantumcomputing",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "BiggestSnowballEver",
+      "name": "La bola más grande de la historia",
+      "rarity": "prismatic",
+      "tags": [
+        "utility"
+      ],
+      "icon": "biggestsnowballever",
+      "function": "Mejora tu Marca: una bola de nieve enorme que atraviesa súbditos, explota, hace daño y derriba a los rivales.",
+      "fit": [
+        {
+          "tag": "engage",
+          "weight": 0.9
+        },
+        {
+          "tag": "catch",
+          "weight": 0.7
+        },
+        {
+          "tag": "tank",
+          "weight": 0.6
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "FinalForm",
+      "name": "La forma definitiva",
+      "rarity": "prismatic",
+      "tags": [
+        "resilience",
+        "damage"
+      ],
+      "icon": "finalform",
+      "function": "Lanzar tu definitiva te da un escudo del 50% de tu vida máxima, 20% de omnivampirismo y 30% de velocidad de movimiento durante 10 s.",
+      "fit": [
+        {
+          "tag": "bruiser",
+          "weight": 0.8
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.8
+        },
+        {
+          "tag": "tank",
+          "weight": 0.8
+        },
+        {
+          "tag": "sustain",
+          "weight": 0.7
+        }
+      ],
+      "counters": [
+        {
+          "threat": "burst",
+          "weight": 0.7
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "Ability_SelfAOE_DoubleCast",
+      "name": "Lanzamiento con eco",
+      "rarity": "prismatic",
+      "tags": [
+        "damage"
+      ],
+      "icon": "genericabilityaugmenticon_prismatic",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "HasteMakesWaste",
+      "name": "Las prisas no son buenas",
+      "rarity": "prismatic",
+      "tags": [
+        "classicish"
+      ],
+      "icon": "haste_makes_waste",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_FeyMagic",
+      "name": "Magia espiritual",
+      "rarity": "prismatic",
+      "tags": [
+        "utility"
+      ],
+      "icon": "feymagic",
+      "function": "Tu definitiva polimorfa a los enemigos dañados durante 2 s.",
+      "fit": [
+        {
+          "tag": "utility",
+          "weight": 0.8
+        },
+        {
+          "tag": "mage",
+          "weight": 0.8
+        },
+        {
+          "tag": "catch",
+          "weight": 0.7
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_FanTheHammer",
+      "name": "Martillazo de dispersión",
+      "rarity": "prismatic",
+      "tags": [
+        "damage"
+      ],
+      "icon": "fanthehammer",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "DoransBiggestFan",
+      "name": "Mayor fan de Doran",
+      "rarity": "prismatic",
+      "tags": [
+        "classicish"
+      ],
+      "icon": "dorans_fan",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "HexCore",
+      "name": "Núcleo hex",
+      "rarity": "prismatic",
+      "tags": [
+        "classicish"
+      ],
+      "icon": "dont_stop_cleaving",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "OminousPact",
+      "name": "Pacto ominoso",
+      "rarity": "prismatic",
+      "tags": [
+        "general"
+      ],
+      "icon": "wisdomofages",
+      "function": "Tus habilidades cuestan vida; a cambio ganas AP, velocidad de movimiento y omnivampirismo según la vida que te falta.",
+      "fit": [
+        {
+          "tag": "ap",
+          "weight": 0.8
+        },
+        {
+          "tag": "mage",
+          "weight": 0.7
+        },
+        {
+          "tag": "sustain",
+          "weight": 0.7
+        },
+        {
+          "tag": "tank",
+          "weight": 0.5
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Dropkick",
+      "name": "Patada voladora",
+      "rarity": "prismatic",
+      "tags": [
+        "general"
+      ],
+      "icon": "dropkick",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "EmpyreanPromise",
+      "name": "Promesa empírea",
+      "rarity": "prismatic",
+      "tags": [
+        "resilience",
+        "utility"
+      ],
+      "icon": "empyreampromise",
+      "function": "Reemplaza un hechizo por Vigilancia: dash a un aliado y escudo para ambos.",
+      "fit": [
+        {
+          "tag": "support",
+          "weight": 0.9
+        },
+        {
+          "tag": "heal_shield",
+          "weight": 0.9
+        },
+        {
+          "tag": "enchanter",
+          "weight": 0.7
+        },
+        {
+          "tag": "mobility",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_PoroKing",
+      "name": "Rebote del Rey Poro",
+      "rarity": "prismatic",
+      "tags": [
+        "general"
+      ],
+      "icon": "poroking",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_DoubleTap",
+      "name": "Redoble",
+      "rarity": "prismatic",
+      "tags": [
+        "damage"
+      ],
+      "icon": "dualwield",
+      "function": "Los ataques que hacen crítico aplican efectos on-hit una vez más; además ganas un 25% de crítico.",
+      "fit": [
+        {
+          "tag": "crit",
+          "weight": 1
+        },
+        {
+          "tag": "on_hit",
+          "weight": 0.9
+        },
+        {
+          "tag": "auto_attack",
+          "weight": 0.8
+        },
+        {
+          "tag": "marksman",
+          "weight": 0.7
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "PromQueen",
+      "name": "Reina del baile",
+      "rarity": "prismatic",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "promqueen",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_ImTheJuggernaut",
+      "name": "Resolución titánica",
+      "rarity": "prismatic",
+      "tags": [
+        "resilience",
+        "damage"
+      ],
+      "icon": "iamthejuggernaut",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_UltimateRevolution",
+      "name": "Revolución definitiva",
+      "rarity": "prismatic",
+      "tags": [
+        "speed"
+      ],
+      "icon": "ultimaterevolution",
+      "function": "Lanzar tu definitiva reinicia su enfriamiento (75 s; se reinicia al morir).",
+      "fit": [
+        {
+          "tag": "burst",
+          "weight": 0.8
+        },
+        {
+          "tag": "mage",
+          "weight": 0.7
+        },
+        {
+          "tag": "assassin",
+          "weight": 0.7
+        },
+        {
+          "tag": "late_game",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_DivineDomain",
+      "name": "Rito de la Ascensión",
+      "rarity": "prismatic",
+      "tags": [
+        "damage",
+        "utility"
+      ],
+      "icon": "glasscannon",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "GoldenSnowball",
+      "name": "Santa bola de nieve",
+      "rarity": "prismatic",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "goldensnowball",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_CantTouchThis",
+      "name": "Se mira pero no se toca",
+      "rarity": "prismatic",
+      "tags": [
+        "resilience"
+      ],
+      "icon": "canttouchthis",
+      "function": "Lanzar tu definitiva te otorga invulnerabilidad durante 2 s.",
+      "fit": [
+        {
+          "tag": "durability",
+          "weight": 0.8
+        },
+        {
+          "tag": "tank",
+          "weight": 0.7
+        },
+        {
+          "tag": "frontline",
+          "weight": 0.7
+        },
+        {
+          "tag": "engage",
+          "weight": 0.6
+        }
+      ],
+      "counters": [
+        {
+          "threat": "burst",
+          "weight": 0.8
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "Overloaded",
+      "name": "Sobrecarga",
+      "rarity": "prismatic",
+      "tags": [
+        "utility"
+      ],
+      "icon": "genericabilityaugmenticon_prismatic",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "BabyKitty",
+      "name": "Soy un gatito bebé, ¿dónde está mi mamá?",
+      "rarity": "prismatic",
+      "tags": [
+        "utility"
+      ],
+      "icon": "babykitty",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_TapDancer",
+      "name": "Taconeo",
+      "rarity": "prismatic",
+      "tags": [
+        "speed"
+      ],
+      "icon": "tapdancer",
+      "function": "Tus ataques acumulan velocidad de movimiento; además ganas velocidad de ataque según tu velocidad de movimiento total.",
+      "fit": [
+        {
+          "tag": "mobility",
+          "weight": 0.9
+        },
+        {
+          "tag": "auto_attack",
+          "weight": 0.8
+        },
+        {
+          "tag": "on_hit",
+          "weight": 0.7
+        },
+        {
+          "tag": "dps",
+          "weight": 0.7
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_Earthwake",
+      "name": "Terremoto",
+      "rarity": "prismatic",
+      "tags": [
+        "damage"
+      ],
+      "icon": "earthwake",
+      "function": "Hacer dash o blink deja un rastro que explota e inflige daño físico en área.",
+      "fit": [
+        {
+          "tag": "mobility",
+          "weight": 0.9
+        },
+        {
+          "tag": "assassin",
+          "weight": 0.8
+        },
+        {
+          "tag": "engage",
+          "weight": 0.6
+        },
+        {
+          "tag": "tank",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_TransmuteChaos",
+      "name": "Transmutar: Caos",
+      "rarity": "prismatic",
+      "tags": [
+        "utility"
+      ],
+      "icon": "transmutechaos",
+      "function": "Ganas dos aumentos completamente aleatorios.",
+      "fit": [
+        {
+          "tag": "utility",
+          "weight": 1
+        },
+        {
+          "tag": "economy",
+          "weight": 1
+        }
+      ],
+      "counters": [],
+      "notes": [
+        "El resultado es aleatorio: no se puede evaluar por composición."
+      ]
+    },
+    {
+      "id": "ARAM_ClownCollege",
+      "name": "Universidad de payasos",
+      "rarity": "prismatic",
+      "tags": [
+        "utility"
+      ],
+      "icon": "clowncollege",
+      "function": "Ganas las habilidades de Shaco y reemplazas un hechizo por Engañar.",
+      "fit": [
+        {
+          "tag": "assassin",
+          "weight": 0.9
+        },
+        {
+          "tag": "mobility",
+          "weight": 0.8
+        },
+        {
+          "tag": "catch",
+          "weight": 0.7
+        },
+        {
+          "tag": "ad",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "ARAM_GiantSlayer",
+      "name": "Verdugo de gigantes",
+      "rarity": "prismatic",
+      "tags": [
+        "speed",
+        "damage"
+      ],
+      "icon": "giantslayer",
+      "function": "Te vuelves diminuto, ganas velocidad de movimiento y daño extra contra rivales más grandes.",
+      "fit": [
+        {
+          "tag": "mobility",
+          "weight": 0.8
+        },
+        {
+          "tag": "marksman",
+          "weight": 0.7
+        },
+        {
+          "tag": "dps",
+          "weight": 0.6
+        }
+      ],
+      "counters": [],
+      "notes": []
+    },
+    {
+      "id": "DoOrDie",
+      "name": "Vivir o morir",
+      "rarity": "prismatic",
+      "tags": [
+        "classicish",
+        "general"
+      ],
+      "icon": "do_or_die",
+      "function": null,
+      "fit": [],
+      "counters": [],
+      "notes": []
+    }
+  ]
+}

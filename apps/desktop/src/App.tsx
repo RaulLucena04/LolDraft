@@ -14,6 +14,7 @@ import type {
 import { Home } from "./components/Home";
 import { DraftScreen } from "./components/DraftScreen";
 import { SoloqScreen } from "./components/SoloqScreen";
+import { AramScreen } from "./components/AramScreen";
 import { ChampionDrawer } from "./components/ChampionDrawer";
 import { ToastStack } from "./components/ToastStack";
 import { UpdateBanner } from "./components/UpdateBanner";
@@ -25,7 +26,9 @@ const IS_TAURI = "__TAURI_INTERNALS__" in window;
 export default function App() {
   const [bootstrap, setBootstrap] = useState<Bootstrap | null>(null);
   const [draft, setDraft] = useState<DraftView | null>(null);
-  const [screen, setScreen] = useState<"home" | "draft" | "soloq">("home");
+  const [screen, setScreen] = useState<"home" | "draft" | "soloq" | "aram">(
+    "home",
+  );
   const [drawer, setDrawer] = useState<Champion | null>(null);
   const [selected, setSelected] = useState<Champion | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -252,6 +255,12 @@ export default function App() {
 
   const handleSoloq = useCallback(() => {
     setScreen("soloq");
+    setDrawer(null);
+    setSelected(null);
+  }, []);
+
+  const handleAram = useCallback(() => {
+    setScreen("aram");
     setDrawer(null);
     setSelected(null);
   }, []);
@@ -517,6 +526,13 @@ export default function App() {
           onHome={handleHome}
           onInspect={handleInspect}
         />
+      ) : screen === "aram" ? (
+        <AramScreen
+          champions={bootstrap.champions}
+          hasProfiles={hasProfiles}
+          onHome={handleHome}
+          onInspect={handleInspect}
+        />
       ) : (
         <Home
           bootstrap={bootstrap}
@@ -527,6 +543,7 @@ export default function App() {
           autoImporting={autoImporting}
           onNewDraft={(side) => void handleNewDraft(side)}
           onSoloq={handleSoloq}
+          onAram={handleAram}
           onOpenSession={(id) => void handleOpenSession(id)}
           onDeleteSession={(id) => void handleDeleteSession(id)}
           onSync={() => void handleSync()}
