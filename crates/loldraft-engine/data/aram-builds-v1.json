@@ -1,0 +1,3884 @@
+{
+  "schema": "1",
+  "version": "26.23",
+  "source": "METAsrc (metasrc.com) — ARAM: Caos",
+  "sourceUrl": "https://www.metasrc.com/es/lol/mayhem/champions",
+  "fetchedAt": "2026-12-05",
+  "buildCount": 173,
+  "builds": [
+    {
+      "champion": 1,
+      "name": "Annie",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/annie/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "malignance",
+        "stormsurge",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "liandrys_torment",
+        "zhonyas_hourglass",
+        "archangels_staff"
+      ]
+    },
+    {
+      "champion": 2,
+      "name": "Olaf",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/olaf/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "stridebreaker",
+        "experimental_hexplate",
+        "death_dance",
+        "spirit_visage",
+        "blade_of_the_ruined_king"
+      ],
+      "situational": [
+        "steraks_gage",
+        "maw_of_malmortius",
+        "sundered_sky",
+        "thornmail"
+      ]
+    },
+    {
+      "champion": 3,
+      "name": "Galio",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/galio/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "heartsteel",
+        "hollow_radiance",
+        "thornmail",
+        "warmogs",
+        "winters_approach"
+      ],
+      "situational": [
+        "unending_despair",
+        "jaksho",
+        "randuins_omen"
+      ]
+    },
+    {
+      "champion": 4,
+      "name": "Twisted Fate",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/twisted-fate/build",
+      "boots": [
+        "sorcerers_shoes",
+        "swifties",
+        "berserkers_greaves"
+      ],
+      "core": [
+        "ludens_companion",
+        "lich_bane",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "rapid_firecannon",
+        "stormsurge",
+        "archangels_staff"
+      ]
+    },
+    {
+      "champion": 5,
+      "name": "Xin Zhao",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/xin-zhao/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "berserkers_greaves"
+      ],
+      "core": [
+        "statikk_shiv",
+        "dusk_and_dawn",
+        "death_dance",
+        "spirit_visage",
+        "blade_of_the_ruined_king"
+      ],
+      "situational": [
+        "riftmaker",
+        "rabadons_deathcap"
+      ]
+    },
+    {
+      "champion": 6,
+      "name": "Urgot",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/urgot/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "heartsteel",
+        "titanic_hydra",
+        "black_cleaver",
+        "jaksho",
+        "overlords_bloodmail"
+      ],
+      "situational": [
+        "thornmail",
+        "steraks_gage",
+        "warmogs"
+      ]
+    },
+    {
+      "champion": 7,
+      "name": "LeBlanc",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/leblanc/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "ludens_companion",
+        "stormsurge",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "zhonyas_hourglass",
+        "banshees_veil"
+      ]
+    },
+    {
+      "champion": 8,
+      "name": "Vladimir",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/vladimir/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "riftmaker",
+        "cosmic_drive",
+        "rabadons_deathcap",
+        "spirit_visage",
+        "shadowflame"
+      ],
+      "situational": [
+        "liandrys_torment",
+        "void_staff",
+        "zhonyas_hourglass"
+      ]
+    },
+    {
+      "champion": 9,
+      "name": "Fiddlesticks",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/fiddlesticks/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "malignance",
+        "liandrys_torment",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "zhonyas_hourglass",
+        "rylais_crystal_scepter",
+        "stormsurge",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 10,
+      "name": "Kayle",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/kayle/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "swifties"
+      ],
+      "core": [
+        "nashors_tooth",
+        "dusk_and_dawn",
+        "rabadons_deathcap",
+        "terminus",
+        "kraken_slayer"
+      ],
+      "situational": [
+        "guinsoos_rageblade",
+        "wits_end",
+        "blade_of_the_ruined_king"
+      ]
+    },
+    {
+      "champion": 11,
+      "name": "Master Yi",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/master-yi/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "collector",
+        "blade_of_the_ruined_king",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "death_dance"
+      ],
+      "situational": [
+        "navori_flickerblade",
+        "wits_end",
+        "kraken_slayer"
+      ]
+    },
+    {
+      "champion": 12,
+      "name": "Alistar",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/alistar/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "heartsteel",
+        "unending_despair",
+        "thornmail",
+        "spirit_visage",
+        "winters_approach"
+      ],
+      "situational": [
+        "warmogs",
+        "jaksho",
+        "randuins_omen"
+      ]
+    },
+    {
+      "champion": 13,
+      "name": "Ryze",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/ryze/build",
+      "boots": [
+        "sorcerers_shoes",
+        "mercurys_treads",
+        "ionian_boots"
+      ],
+      "core": [
+        "rod_of_ages",
+        "actualizer",
+        "rabadons_deathcap",
+        "archangels_staff",
+        "winters_approach"
+      ],
+      "situational": [
+        "frozen_heart",
+        "void_staff",
+        "manamune"
+      ]
+    },
+    {
+      "champion": 14,
+      "name": "Sion",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/sion/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "heartsteel",
+        "unending_despair",
+        "thornmail",
+        "jaksho",
+        "overlords_bloodmail"
+      ],
+      "situational": [
+        "warmogs",
+        "hollow_radiance",
+        "kaenic_rookern"
+      ]
+    },
+    {
+      "champion": 15,
+      "name": "Sivir",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/sivir/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "ionian_boots"
+      ],
+      "core": [
+        "yun_tal",
+        "navori_flickerblade",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "blade_of_the_ruined_king"
+      ],
+      "situational": [
+        "mortal_reminder",
+        "bloodthirster",
+        "kraken_slayer"
+      ]
+    },
+    {
+      "champion": 16,
+      "name": "Soraka",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/soraka/build",
+      "boots": [
+        "ionian_boots",
+        "mercurys_treads",
+        "swifties"
+      ],
+      "core": [
+        "moonstone_renewer",
+        "warmogs",
+        "spirit_visage",
+        "winters_approach"
+      ],
+      "situational": [
+        "dawncore",
+        "redemption",
+        "ardent_censer",
+        "archangels_staff"
+      ]
+    },
+    {
+      "champion": 17,
+      "name": "Teemo",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/teemo/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "berserkers_greaves"
+      ],
+      "core": [
+        "malignance",
+        "liandrys_torment",
+        "shadowflame",
+        "rabadons_deathcap",
+        "morellonomicon"
+      ],
+      "situational": [
+        "blackfire_torch",
+        "void_staff",
+        "stormsurge"
+      ]
+    },
+    {
+      "champion": 18,
+      "name": "Tristana",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/tristana/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "yun_tal",
+        "navori_flickerblade",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster"
+      ],
+      "situational": [
+        "blade_of_the_ruined_king",
+        "mortal_reminder",
+        "kraken_slayer",
+        "runaans_hurricane"
+      ]
+    },
+    {
+      "champion": 19,
+      "name": "Warwick",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/warwick/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "berserkers_greaves"
+      ],
+      "core": [
+        "sundered_sky",
+        "blade_of_the_ruined_king",
+        "spirit_visage",
+        "thornmail",
+        "death_dance"
+      ],
+      "situational": [
+        "wits_end",
+        "jaksho",
+        "winters_approach"
+      ]
+    },
+    {
+      "champion": 20,
+      "name": "Nunu & Willump",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/nunu/build",
+      "boots": [
+        "sorcerers_shoes",
+        "mercurys_treads",
+        "swifties"
+      ],
+      "core": [
+        "ludens_companion",
+        "stormsurge",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "spirit_visage",
+        "banshees_veil",
+        "zhonyas_hourglass"
+      ]
+    },
+    {
+      "champion": 21,
+      "name": "Miss Fortune",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/miss-fortune/build",
+      "boots": [
+        "sorcerers_shoes",
+        "berserkers_greaves",
+        "ionian_boots"
+      ],
+      "core": [
+        "blackfire_torch",
+        "liandrys_torment",
+        "infinity_edge",
+        "rabadons_deathcap",
+        "bloodthirster"
+      ],
+      "situational": [
+        "lord_dominiks_regards",
+        "shadowflame",
+        "manamune",
+        "morellonomicon",
+        "rapid_firecannon"
+      ]
+    },
+    {
+      "champion": 22,
+      "name": "Ashe",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/ashe/build",
+      "boots": [
+        "berserkers_greaves",
+        "ionian_boots",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "yun_tal",
+        "runaans_hurricane",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "rabadons_deathcap"
+      ],
+      "situational": [
+        "horizon_focus",
+        "blade_of_the_ruined_king",
+        "bloodthirster",
+        "kraken_slayer"
+      ]
+    },
+    {
+      "champion": 23,
+      "name": "Tryndamere",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/tryndamere/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "swifties"
+      ],
+      "core": [
+        "blade_of_the_ruined_king",
+        "phantom_dancer",
+        "infinity_edge",
+        "navori_flickerblade",
+        "bloodthirster"
+      ],
+      "situational": [
+        "lord_dominiks_regards",
+        "fiendhunter_bolts",
+        "ravenous_hydra"
+      ]
+    },
+    {
+      "champion": 24,
+      "name": "Jax",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/jax/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "trinity_force",
+        "sundered_sky",
+        "death_dance",
+        "blade_of_the_ruined_king",
+        "wits_end"
+      ],
+      "situational": [
+        "zhonyas_hourglass",
+        "rabadons_deathcap",
+        "spear_of_shojin",
+        "steraks_gage"
+      ]
+    },
+    {
+      "champion": 25,
+      "name": "Morgana",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/morgana/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "blackfire_torch",
+        "liandrys_torment",
+        "rylais_crystal_scepter",
+        "rabadons_deathcap",
+        "archangels_staff"
+      ],
+      "situational": [
+        "zhonyas_hourglass",
+        "shadowflame",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 26,
+      "name": "Zilean",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/zilean/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "swifties"
+      ],
+      "core": [
+        "ludens_companion",
+        "stormsurge",
+        "shadowflame",
+        "rabadons_deathcap",
+        "archangels_staff"
+      ],
+      "situational": [
+        "horizon_focus",
+        "void_staff",
+        "cryptbloom",
+        "cosmic_drive",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 27,
+      "name": "Singed",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/singed/build",
+      "boots": [
+        "swifties",
+        "mercurys_treads",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "rod_of_ages",
+        "rylais_crystal_scepter",
+        "liandrys_torment",
+        "force_of_nature",
+        "winters_approach"
+      ],
+      "situational": [
+        "riftmaker",
+        "dead_mans_plate",
+        "jaksho"
+      ]
+    },
+    {
+      "champion": 28,
+      "name": "Evelynn",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/evelynn/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "ludens_companion",
+        "stormsurge",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "lich_bane",
+        "zhonyas_hourglass",
+        "banshees_veil"
+      ]
+    },
+    {
+      "champion": 29,
+      "name": "Twitch",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/twitch/build",
+      "boots": [
+        "berserkers_greaves",
+        "sorcerers_shoes",
+        "mercurys_treads"
+      ],
+      "core": [
+        "yun_tal",
+        "runaans_hurricane",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "blade_of_the_ruined_king"
+      ],
+      "situational": [
+        "fiendhunter_bolts",
+        "bloodthirster",
+        "kraken_slayer"
+      ]
+    },
+    {
+      "champion": 30,
+      "name": "Karthus",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/karthus/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "berserkers_greaves"
+      ],
+      "core": [
+        "malignance",
+        "liandrys_torment",
+        "rabadons_deathcap",
+        "void_staff",
+        "archangels_staff"
+      ],
+      "situational": [
+        "shadowflame",
+        "stormsurge",
+        "blackfire_torch",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 31,
+      "name": "Cho'Gath",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/chogath/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "heartsteel",
+        "warmogs",
+        "thornmail",
+        "kaenic_rookern",
+        "jaksho"
+      ],
+      "situational": [
+        "unending_despair",
+        "spirit_visage",
+        "randuins_omen",
+        "winters_approach"
+      ]
+    },
+    {
+      "champion": 32,
+      "name": "Amumu",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/amumu/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "heartsteel",
+        "sunfire_aegis",
+        "thornmail",
+        "winters_approach",
+        "jaksho"
+      ],
+      "situational": [
+        "unending_despair",
+        "abyssal_mask",
+        "warmogs"
+      ]
+    },
+    {
+      "champion": 33,
+      "name": "Rammus",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/rammus/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "heartsteel",
+        "thornmail",
+        "jaksho",
+        "unending_despair",
+        "warmogs"
+      ],
+      "situational": [
+        "kaenic_rookern",
+        "randuins_omen"
+      ]
+    },
+    {
+      "champion": 34,
+      "name": "Anivia",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/anivia/build",
+      "boots": [
+        "sorcerers_shoes",
+        "mercurys_treads",
+        "swifties"
+      ],
+      "core": [
+        "rod_of_ages",
+        "liandrys_torment",
+        "rabadons_deathcap",
+        "archangels_staff",
+        "morellonomicon"
+      ],
+      "situational": [
+        "rylais_crystal_scepter",
+        "shadowflame",
+        "void_staff"
+      ]
+    },
+    {
+      "champion": 35,
+      "name": "Shaco",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/shaco/build",
+      "boots": [
+        "sorcerers_shoes",
+        "berserkers_greaves",
+        "ionian_boots"
+      ],
+      "core": [
+        "blackfire_torch",
+        "liandrys_torment",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "rabadons_deathcap"
+      ],
+      "situational": [
+        "shadowflame",
+        "voltaic_cyclosword",
+        "youmuus_ghostblade",
+        "void_staff"
+      ]
+    },
+    {
+      "champion": 36,
+      "name": "Dr. Mundo",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/dr-mundo/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "heartsteel",
+        "warmogs",
+        "spirit_visage",
+        "thornmail",
+        "overlords_bloodmail"
+      ],
+      "situational": [
+        "unending_despair",
+        "randuins_omen",
+        "jaksho"
+      ]
+    },
+    {
+      "champion": 37,
+      "name": "Sona",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/sona/build",
+      "boots": [
+        "ionian_boots",
+        "sorcerers_shoes",
+        "swifties"
+      ],
+      "core": [
+        "moonstone_renewer",
+        "ardent_censer",
+        "dawncore",
+        "archangels_staff"
+      ],
+      "situational": [
+        "staff_of_flowing_water",
+        "redemption",
+        "rabadons_deathcap",
+        "shadowflame"
+      ]
+    },
+    {
+      "champion": 38,
+      "name": "Kassadin",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/kassadin/build",
+      "boots": [
+        "sorcerers_shoes",
+        "mercurys_treads",
+        "ionian_boots"
+      ],
+      "core": [
+        "rod_of_ages",
+        "malignance",
+        "rabadons_deathcap",
+        "archangels_staff",
+        "manamune"
+      ],
+      "situational": [
+        "lich_bane",
+        "zhonyas_hourglass",
+        "shadowflame",
+        "void_staff",
+        "winters_approach"
+      ]
+    },
+    {
+      "champion": 39,
+      "name": "Irelia",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/irelia/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "berserkers_greaves"
+      ],
+      "core": [
+        "blade_of_the_ruined_king",
+        "wits_end",
+        "death_dance",
+        "steraks_gage",
+        "jaksho"
+      ],
+      "situational": [
+        "sundered_sky",
+        "spirit_visage",
+        "trinity_force"
+      ]
+    },
+    {
+      "champion": 40,
+      "name": "Janna",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/janna/build",
+      "boots": [
+        "ionian_boots",
+        "sorcerers_shoes",
+        "swifties"
+      ],
+      "core": [
+        "moonstone_renewer",
+        "ardent_censer",
+        "dawncore",
+        "archangels_staff"
+      ],
+      "situational": [
+        "redemption",
+        "shadowflame",
+        "imperial_mandate",
+        "rabadons_deathcap",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 41,
+      "name": "Gangplank",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/gangplank/build",
+      "boots": [
+        "ionian_boots",
+        "mercurys_treads",
+        "berserkers_greaves"
+      ],
+      "core": [
+        "essence_reaver",
+        "collector",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "axiom_arc"
+      ],
+      "situational": [
+        "mortal_reminder",
+        "rabadons_deathcap",
+        "immortal_shieldbow",
+        "voltaic_cyclosword",
+        "hubris"
+      ]
+    },
+    {
+      "champion": 42,
+      "name": "Corki",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/corki/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "ionian_boots"
+      ],
+      "core": [
+        "essence_reaver",
+        "collector",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "manamune"
+      ],
+      "situational": [
+        "rapid_firecannon",
+        "mortal_reminder",
+        "maw_of_malmortius"
+      ]
+    },
+    {
+      "champion": 43,
+      "name": "Karma",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/karma/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "malignance",
+        "ludens_companion",
+        "shadowflame",
+        "rabadons_deathcap"
+      ],
+      "situational": [
+        "stormsurge",
+        "dawncore",
+        "void_staff",
+        "archangels_staff"
+      ]
+    },
+    {
+      "champion": 44,
+      "name": "Taric",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/taric/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "ionian_boots"
+      ],
+      "core": [
+        "heartsteel",
+        "spirit_visage",
+        "thornmail",
+        "winters_approach"
+      ],
+      "situational": [
+        "unending_despair",
+        "jaksho",
+        "warmogs",
+        "frozen_heart"
+      ]
+    },
+    {
+      "champion": 45,
+      "name": "Veigar",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/veigar/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "ludens_companion",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff",
+        "archangels_staff"
+      ],
+      "situational": [
+        "stormsurge",
+        "zhonyas_hourglass",
+        "banshees_veil"
+      ]
+    },
+    {
+      "champion": 48,
+      "name": "Trundle",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/trundle/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "ionian_boots"
+      ],
+      "core": [
+        "heartsteel",
+        "blade_of_the_ruined_king",
+        "spirit_visage",
+        "thornmail",
+        "titanic_hydra"
+      ],
+      "situational": [
+        "trinity_force",
+        "rabadons_deathcap",
+        "randuins_omen"
+      ]
+    },
+    {
+      "champion": 50,
+      "name": "Swain",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/swain/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "rod_of_ages",
+        "rylais_crystal_scepter",
+        "spirit_visage",
+        "riftmaker",
+        "unending_despair"
+      ],
+      "situational": [
+        "liandrys_torment",
+        "jaksho",
+        "winters_approach"
+      ]
+    },
+    {
+      "champion": 51,
+      "name": "Caitlyn",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/caitlyn/build",
+      "boots": [
+        "berserkers_greaves",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "collector",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster",
+        "blade_of_the_ruined_king"
+      ],
+      "situational": [
+        "rapid_firecannon",
+        "hexoptics_c44",
+        "kraken_slayer"
+      ]
+    },
+    {
+      "champion": 53,
+      "name": "Blitzcrank",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/blitzcrank/build",
+      "boots": [
+        "sorcerers_shoes",
+        "mercurys_treads",
+        "ionian_boots"
+      ],
+      "core": [
+        "malignance",
+        "stormsurge",
+        "shadowflame",
+        "rabadons_deathcap",
+        "winters_approach"
+      ],
+      "situational": [
+        "thornmail",
+        "warmogs",
+        "kaenic_rookern",
+        "void_staff",
+        "archangels_staff",
+        "zhonyas_hourglass"
+      ]
+    },
+    {
+      "champion": 54,
+      "name": "Malphite",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/malphite/build",
+      "boots": [
+        "sorcerers_shoes",
+        "mercurys_treads",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "malignance",
+        "stormsurge",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "thornmail",
+        "kaenic_rookern",
+        "warmogs",
+        "zhonyas_hourglass",
+        "jaksho"
+      ]
+    },
+    {
+      "champion": 55,
+      "name": "Katarina",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/katarina/build",
+      "boots": [
+        "sorcerers_shoes",
+        "mercurys_treads",
+        "berserkers_greaves"
+      ],
+      "core": [
+        "kraken_slayer",
+        "blade_of_the_ruined_king",
+        "terminus",
+        "rabadons_deathcap",
+        "titanic_hydra"
+      ],
+      "situational": [
+        "shadowflame",
+        "death_dance",
+        "hextech_gunblade",
+        "zhonyas_hourglass"
+      ]
+    },
+    {
+      "champion": 56,
+      "name": "Nocturne",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/nocturne/build",
+      "boots": [
+        "mercurys_treads",
+        "ionian_boots",
+        "berserkers_greaves"
+      ],
+      "core": [
+        "hubris",
+        "collector",
+        "axiom_arc",
+        "experimental_hexplate",
+        "edge_of_night"
+      ],
+      "situational": [
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "seryldas_grudge"
+      ]
+    },
+    {
+      "champion": 57,
+      "name": "Maokai",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/maokai/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "heartsteel",
+        "spirit_visage",
+        "thornmail",
+        "winters_approach",
+        "jaksho"
+      ],
+      "situational": [
+        "unending_despair",
+        "warmogs",
+        "rabadons_deathcap"
+      ]
+    },
+    {
+      "champion": 58,
+      "name": "Renekton",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/renekton/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "ionian_boots"
+      ],
+      "core": [
+        "sundered_sky",
+        "death_dance",
+        "spirit_visage",
+        "steraks_gage",
+        "black_cleaver"
+      ],
+      "situational": [
+        "spear_of_shojin",
+        "eclipse",
+        "thornmail"
+      ]
+    },
+    {
+      "champion": 59,
+      "name": "Jarvan IV",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/jarvan/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "ionian_boots"
+      ],
+      "core": [
+        "hubris",
+        "collector",
+        "axiom_arc",
+        "death_dance",
+        "infinity_edge"
+      ],
+      "situational": [
+        "eclipse",
+        "steraks_gage",
+        "thornmail"
+      ]
+    },
+    {
+      "champion": 60,
+      "name": "Elise",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/elise/build",
+      "boots": [
+        "sorcerers_shoes",
+        "mercurys_treads",
+        "ionian_boots"
+      ],
+      "core": [
+        "ludens_companion",
+        "stormsurge",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "lich_bane",
+        "zhonyas_hourglass",
+        "liandrys_torment"
+      ]
+    },
+    {
+      "champion": 61,
+      "name": "Orianna",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/orianna/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "ludens_companion",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff",
+        "archangels_staff"
+      ],
+      "situational": [
+        "stormsurge",
+        "zhonyas_hourglass",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 62,
+      "name": "Wukong",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/wukong/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "ionian_boots"
+      ],
+      "core": [
+        "sundered_sky",
+        "trinity_force",
+        "death_dance",
+        "black_cleaver",
+        "eclipse"
+      ],
+      "situational": [
+        "steraks_gage",
+        "maw_of_malmortius",
+        "spirit_visage"
+      ]
+    },
+    {
+      "champion": 63,
+      "name": "Brand",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/brand/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "swifties"
+      ],
+      "core": [
+        "blackfire_torch",
+        "liandrys_torment",
+        "shadowflame",
+        "rabadons_deathcap",
+        "morellonomicon"
+      ],
+      "situational": [
+        "rylais_crystal_scepter",
+        "bloodletters_curse",
+        "void_staff",
+        "archangels_staff",
+        "zhonyas_hourglass"
+      ]
+    },
+    {
+      "champion": 64,
+      "name": "Lee Sin",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/lee-sin/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "ionian_boots"
+      ],
+      "core": [
+        "eclipse",
+        "sundered_sky",
+        "death_dance",
+        "black_cleaver",
+        "maw_of_malmortius"
+      ],
+      "situational": [
+        "collector",
+        "steraks_gage",
+        "spirit_visage",
+        "ravenous_hydra"
+      ]
+    },
+    {
+      "champion": 67,
+      "name": "Vayne",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/vayne/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "swifties"
+      ],
+      "core": [
+        "blade_of_the_ruined_king",
+        "guinsoos_rageblade",
+        "terminus",
+        "wits_end",
+        "jaksho"
+      ],
+      "situational": [
+        "infinity_edge",
+        "kraken_slayer",
+        "bloodthirster"
+      ]
+    },
+    {
+      "champion": 68,
+      "name": "Rumble",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/rumble/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "liandrys_torment",
+        "malignance",
+        "shadowflame",
+        "rabadons_deathcap",
+        "morellonomicon"
+      ],
+      "situational": [
+        "bloodletters_curse",
+        "rylais_crystal_scepter",
+        "zhonyas_hourglass",
+        "void_staff"
+      ]
+    },
+    {
+      "champion": 69,
+      "name": "Cassiopeia",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/cassiopeia/build",
+      "boots": [
+        "sorcerers_shoes",
+        "swifties",
+        "mercurys_treads"
+      ],
+      "core": [
+        "rod_of_ages",
+        "liandrys_torment",
+        "rylais_crystal_scepter",
+        "archangels_staff",
+        "rabadons_deathcap"
+      ],
+      "situational": [
+        "riftmaker",
+        "morellonomicon",
+        "void_staff"
+      ]
+    },
+    {
+      "champion": 72,
+      "name": "Skarner",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/skarner/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "heartsteel",
+        "unending_despair",
+        "thornmail",
+        "winters_approach",
+        "jaksho"
+      ],
+      "situational": [
+        "kaenic_rookern",
+        "spirit_visage",
+        "warmogs",
+        "randuins_omen"
+      ]
+    },
+    {
+      "champion": 74,
+      "name": "Heimerdinger",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/heimerdinger/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "blackfire_torch",
+        "liandrys_torment",
+        "rylais_crystal_scepter",
+        "rabadons_deathcap",
+        "archangels_staff"
+      ],
+      "situational": [
+        "shadowflame",
+        "zhonyas_hourglass",
+        "morellonomicon",
+        "void_staff"
+      ]
+    },
+    {
+      "champion": 75,
+      "name": "Nasus",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/nasus/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "ionian_boots"
+      ],
+      "core": [
+        "trinity_force",
+        "spirit_visage",
+        "thornmail",
+        "force_of_nature",
+        "jaksho"
+      ],
+      "situational": [
+        "frozen_heart",
+        "rylais_crystal_scepter",
+        "rabadons_deathcap",
+        "randuins_omen"
+      ]
+    },
+    {
+      "champion": 76,
+      "name": "Nidalee",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/nidalee/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "ludens_companion",
+        "stormsurge",
+        "rabadons_deathcap",
+        "void_staff",
+        "archangels_staff"
+      ],
+      "situational": [
+        "shadowflame",
+        "horizon_focus",
+        "lich_bane"
+      ]
+    },
+    {
+      "champion": 77,
+      "name": "Udyr",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/udyr/build",
+      "boots": [
+        "sorcerers_shoes",
+        "mercurys_treads",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "malignance",
+        "liandrys_torment",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "rylais_crystal_scepter",
+        "stormsurge",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 78,
+      "name": "Poppy",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/poppy/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "heartsteel",
+        "unending_despair",
+        "thornmail",
+        "jaksho",
+        "winters_approach"
+      ],
+      "situational": [
+        "kaenic_rookern",
+        "warmogs",
+        "randuins_omen"
+      ]
+    },
+    {
+      "champion": 79,
+      "name": "Gragas",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/gragas/build",
+      "boots": [
+        "sorcerers_shoes",
+        "mercurys_treads",
+        "ionian_boots"
+      ],
+      "core": [
+        "ludens_companion",
+        "stormsurge",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "lich_bane",
+        "spirit_visage",
+        "zhonyas_hourglass",
+        "winters_approach"
+      ]
+    },
+    {
+      "champion": 80,
+      "name": "Pantheon",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/pantheon/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "ionian_boots"
+      ],
+      "core": [
+        "eclipse",
+        "sundered_sky",
+        "death_dance",
+        "black_cleaver",
+        "maw_of_malmortius"
+      ],
+      "situational": [
+        "voltaic_cyclosword",
+        "collector",
+        "spear_of_shojin",
+        "steraks_gage"
+      ]
+    },
+    {
+      "champion": 81,
+      "name": "Ezreal",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/ezreal/build",
+      "boots": [
+        "ionian_boots",
+        "mercurys_treads",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "trinity_force",
+        "spear_of_shojin",
+        "seryldas_grudge",
+        "manamune",
+        "archangels_staff"
+      ],
+      "situational": [
+        "blade_of_the_ruined_king",
+        "endless_hunger",
+        "rabadons_deathcap",
+        "void_staff"
+      ]
+    },
+    {
+      "champion": 82,
+      "name": "Mordekaiser",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/mordekaiser/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "riftmaker",
+        "rylais_crystal_scepter",
+        "spirit_visage",
+        "thornmail",
+        "jaksho"
+      ],
+      "situational": [
+        "liandrys_torment",
+        "dusk_and_dawn",
+        "unending_despair",
+        "randuins_omen"
+      ]
+    },
+    {
+      "champion": 83,
+      "name": "Yorick",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/yorick/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "ionian_boots"
+      ],
+      "core": [
+        "heartsteel",
+        "iceborn_gauntlet",
+        "spirit_visage",
+        "thornmail",
+        "manamune"
+      ],
+      "situational": [
+        "sundered_sky",
+        "spear_of_shojin",
+        "warmogs"
+      ]
+    },
+    {
+      "champion": 84,
+      "name": "Akali",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/akali/build",
+      "boots": [
+        "sorcerers_shoes",
+        "mercurys_treads",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "hextech_gunblade",
+        "shadowflame",
+        "rabadons_deathcap",
+        "zhonyas_hourglass",
+        "void_staff"
+      ],
+      "situational": [
+        "stormsurge",
+        "lich_bane",
+        "banshees_veil"
+      ]
+    },
+    {
+      "champion": 85,
+      "name": "Kennen",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/kennen/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "berserkers_greaves"
+      ],
+      "core": [
+        "hextech_rocketbelt",
+        "stormsurge",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "zhonyas_hourglass",
+        "malignance",
+        "banshees_veil"
+      ]
+    },
+    {
+      "champion": 86,
+      "name": "Garen",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/garen/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "stridebreaker",
+        "phantom_dancer",
+        "infinity_edge",
+        "dead_mans_plate",
+        "thornmail"
+      ],
+      "situational": [
+        "black_cleaver",
+        "lord_dominiks_regards",
+        "mortal_reminder",
+        "force_of_nature",
+        "spirit_visage"
+      ]
+    },
+    {
+      "champion": 89,
+      "name": "Leona",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/leona/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "heartsteel",
+        "unending_despair",
+        "thornmail",
+        "jaksho",
+        "winters_approach"
+      ],
+      "situational": [
+        "warmogs",
+        "kaenic_rookern",
+        "randuins_omen"
+      ]
+    },
+    {
+      "champion": 90,
+      "name": "Malzahar",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/malzahar/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "blackfire_torch",
+        "liandrys_torment",
+        "rylais_crystal_scepter",
+        "rabadons_deathcap",
+        "archangels_staff"
+      ],
+      "situational": [
+        "shadowflame",
+        "bloodletters_curse",
+        "morellonomicon",
+        "void_staff"
+      ]
+    },
+    {
+      "champion": 91,
+      "name": "Talon",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/talon/build",
+      "boots": [
+        "ionian_boots",
+        "mercurys_treads",
+        "swifties"
+      ],
+      "core": [
+        "hubris",
+        "collector",
+        "axiom_arc",
+        "seryldas_grudge",
+        "voltaic_cyclosword"
+      ],
+      "situational": [
+        "lord_dominiks_regards",
+        "infinity_edge",
+        "eclipse",
+        "serpents_fang",
+        "manamune"
+      ]
+    },
+    {
+      "champion": 92,
+      "name": "Riven",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/riven/build",
+      "boots": [
+        "mercurys_treads",
+        "ionian_boots",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "eclipse",
+        "sundered_sky",
+        "death_dance",
+        "black_cleaver",
+        "endless_hunger"
+      ],
+      "situational": [
+        "spear_of_shojin",
+        "maw_of_malmortius",
+        "ravenous_hydra"
+      ]
+    },
+    {
+      "champion": 96,
+      "name": "Kog'Maw",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/kogmaw/build",
+      "boots": [
+        "berserkers_greaves",
+        "sorcerers_shoes",
+        "mercurys_treads"
+      ],
+      "core": [
+        "blade_of_the_ruined_king",
+        "guinsoos_rageblade",
+        "runaans_hurricane",
+        "terminus",
+        "archangels_staff"
+      ],
+      "situational": [
+        "rabadons_deathcap",
+        "shadowflame",
+        "wits_end",
+        "kraken_slayer",
+        "jaksho"
+      ]
+    },
+    {
+      "champion": 98,
+      "name": "Shen",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/shen/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "heartsteel",
+        "unending_despair",
+        "thornmail",
+        "warmogs",
+        "jaksho"
+      ],
+      "situational": [
+        "spirit_visage",
+        "titanic_hydra",
+        "randuins_omen"
+      ]
+    },
+    {
+      "champion": 99,
+      "name": "Lux",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/lux/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "swifties"
+      ],
+      "core": [
+        "ludens_companion",
+        "stormsurge",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "horizon_focus",
+        "archangels_staff",
+        "zhonyas_hourglass"
+      ]
+    },
+    {
+      "champion": 101,
+      "name": "Xerath",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/xerath/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "swifties"
+      ],
+      "core": [
+        "ludens_companion",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff",
+        "archangels_staff"
+      ],
+      "situational": [
+        "stormsurge",
+        "horizon_focus",
+        "zhonyas_hourglass"
+      ]
+    },
+    {
+      "champion": 102,
+      "name": "Shyvana",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/shyvana/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "heartsteel",
+        "dusk_and_dawn",
+        "riftmaker",
+        "death_dance",
+        "jaksho"
+      ],
+      "situational": [
+        "liandrys_torment",
+        "shadowflame",
+        "rabadons_deathcap",
+        "spear_of_shojin"
+      ]
+    },
+    {
+      "champion": 103,
+      "name": "Ahri",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/ahri/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "ludens_companion",
+        "stormsurge",
+        "rabadons_deathcap",
+        "void_staff",
+        "zhonyas_hourglass"
+      ],
+      "situational": [
+        "shadowflame",
+        "morellonomicon",
+        "banshees_veil"
+      ]
+    },
+    {
+      "champion": 104,
+      "name": "Graves",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/graves/build",
+      "boots": [
+        "mercurys_treads",
+        "berserkers_greaves",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "collector",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster",
+        "immortal_shieldbow"
+      ],
+      "situational": [
+        "mortal_reminder",
+        "axiom_arc",
+        "hubris",
+        "maw_of_malmortius"
+      ]
+    },
+    {
+      "champion": 105,
+      "name": "Fizz",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/fizz/build",
+      "boots": [
+        "sorcerers_shoes",
+        "mercurys_treads",
+        "ionian_boots"
+      ],
+      "core": [
+        "ludens_companion",
+        "lich_bane",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "zhonyas_hourglass",
+        "stormsurge"
+      ]
+    },
+    {
+      "champion": 106,
+      "name": "Volibear",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/volibear/build",
+      "boots": [
+        "sorcerers_shoes",
+        "mercurys_treads",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "statikk_shiv",
+        "hextech_gunblade",
+        "spirit_visage",
+        "rabadons_deathcap",
+        "jaksho"
+      ],
+      "situational": [
+        "shadowflame",
+        "dusk_and_dawn",
+        "thornmail",
+        "unending_despair"
+      ]
+    },
+    {
+      "champion": 107,
+      "name": "Rengar",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/rengar/build",
+      "boots": [
+        "mercurys_treads",
+        "ionian_boots",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "hubris",
+        "collector",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "voltaic_cyclosword"
+      ],
+      "situational": [
+        "profane_hydra",
+        "serpents_fang"
+      ]
+    },
+    {
+      "champion": 110,
+      "name": "Varus",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/varus/build",
+      "boots": [
+        "ionian_boots",
+        "berserkers_greaves",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "hubris",
+        "collector",
+        "runaans_hurricane",
+        "manamune",
+        "blade_of_the_ruined_king"
+      ],
+      "situational": [
+        "terminus",
+        "seryldas_grudge",
+        "infinity_edge",
+        "edge_of_night"
+      ]
+    },
+    {
+      "champion": 111,
+      "name": "Nautilus",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/nautilus/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "heartsteel",
+        "unending_despair",
+        "thornmail",
+        "jaksho",
+        "winters_approach"
+      ],
+      "situational": [
+        "spirit_visage",
+        "warmogs",
+        "kaenic_rookern"
+      ]
+    },
+    {
+      "champion": 112,
+      "name": "Viktor",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/viktor/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "swifties"
+      ],
+      "core": [
+        "ludens_companion",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff",
+        "archangels_staff"
+      ],
+      "situational": [
+        "stormsurge",
+        "lich_bane",
+        "zhonyas_hourglass",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 113,
+      "name": "Sejuani",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/sejuani/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "heartsteel",
+        "unending_despair",
+        "thornmail",
+        "jaksho",
+        "winters_approach"
+      ],
+      "situational": [
+        "kaenic_rookern",
+        "warmogs",
+        "randuins_omen"
+      ]
+    },
+    {
+      "champion": 114,
+      "name": "Fiora",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/fiora/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "ionian_boots"
+      ],
+      "core": [
+        "ravenous_hydra",
+        "trinity_force",
+        "death_dance",
+        "sundered_sky",
+        "spirit_visage"
+      ],
+      "situational": [
+        "endless_hunger",
+        "maw_of_malmortius",
+        "spear_of_shojin"
+      ]
+    },
+    {
+      "champion": 115,
+      "name": "Ziggs",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/ziggs/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "swifties"
+      ],
+      "core": [
+        "ludens_companion",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff",
+        "archangels_staff"
+      ],
+      "situational": [
+        "liandrys_torment",
+        "stormsurge",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 117,
+      "name": "Lulu",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/lulu/build",
+      "boots": [
+        "ionian_boots",
+        "berserkers_greaves",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "moonstone_renewer",
+        "ardent_censer",
+        "redemption",
+        "archangels_staff"
+      ],
+      "situational": [
+        "dawncore",
+        "mikaels_blessing",
+        "shurelyas",
+        "locket"
+      ]
+    },
+    {
+      "champion": 119,
+      "name": "Draven",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/draven/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "swifties"
+      ],
+      "core": [
+        "collector",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster",
+        "rapid_firecannon"
+      ],
+      "situational": [
+        "axiom_arc",
+        "blade_of_the_ruined_king",
+        "hubris",
+        "immortal_shieldbow"
+      ]
+    },
+    {
+      "champion": 120,
+      "name": "Hecarim",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/hecarim/build",
+      "boots": [
+        "mercurys_treads",
+        "ionian_boots",
+        "swifties"
+      ],
+      "core": [
+        "spear_of_shojin",
+        "death_dance",
+        "spirit_visage",
+        "manamune",
+        "endless_hunger"
+      ],
+      "situational": [
+        "black_cleaver",
+        "eclipse"
+      ]
+    },
+    {
+      "champion": 121,
+      "name": "Kha'Zix",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/khazix/build",
+      "boots": [
+        "ionian_boots",
+        "mercurys_treads",
+        "swifties"
+      ],
+      "core": [
+        "hubris",
+        "collector",
+        "voltaic_cyclosword",
+        "seryldas_grudge",
+        "manamune"
+      ],
+      "situational": [
+        "edge_of_night",
+        "lord_dominiks_regards",
+        "serpents_fang",
+        "eclipse"
+      ]
+    },
+    {
+      "champion": 122,
+      "name": "Darius",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/darius/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "trinity_force",
+        "dead_mans_plate",
+        "death_dance",
+        "spirit_visage",
+        "steraks_gage"
+      ],
+      "situational": [
+        "force_of_nature",
+        "thornmail",
+        "stridebreaker"
+      ]
+    },
+    {
+      "champion": 126,
+      "name": "Jayce",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/jayce/build",
+      "boots": [
+        "ionian_boots",
+        "mercurys_treads",
+        "swifties"
+      ],
+      "core": [
+        "hubris",
+        "collector",
+        "seryldas_grudge",
+        "manamune"
+      ],
+      "situational": [
+        "voltaic_cyclosword",
+        "lord_dominiks_regards",
+        "edge_of_night",
+        "eclipse",
+        "serpents_fang"
+      ]
+    },
+    {
+      "champion": 127,
+      "name": "Lissandra",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/lissandra/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "malignance",
+        "zhonyas_hourglass",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "stormsurge",
+        "liandrys_torment",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 131,
+      "name": "Diana",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/diana/build",
+      "boots": [
+        "sorcerers_shoes",
+        "mercurys_treads",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "stormsurge",
+        "shadowflame",
+        "zhonyas_hourglass",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "dusk_and_dawn",
+        "riftmaker",
+        "nashors_tooth"
+      ]
+    },
+    {
+      "champion": 133,
+      "name": "Quinn",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/quinn/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "swifties"
+      ],
+      "core": [
+        "collector",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "blade_of_the_ruined_king",
+        "bloodthirster"
+      ],
+      "situational": [
+        "rapid_firecannon",
+        "mortal_reminder",
+        "voltaic_cyclosword",
+        "kraken_slayer"
+      ]
+    },
+    {
+      "champion": 134,
+      "name": "Syndra",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/syndra/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "swifties"
+      ],
+      "core": [
+        "ludens_companion",
+        "stormsurge",
+        "rabadons_deathcap",
+        "void_staff",
+        "zhonyas_hourglass"
+      ],
+      "situational": [
+        "shadowflame",
+        "banshees_veil",
+        "archangels_staff"
+      ]
+    },
+    {
+      "champion": 136,
+      "name": "Aurelion Sol",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/aurelion-sol/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "blackfire_torch",
+        "rylais_crystal_scepter",
+        "liandrys_torment",
+        "shadowflame",
+        "rabadons_deathcap"
+      ],
+      "situational": [
+        "bloodletters_curse",
+        "void_staff",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 141,
+      "name": "Kayn",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/kayn/build",
+      "boots": [
+        "mercurys_treads",
+        "ionian_boots",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "hubris",
+        "eclipse",
+        "death_dance",
+        "voltaic_cyclosword",
+        "manamune"
+      ],
+      "situational": [
+        "collector",
+        "black_cleaver",
+        "spirit_visage",
+        "axiom_arc",
+        "endless_hunger"
+      ]
+    },
+    {
+      "champion": 142,
+      "name": "Zoe",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/zoe/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "swifties"
+      ],
+      "core": [
+        "ludens_companion",
+        "stormsurge",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "horizon_focus",
+        "zhonyas_hourglass",
+        "banshees_veil"
+      ]
+    },
+    {
+      "champion": 143,
+      "name": "Zyra",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/zyra/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "swifties"
+      ],
+      "core": [
+        "blackfire_torch",
+        "liandrys_torment",
+        "rylais_crystal_scepter",
+        "shadowflame",
+        "rabadons_deathcap"
+      ],
+      "situational": [
+        "morellonomicon",
+        "bloodletters_curse",
+        "archangels_staff",
+        "void_staff"
+      ]
+    },
+    {
+      "champion": 145,
+      "name": "Kai'Sa",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/kaisa/build",
+      "boots": [
+        "sorcerers_shoes",
+        "berserkers_greaves",
+        "ionian_boots"
+      ],
+      "core": [
+        "ludens_companion",
+        "horizon_focus",
+        "rabadons_deathcap",
+        "shadowflame",
+        "manamune"
+      ],
+      "situational": [
+        "nashors_tooth",
+        "terminus",
+        "void_staff",
+        "blade_of_the_ruined_king"
+      ]
+    },
+    {
+      "champion": 147,
+      "name": "Seraphine",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/seraphine/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "swifties"
+      ],
+      "core": [
+        "ludens_companion",
+        "shadowflame",
+        "rabadons_deathcap",
+        "morellonomicon",
+        "archangels_staff"
+      ],
+      "situational": [
+        "liandrys_torment",
+        "rylais_crystal_scepter",
+        "stormsurge"
+      ]
+    },
+    {
+      "champion": 150,
+      "name": "Gnar",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/gnar/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "berserkers_greaves"
+      ],
+      "core": [
+        "trinity_force",
+        "black_cleaver",
+        "steraks_gage",
+        "death_dance",
+        "thornmail"
+      ],
+      "situational": [
+        "wits_end",
+        "randuins_omen",
+        "blade_of_the_ruined_king"
+      ]
+    },
+    {
+      "champion": 154,
+      "name": "Zac",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/zac/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "heartsteel",
+        "spirit_visage",
+        "unending_despair",
+        "thornmail",
+        "jaksho"
+      ],
+      "situational": [
+        "warmogs",
+        "randuins_omen",
+        "riftmaker"
+      ]
+    },
+    {
+      "champion": 157,
+      "name": "Yasuo",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/yasuo/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "blade_of_the_ruined_king",
+        "infinity_edge",
+        "death_dance",
+        "bloodthirster",
+        "wits_end"
+      ],
+      "situational": [
+        "immortal_shieldbow",
+        "jaksho",
+        "lord_dominiks_regards",
+        "mortal_reminder"
+      ]
+    },
+    {
+      "champion": 161,
+      "name": "Vel'Koz",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/velkoz/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "swifties"
+      ],
+      "core": [
+        "ludens_companion",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff",
+        "archangels_staff"
+      ],
+      "situational": [
+        "stormsurge",
+        "liandrys_torment",
+        "zhonyas_hourglass",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 163,
+      "name": "Taliyah",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/taliyah/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "swifties"
+      ],
+      "core": [
+        "ludens_companion",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff",
+        "archangels_staff"
+      ],
+      "situational": [
+        "stormsurge",
+        "rylais_crystal_scepter",
+        "zhonyas_hourglass",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 164,
+      "name": "Camille",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/camille/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "trinity_force",
+        "sundered_sky",
+        "death_dance",
+        "steraks_gage",
+        "spirit_visage"
+      ],
+      "situational": [
+        "ravenous_hydra",
+        "maw_of_malmortius",
+        "spear_of_shojin",
+        "eclipse"
+      ]
+    },
+    {
+      "champion": 166,
+      "name": "Akshan",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/akshan/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "collector",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "blade_of_the_ruined_king",
+        "bloodthirster"
+      ],
+      "situational": [
+        "rapid_firecannon",
+        "kraken_slayer",
+        "wits_end"
+      ]
+    },
+    {
+      "champion": 200,
+      "name": "Bel'Veth",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/belveth/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "berserkers_greaves"
+      ],
+      "core": [
+        "kraken_slayer",
+        "blade_of_the_ruined_king",
+        "wits_end",
+        "death_dance",
+        "guinsoos_rageblade"
+      ],
+      "situational": [
+        "immortal_shieldbow",
+        "terminus",
+        "bloodthirster"
+      ]
+    },
+    {
+      "champion": 201,
+      "name": "Braum",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/braum/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "heartsteel",
+        "unending_despair",
+        "thornmail",
+        "jaksho",
+        "winters_approach"
+      ],
+      "situational": [
+        "kaenic_rookern",
+        "warmogs",
+        "randuins_omen"
+      ]
+    },
+    {
+      "champion": 202,
+      "name": "Jhin",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/jhin/build",
+      "boots": [
+        "swifties",
+        "berserkers_greaves",
+        "mercurys_treads"
+      ],
+      "core": [
+        "collector",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster",
+        "rapid_firecannon"
+      ],
+      "situational": [
+        "mortal_reminder",
+        "phantom_dancer",
+        "edge_of_night",
+        "youmuus_ghostblade"
+      ]
+    },
+    {
+      "champion": 203,
+      "name": "Kindred",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/kindred/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "yun_tal",
+        "collector",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster"
+      ],
+      "situational": [
+        "runaans_hurricane",
+        "blade_of_the_ruined_king",
+        "kraken_slayer"
+      ]
+    },
+    {
+      "champion": 221,
+      "name": "Zeri",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/zeri/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "yun_tal",
+        "runaans_hurricane",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster"
+      ],
+      "situational": [
+        "fiendhunter_bolts",
+        "blade_of_the_ruined_king",
+        "mortal_reminder",
+        "statikk_shiv"
+      ]
+    },
+    {
+      "champion": 222,
+      "name": "Jinx",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/jinx/build",
+      "boots": [
+        "berserkers_greaves",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "yun_tal",
+        "runaans_hurricane",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster"
+      ],
+      "situational": [
+        "blade_of_the_ruined_king",
+        "mortal_reminder",
+        "kraken_slayer",
+        "manamune"
+      ]
+    },
+    {
+      "champion": 223,
+      "name": "Tahm Kench",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/tahm-kench/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "heartsteel",
+        "warmogs",
+        "spirit_visage",
+        "thornmail",
+        "jaksho"
+      ],
+      "situational": [
+        "unending_despair",
+        "riftmaker",
+        "winters_approach"
+      ]
+    },
+    {
+      "champion": 233,
+      "name": "Briar",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/briar/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "berserkers_greaves"
+      ],
+      "core": [
+        "sundered_sky",
+        "eclipse",
+        "death_dance",
+        "spirit_visage",
+        "endless_hunger"
+      ],
+      "situational": [
+        "infinity_edge",
+        "blade_of_the_ruined_king",
+        "titanic_hydra",
+        "steraks_gage"
+      ]
+    },
+    {
+      "champion": 234,
+      "name": "Viego",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/viego/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "berserkers_greaves"
+      ],
+      "core": [
+        "collector",
+        "kraken_slayer",
+        "infinity_edge",
+        "death_dance",
+        "blade_of_the_ruined_king"
+      ],
+      "situational": [
+        "immortal_shieldbow",
+        "lord_dominiks_regards",
+        "wits_end"
+      ]
+    },
+    {
+      "champion": 235,
+      "name": "Senna",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/senna/build",
+      "boots": [
+        "swifties",
+        "berserkers_greaves",
+        "mercurys_treads"
+      ],
+      "core": [
+        "statikk_shiv",
+        "black_cleaver",
+        "infinity_edge",
+        "blade_of_the_ruined_king",
+        "manamune"
+      ],
+      "situational": [
+        "rapid_firecannon",
+        "lord_dominiks_regards",
+        "bloodthirster",
+        "kraken_slayer"
+      ]
+    },
+    {
+      "champion": 236,
+      "name": "Lucian",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/lucian/build",
+      "boots": [
+        "berserkers_greaves",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "essence_reaver",
+        "navori_flickerblade",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster"
+      ],
+      "situational": [
+        "axiom_arc",
+        "blade_of_the_ruined_king",
+        "maw_of_malmortius"
+      ]
+    },
+    {
+      "champion": 238,
+      "name": "Zed",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/zed/build",
+      "boots": [
+        "ionian_boots",
+        "mercurys_treads",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "hubris",
+        "axiom_arc",
+        "voltaic_cyclosword",
+        "seryldas_grudge",
+        "edge_of_night"
+      ],
+      "situational": [
+        "collector",
+        "eclipse",
+        "lord_dominiks_regards",
+        "serpents_fang"
+      ]
+    },
+    {
+      "champion": 240,
+      "name": "Kled",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/kled/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "heartsteel",
+        "titanic_hydra",
+        "overlords_bloodmail",
+        "black_cleaver",
+        "death_dance"
+      ],
+      "situational": [
+        "steraks_gage",
+        "sundered_sky",
+        "thornmail",
+        "blade_of_the_ruined_king"
+      ]
+    },
+    {
+      "champion": 245,
+      "name": "Ekko",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/ekko/build",
+      "boots": [
+        "sorcerers_shoes",
+        "mercurys_treads",
+        "ionian_boots"
+      ],
+      "core": [
+        "dusk_and_dawn",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff",
+        "zhonyas_hourglass"
+      ],
+      "situational": [
+        "stormsurge",
+        "ludens_companion"
+      ]
+    },
+    {
+      "champion": 246,
+      "name": "Qiyana",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/qiyana/build",
+      "boots": [
+        "ionian_boots",
+        "mercurys_treads",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "hubris",
+        "axiom_arc",
+        "seryldas_grudge",
+        "edge_of_night",
+        "manamune"
+      ],
+      "situational": [
+        "voltaic_cyclosword",
+        "collector",
+        "lord_dominiks_regards",
+        "serpents_fang"
+      ]
+    },
+    {
+      "champion": 254,
+      "name": "Vi",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/vi/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "ionian_boots"
+      ],
+      "core": [
+        "hubris",
+        "collector",
+        "infinity_edge",
+        "death_dance",
+        "black_cleaver"
+      ],
+      "situational": [
+        "lord_dominiks_regards",
+        "eclipse",
+        "voltaic_cyclosword"
+      ]
+    },
+    {
+      "champion": 266,
+      "name": "Aatrox",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/aatrox/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "ionian_boots"
+      ],
+      "core": [
+        "eclipse",
+        "sundered_sky",
+        "death_dance",
+        "spirit_visage",
+        "endless_hunger"
+      ],
+      "situational": [
+        "steraks_gage",
+        "spear_of_shojin",
+        "seryldas_grudge"
+      ]
+    },
+    {
+      "champion": 267,
+      "name": "Nami",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/nami/build",
+      "boots": [
+        "ionian_boots",
+        "sorcerers_shoes",
+        "mercurys_treads"
+      ],
+      "core": [
+        "moonstone_renewer",
+        "ardent_censer",
+        "redemption",
+        "archangels_staff"
+      ],
+      "situational": [
+        "dawncore",
+        "imperial_mandate",
+        "staff_of_flowing_water",
+        "rabadons_deathcap",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 268,
+      "name": "Azir",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/azir/build",
+      "boots": [
+        "sorcerers_shoes",
+        "berserkers_greaves",
+        "mercurys_treads"
+      ],
+      "core": [
+        "nashors_tooth",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff",
+        "zhonyas_hourglass"
+      ],
+      "situational": [
+        "rylais_crystal_scepter",
+        "liandrys_torment",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 350,
+      "name": "Yuumi",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/yuumi/build",
+      "boots": [
+        "ionian_boots",
+        "sorcerers_shoes",
+        "berserkers_greaves"
+      ],
+      "core": [
+        "moonstone_renewer",
+        "ardent_censer",
+        "mikaels_blessing",
+        "dawncore",
+        "archangels_staff"
+      ],
+      "situational": [
+        "redemption",
+        "staff_of_flowing_water",
+        "shurelyas",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 360,
+      "name": "Samira",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/samira/build",
+      "boots": [
+        "mercurys_treads",
+        "berserkers_greaves",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "collector",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster",
+        "death_dance"
+      ],
+      "situational": [
+        "immortal_shieldbow",
+        "mortal_reminder",
+        "spirit_visage",
+        "mercurial_scimitar"
+      ]
+    },
+    {
+      "champion": 412,
+      "name": "Thresh",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/thresh/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "ionian_boots"
+      ],
+      "core": [
+        "heartsteel",
+        "warmogs",
+        "thornmail",
+        "jaksho",
+        "winters_approach"
+      ],
+      "situational": [
+        "kaenic_rookern",
+        "unending_despair",
+        "randuins_omen"
+      ]
+    },
+    {
+      "champion": 420,
+      "name": "Illaoi",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/illaoi/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "heartsteel",
+        "sundered_sky",
+        "spirit_visage",
+        "death_dance",
+        "thornmail"
+      ],
+      "situational": [
+        "iceborn_gauntlet",
+        "steraks_gage",
+        "overlords_bloodmail"
+      ]
+    },
+    {
+      "champion": 421,
+      "name": "Rek'Sai",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/reksai/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "heartsteel",
+        "unending_despair",
+        "spirit_visage",
+        "thornmail",
+        "titanic_hydra"
+      ],
+      "situational": [
+        "overlords_bloodmail",
+        "death_dance",
+        "jaksho"
+      ]
+    },
+    {
+      "champion": 427,
+      "name": "Ivern",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/ivern/build",
+      "boots": [
+        "ionian_boots",
+        "sorcerers_shoes",
+        "mercurys_treads"
+      ],
+      "core": [
+        "moonstone_renewer",
+        "ardent_censer",
+        "redemption",
+        "dawncore"
+      ],
+      "situational": [
+        "staff_of_flowing_water",
+        "imperial_mandate",
+        "archangels_staff",
+        "rabadons_deathcap"
+      ]
+    },
+    {
+      "champion": 429,
+      "name": "Kalista",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/kalista/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "statikk_shiv",
+        "guinsoos_rageblade",
+        "terminus",
+        "jaksho",
+        "wits_end"
+      ],
+      "situational": [
+        "runaans_hurricane",
+        "blade_of_the_ruined_king",
+        "bloodthirster"
+      ]
+    },
+    {
+      "champion": 432,
+      "name": "Bard",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/bard/build",
+      "boots": [
+        "sorcerers_shoes",
+        "berserkers_greaves",
+        "mercurys_treads"
+      ],
+      "core": [
+        "ludens_companion",
+        "lich_bane",
+        "rapid_firecannon",
+        "rabadons_deathcap",
+        "nashors_tooth"
+      ],
+      "situational": [
+        "guinsoos_rageblade",
+        "shadowflame",
+        "blade_of_the_ruined_king"
+      ]
+    },
+    {
+      "champion": 497,
+      "name": "Rakan",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/rakan/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "ionian_boots"
+      ],
+      "core": [
+        "heartsteel",
+        "unending_despair",
+        "thornmail",
+        "winters_approach",
+        "jaksho"
+      ],
+      "situational": [
+        "kaenic_rookern",
+        "zekes_convergence",
+        "warmogs"
+      ]
+    },
+    {
+      "champion": 498,
+      "name": "Xayah",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/xayah/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "swifties"
+      ],
+      "core": [
+        "yun_tal",
+        "navori_flickerblade",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster"
+      ],
+      "situational": [
+        "blade_of_the_ruined_king",
+        "mortal_reminder",
+        "kraken_slayer"
+      ]
+    },
+    {
+      "champion": 516,
+      "name": "Ornn",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/ornn/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "heartsteel",
+        "warmogs",
+        "thornmail",
+        "jaksho",
+        "unending_despair"
+      ],
+      "situational": [
+        "kaenic_rookern",
+        "randuins_omen",
+        "winters_approach"
+      ]
+    },
+    {
+      "champion": 517,
+      "name": "Sylas",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/sylas/build",
+      "boots": [
+        "mercurys_treads",
+        "sorcerers_shoes",
+        "ionian_boots"
+      ],
+      "core": [
+        "rod_of_ages",
+        "riftmaker",
+        "zhonyas_hourglass",
+        "rabadons_deathcap",
+        "spirit_visage"
+      ],
+      "situational": [
+        "shadowflame",
+        "cosmic_drive",
+        "lich_bane"
+      ]
+    },
+    {
+      "champion": 518,
+      "name": "Neeko",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/neeko/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "berserkers_greaves"
+      ],
+      "core": [
+        "ludens_companion",
+        "stormsurge",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "zhonyas_hourglass",
+        "malignance",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 523,
+      "name": "Aphelios",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/aphelios/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "swifties"
+      ],
+      "core": [
+        "collector",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster",
+        "blade_of_the_ruined_king"
+      ],
+      "situational": [
+        "runaans_hurricane",
+        "mortal_reminder",
+        "kraken_slayer",
+        "immortal_shieldbow"
+      ]
+    },
+    {
+      "champion": 526,
+      "name": "Rell",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/rell/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "heartsteel",
+        "unending_despair",
+        "thornmail",
+        "jaksho",
+        "winters_approach"
+      ],
+      "situational": [
+        "kaenic_rookern",
+        "warmogs",
+        "randuins_omen"
+      ]
+    },
+    {
+      "champion": 555,
+      "name": "Pyke",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/pyke/build",
+      "boots": [
+        "ionian_boots",
+        "mercurys_treads",
+        "swifties"
+      ],
+      "core": [
+        "hubris",
+        "axiom_arc",
+        "edge_of_night",
+        "youmuus_ghostblade",
+        "voltaic_cyclosword"
+      ],
+      "situational": [
+        "collector",
+        "seryldas_grudge",
+        "death_dance",
+        "profane_hydra"
+      ]
+    },
+    {
+      "champion": 711,
+      "name": "Vex",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/vex/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "ludens_companion",
+        "stormsurge",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "zhonyas_hourglass",
+        "morellonomicon",
+        "archangels_staff"
+      ]
+    },
+    {
+      "champion": 777,
+      "name": "Yone",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/yone/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "blade_of_the_ruined_king",
+        "immortal_shieldbow",
+        "infinity_edge",
+        "death_dance",
+        "bloodthirster"
+      ],
+      "situational": [
+        "wits_end",
+        "jaksho",
+        "lord_dominiks_regards"
+      ]
+    },
+    {
+      "champion": 799,
+      "name": "Ambessa",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/ambessa/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "ionian_boots"
+      ],
+      "core": [
+        "eclipse",
+        "spear_of_shojin",
+        "death_dance",
+        "endless_hunger",
+        "black_cleaver"
+      ],
+      "situational": [
+        "maw_of_malmortius",
+        "spirit_visage",
+        "steraks_gage"
+      ]
+    },
+    {
+      "champion": 800,
+      "name": "Mel",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/mel/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "swifties"
+      ],
+      "core": [
+        "ludens_companion",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff",
+        "archangels_staff"
+      ],
+      "situational": [
+        "liandrys_torment",
+        "stormsurge",
+        "zhonyas_hourglass",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 804,
+      "name": "Yunara",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/yunara/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "yun_tal",
+        "runaans_hurricane",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster"
+      ],
+      "situational": [
+        "blade_of_the_ruined_king",
+        "fiendhunter_bolts",
+        "mortal_reminder",
+        "kraken_slayer"
+      ]
+    },
+    {
+      "champion": 805,
+      "name": "Locke",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/locke/build",
+      "boots": [
+        "sorcerers_shoes",
+        "mercurys_treads",
+        "ionian_boots"
+      ],
+      "core": [
+        "lich_bane",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff",
+        "zhonyas_hourglass"
+      ],
+      "situational": [
+        "stormsurge",
+        "banshees_veil"
+      ]
+    },
+    {
+      "champion": 875,
+      "name": "Sett",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/sett/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "heartsteel",
+        "overlords_bloodmail",
+        "warmogs",
+        "steraks_gage",
+        "thornmail"
+      ],
+      "situational": [
+        "titanic_hydra",
+        "spirit_visage",
+        "force_of_nature"
+      ]
+    },
+    {
+      "champion": 876,
+      "name": "Lillia",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/lillia/build",
+      "boots": [
+        "sorcerers_shoes",
+        "mercurys_treads",
+        "swifties"
+      ],
+      "core": [
+        "blackfire_torch",
+        "liandrys_torment",
+        "rylais_crystal_scepter",
+        "rabadons_deathcap",
+        "cosmic_drive"
+      ],
+      "situational": [
+        "riftmaker",
+        "zhonyas_hourglass",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 887,
+      "name": "Gwen",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/gwen/build",
+      "boots": [
+        "mercurys_treads",
+        "sorcerers_shoes",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "riftmaker",
+        "dusk_and_dawn",
+        "nashors_tooth",
+        "shadowflame",
+        "rabadons_deathcap"
+      ],
+      "situational": [
+        "zhonyas_hourglass",
+        "void_staff"
+      ]
+    },
+    {
+      "champion": 888,
+      "name": "Renata Glasc",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/renata-glasc/build",
+      "boots": [
+        "ionian_boots",
+        "mercurys_treads",
+        "sorcerers_shoes"
+      ],
+      "core": [
+        "malignance",
+        "imperial_mandate",
+        "shurelyas",
+        "archangels_staff"
+      ],
+      "situational": [
+        "redemption",
+        "locket",
+        "ardent_censer",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 893,
+      "name": "Aurora",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/aurora/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "mercurys_treads"
+      ],
+      "core": [
+        "ludens_companion",
+        "stormsurge",
+        "shadowflame",
+        "rabadons_deathcap",
+        "void_staff"
+      ],
+      "situational": [
+        "zhonyas_hourglass",
+        "malignance",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 895,
+      "name": "Nilah",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/nilah/build",
+      "boots": [
+        "berserkers_greaves",
+        "mercurys_treads",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "collector",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "bloodthirster",
+        "blade_of_the_ruined_king"
+      ],
+      "situational": [
+        "immortal_shieldbow",
+        "navori_flickerblade",
+        "death_dance"
+      ]
+    },
+    {
+      "champion": 897,
+      "name": "K'Sante",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/ksante/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "heartsteel",
+        "iceborn_gauntlet",
+        "jaksho",
+        "thornmail",
+        "randuins_omen"
+      ],
+      "situational": [
+        "unending_despair",
+        "kaenic_rookern",
+        "warmogs"
+      ]
+    },
+    {
+      "champion": 901,
+      "name": "Smolder",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/smolder/build",
+      "boots": [
+        "ionian_boots",
+        "berserkers_greaves",
+        "mercurys_treads"
+      ],
+      "core": [
+        "essence_reaver",
+        "spear_of_shojin",
+        "infinity_edge",
+        "lord_dominiks_regards",
+        "manamune"
+      ],
+      "situational": [
+        "rapid_firecannon",
+        "mortal_reminder",
+        "bloodthirster",
+        "liandrys_torment"
+      ]
+    },
+    {
+      "champion": 902,
+      "name": "Milio",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/milio/build",
+      "boots": [
+        "ionian_boots",
+        "sorcerers_shoes",
+        "mercurys_treads"
+      ],
+      "core": [
+        "moonstone_renewer",
+        "ardent_censer",
+        "dawncore",
+        "archangels_staff"
+      ],
+      "situational": [
+        "shadowflame",
+        "rabadons_deathcap",
+        "redemption",
+        "staff_of_flowing_water",
+        "void_staff",
+        "morellonomicon"
+      ]
+    },
+    {
+      "champion": 904,
+      "name": "Zaahen",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/zaahen/build",
+      "boots": [
+        "mercurys_treads",
+        "plated_steelcaps",
+        "swifties"
+      ],
+      "core": [
+        "sundered_sky",
+        "death_dance",
+        "spirit_visage",
+        "endless_hunger",
+        "spear_of_shojin"
+      ],
+      "situational": [
+        "trinity_force",
+        "steraks_gage",
+        "overlords_bloodmail"
+      ]
+    },
+    {
+      "champion": 910,
+      "name": "Hwei",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/hwei/build",
+      "boots": [
+        "sorcerers_shoes",
+        "ionian_boots",
+        "swifties"
+      ],
+      "core": [
+        "blackfire_torch",
+        "liandrys_torment",
+        "shadowflame",
+        "rabadons_deathcap",
+        "archangels_staff"
+      ],
+      "situational": [
+        "stormsurge",
+        "void_staff",
+        "morellonomicon",
+        "zhonyas_hourglass"
+      ]
+    },
+    {
+      "champion": 950,
+      "name": "Naafiri",
+      "source": "https://www.metasrc.com/es/lol/mayhem/champions/naafiri/build",
+      "boots": [
+        "mercurys_treads",
+        "ionian_boots",
+        "plated_steelcaps"
+      ],
+      "core": [
+        "hubris",
+        "collector",
+        "voltaic_cyclosword",
+        "death_dance",
+        "seryldas_grudge"
+      ],
+      "situational": [
+        "eclipse",
+        "axiom_arc",
+        "edge_of_night"
+      ]
+    }
+  ]
+}

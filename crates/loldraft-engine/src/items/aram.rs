@@ -1,9 +1,10 @@
 //! ARAM: Caos (Mayhem): objetos adaptados y aumentos priorizados.
 //!
 //! En este modo las runas están desactivadas y los objetos de inicio son los
-//! Guardianes. La recomendación reutiliza el mismo encaje funcional del motor
-//! de objetos (perfil del campeón, tags Riot y amenazas del rival) y añade una
-//! lista de aumentos ordenada por encaje.
+//! Guardianes. El núcleo y las botas salen de la build de ARAM: Caos del
+//! campeón (METAsrc) en su orden de compra; los situacionales reutilizan el
+//! encaje funcional del motor (perfil del campeón, tags Riot y amenazas del
+//! rival). Se añade una lista de aumentos ordenada por encaje.
 //!
 //! Los aumentos sin curación propia no se puntúan: se conservan en el catálogo
 //! con su rareza y sus etiquetas oficiales de Riot, pero no se presentan como
@@ -195,6 +196,157 @@ pub fn aram_augment_catalog() -> &'static AugmentCatalog {
     })
 }
 
+/// Versión del esquema del catálogo de builds de ARAM: Caos.
+pub const ARAM_BUILD_SCHEMA: &str = "1";
+
+/// Build de ARAM: Caos de un campeón concreto. El orden de `core` es el orden
+/// de compra publicado por la fuente.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct AramBuildEntry {
+    pub champion: u16,
+    pub name: String,
+    /// URL de la ficha de la que salen los objetos.
+    pub source: String,
+    #[serde(default)]
+    pub boots: Vec<String>,
+    pub core: Vec<String>,
+    #[serde(default)]
+    pub situational: Vec<String>,
+}
+
+impl AramBuildEntry {
+    fn all_ids(&self) -> impl Iterator<Item = &String> {
+        self.boots
+            .iter()
+            .chain(self.core.iter())
+            .chain(self.situational.iter())
+    }
+}
+
+/// Catálogo de builds de ARAM: Caos incluido en el binario.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields, rename_all = "camelCase")]
+pub struct AramBuildCatalog {
+    pub schema: String,
+    pub version: String,
+    pub source: String,
+    pub source_url: String,
+    pub fetched_at: String,
+    pub build_count: usize,
+    pub builds: Vec<AramBuildEntry>,
+}
+
+impl AramBuildCatalog {
+    pub fn seed() -> Result<Self, super::ItemError> {
+        let catalog: Self = serde_json::from_str(include_str!("../../data/aram-builds-v1.json"))?;
+        catalog.validate()?;
+        Ok(catalog)
+    }
+
+    pub fn validate(&self) -> Result<(), super::ItemError> {
+        if self.schema != ARAM_BUILD_SCHEMA {
+            return Err(super::ItemError::UnsupportedSchema {
+                found: self.schema.clone(),
+                expected: ARAM_BUILD_SCHEMA,
+            });
+        }
+        for (field, value) in [
+            ("version", self.version.as_str()),
+            ("source", self.source.as_str()),
+            ("sourceUrl", self.source_url.as_str()),
+            ("fetchedAt", self.fetched_at.as_str()),
+        ] {
+            if value.trim().is_empty() {
+                return Err(super::ItemError::EmptyText {
+                    section: "builds de ARAM",
+                    id: "catálogo".to_string(),
+                    field,
+                });
+            }
+        }
+        if self.builds.is_empty() {
+            return Err(super::ItemError::InvalidParams(
+                "el catálogo de builds de ARAM está vacío",
+            ));
+        }
+        if self.build_count != self.builds.len() {
+            return Err(super::ItemError::InvalidParams(
+                "buildCount no coincide con el número de builds",
+            ));
+        }
+        let mut champions = HashSet::with_capacity(self.builds.len());
+        for build in &self.builds {
+            if build.champion == 0 {
+                return Err(super::ItemError::InvalidParams(
+                    "una build de ARAM tiene un campeón vacío",
+                ));
+            }
+            if !champions.insert(build.champion) {
+                return Err(super::ItemError::DuplicateId {
+                    section: "build de ARAM",
+                    id: build.champion.to_string(),
+                });
+            }
+            super::require_text("build de ARAM", &build.champion.to_string(), &build.name)?;
+            super::require_text("build de ARAM", &build.champion.to_string(), &build.source)?;
+            if build.core.is_empty() {
+                return Err(super::ItemError::InvalidParams(
+                    "una build de ARAM no puede quedarse sin núcleo",
+                ));
+            }
+            for id in build.all_ids() {
+                super::require_text("build de ARAM", &build.champion.to_string(), id)?;
+            }
+        }
+        Ok(())
+    }
+
+    pub fn build(&self, champion: ChampionKey) -> Option<&AramBuildEntry> {
+        self.builds
+            .iter()
+            .find(|build| build.champion == champion.0)
+    }
+}
+
+/// Catálogo de builds de ARAM incluido en el binario.
+pub fn aram_build_catalog() -> &'static AramBuildCatalog {
+    static CATALOG: OnceLock<AramBuildCatalog> = OnceLock::new();
+    CATALOG.get_or_init(|| {
+        AramBuildCatalog::seed().expect("el catálogo de builds de ARAM debe ser válido")
+    })
+}
+
+/// De dónde sale la base de la build de ARAM.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AramBuildSource {
+    /// Build específica de ARAM: Caos publicada por METAsrc.
+    Metasrc,
+    /// Plantilla curada de SoloQ usada como respaldo.
+    Template,
+    /// Reglas por función, sin build curada.
+    Rules,
+}
+
+impl AramBuildSource {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Metasrc => "metasrc",
+            Self::Template => "template",
+            Self::Rules => "rules",
+        }
+    }
+
+    pub fn label_es(self) -> &'static str {
+        match self {
+            Self::Metasrc => "build de ARAM: Caos",
+            Self::Template => "plantilla curada",
+            Self::Rules => "reglas por función",
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct AramParams {
@@ -282,6 +434,13 @@ pub struct AramLoadoutRecommendation {
     pub augment_curated: usize,
     pub enemy_picks: usize,
     pub enemy_confidence: f32,
+    /// Nombre de la build aplicada (METAsrc o plantilla curada).
+    pub build_name: Option<String>,
+    pub build_source: AramBuildSource,
+    /// URL de la ficha de METAsrc cuando la build viene de ahí.
+    pub build_source_url: Option<String>,
+    /// `true` si el núcleo sale de una build concreta del campeón.
+    pub custom_core: bool,
 }
 
 pub struct AramLoadoutRequest<'a> {
@@ -315,8 +474,52 @@ pub fn recommend_aram_loadout(
     let profile_inferred = request.profile.is_some_and(super::profile_is_inferred);
     let threats = request.enemy.map(detect_threats).unwrap_or_default();
 
+    // La base de la build, por orden de prioridad: build específica de
+    // ARAM: Caos (METAsrc), plantilla curada del campeón o reglas por función.
+    let champion_build = request.catalog.champion_build(request.champion);
+    let template = champion_build.and_then(|build| request.catalog.template(&build.template));
+    let aram_build = aram_build_catalog().build(request.champion);
+
+    let build_name: Option<String>;
+    let build_source: AramBuildSource;
+    let build_source_url: Option<String>;
+    let core_ids: &[String];
+    let boots_ids: &[String];
+    let situational_ids: &[String];
+
+    if let Some(build) = aram_build {
+        build_name = Some(format!("METAsrc · {}", aram_build_catalog().version));
+        build_source = AramBuildSource::Metasrc;
+        build_source_url = Some(build.source.clone());
+        core_ids = &build.core;
+        boots_ids = &build.boots;
+        situational_ids = &build.situational;
+    } else if let Some(template) = template {
+        build_name = Some(template.name.clone());
+        build_source = AramBuildSource::Template;
+        build_source_url = None;
+        core_ids = champion_build
+            .map(|build| build.core.as_slice())
+            .filter(|ids| !ids.is_empty())
+            .unwrap_or(template.core.as_slice());
+        boots_ids = &template.boots;
+        situational_ids = &template.situational;
+    } else {
+        build_name = None;
+        build_source = AramBuildSource::Rules;
+        build_source_url = None;
+        core_ids = &[];
+        boots_ids = &[];
+        situational_ids = &[];
+    }
+
     let starter = best_guardian(request, &affinity, &threats, profile_source);
-    let boots = best_boots(request, &affinity, &threats, profile_source);
+    let boots = best_aram_ordered(boots_ids, request, &affinity, &threats, profile_source)
+        .or_else(|| best_boots(request, &affinity, &threats, profile_source));
+
+    // Núcleo curado, en su orden de compra. Si la fuente no llega a tres
+    // objetos, se completa con los de mejor encaje.
+    let mut core = items_for_aram_ids(core_ids, request, &affinity, &threats, profile_source, true);
 
     let mut identity = Vec::new();
     let mut extras = Vec::new();
@@ -332,6 +535,9 @@ pub fn recommend_aram_loadout(
         else {
             continue;
         };
+        if core.iter().any(|item| item.id == suggestion.id) {
+            continue;
+        }
         if super::item_fit(entry, &affinity) >= 0.15 {
             identity.push(suggestion);
         } else {
@@ -340,11 +546,31 @@ pub fn recommend_aram_loadout(
     }
     sort_items(&mut identity);
     sort_items(&mut extras);
-    let mut rest = identity.split_off(identity.len().min(request.params.core_count));
-    let core = identity;
+    let missing = request.params.core_count.saturating_sub(core.len());
+    if missing > 0 {
+        let take = identity.len().min(missing);
+        let fillers: Vec<ItemSuggestion> = identity.drain(..take).collect();
+        core.extend(fillers);
+    }
+
+    let mut rest = identity;
     rest.extend(extras);
-    sort_items(&mut rest);
-    let situational = rest
+    let mut pool = items_for_aram_ids(
+        situational_ids,
+        request,
+        &affinity,
+        &threats,
+        profile_source,
+        false,
+    );
+    pool.extend(rest);
+    pool.retain(|item| {
+        !core.iter().any(|core_item| core_item.id == item.id)
+            && boots.as_ref().is_none_or(|boot| boot.id != item.id)
+    });
+    sort_items(&mut pool);
+    pool.dedup_by(|left, right| left.id == right.id);
+    let situational = pool
         .into_iter()
         .take(request.params.situational_count)
         .collect();
@@ -362,6 +588,27 @@ pub fn recommend_aram_loadout(
         "El inicio se limita a los objetos de Guardián, que son los que se compran al empezar en ARAM."
             .to_string(),
     ];
+    match build_source {
+        AramBuildSource::Metasrc => {
+            caveats.push(format!(
+                "Núcleo y botas: build de ARAM: Caos de METAsrc (parche {}). Los situacionales se adaptan al rival.",
+                aram_build_catalog().version
+            ));
+        }
+        AramBuildSource::Template => {
+            caveats.push(format!(
+                "No hay build específica de ARAM para {}; se usa su plantilla curada ({}) como base.",
+                request.champion_name,
+                build_name.as_deref().unwrap_or("sin nombre")
+            ));
+        }
+        AramBuildSource::Rules => {
+            caveats.push(
+                "No hay build curada para este campeón: el núcleo se deriva por función."
+                    .to_string(),
+            );
+        }
+    }
     if profile_source == ProfileSource::RiotTags {
         caveats.push(format!(
             "No hay perfil estratégico de {}; el encaje se apoya en sus tags Riot ({}). No es una lectura curada del kit.",
@@ -420,6 +667,11 @@ pub fn recommend_aram_loadout(
         augment_curated: request.augments.curated_count,
         enemy_picks: request.enemy_picks,
         enemy_confidence: request.enemy.map(|enemy| enemy.confidence).unwrap_or(0.0),
+        build_name,
+        build_source,
+        build_source_url,
+        custom_core: aram_build.is_some()
+            || champion_build.is_some_and(|build| !build.core.is_empty()),
     })
 }
 
@@ -427,6 +679,54 @@ pub fn recommend_aram_loadout(
 /// Guardianes. Los legendarios del catálogo se mantienen.
 fn aram_item_allowed(entry: &ItemEntry) -> bool {
     entry.slot != ItemSlot::Starter || entry.id.starts_with("guardian_")
+}
+
+/// Recoge los objetos de una lista curada, conservando su orden y sin romper
+/// la coherencia de daño.
+fn items_for_aram_ids(
+    ids: &[String],
+    request: &AramLoadoutRequest<'_>,
+    affinity: &Affinity,
+    threats: &[ThreatSignal],
+    profile_source: ProfileSource,
+    curated_pick: bool,
+) -> Vec<ItemSuggestion> {
+    let mut seen = HashSet::new();
+    ids.iter()
+        .filter_map(|id| {
+            let entry = request.catalog.item(id)?;
+            if !aram_item_allowed(entry) || !damage_compatible(entry, affinity) {
+                return None;
+            }
+            item_suggestion(entry, affinity, threats, profile_source, 0.0, curated_pick)
+        })
+        .filter(|item| seen.insert(item.id.clone()))
+        .collect()
+}
+
+/// Elige la primera bota legal de una lista ordenada por la fuente. En ARAM
+/// las listas de botas ya vienen priorizadas: no se reordenan por encaje.
+fn best_aram_ordered(
+    ids: &[String],
+    request: &AramLoadoutRequest<'_>,
+    affinity: &Affinity,
+    threats: &[ThreatSignal],
+    profile_source: ProfileSource,
+) -> Option<ItemSuggestion> {
+    for id in ids {
+        let Some(entry) = request.catalog.item(id) else {
+            continue;
+        };
+        if !aram_item_allowed(entry) || !damage_compatible(entry, affinity) {
+            continue;
+        }
+        if let Some(suggestion) =
+            item_suggestion(entry, affinity, threats, profile_source, 0.0, true)
+        {
+            return Some(suggestion);
+        }
+    }
+    None
 }
 
 fn best_guardian(

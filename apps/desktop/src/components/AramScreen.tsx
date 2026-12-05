@@ -699,6 +699,27 @@ export function AramScreen({
                     <span className="chip border-line text-muted">
                       {PROFILE_SOURCE_LABEL[result.profileSource]}
                     </span>
+                    {result.buildSource === "metasrc" && (
+                      <span
+                        className="chip border-gold/35 text-gold"
+                        title="Núcleo y botas de la build de ARAM: Caos publicada por METAsrc."
+                      >
+                        {result.buildName ?? "Build METAsrc"}
+                      </span>
+                    )}
+                    {result.buildSource === "template" && result.buildName && (
+                      <span
+                        className="chip border-gold/35 text-gold"
+                        title="No hay build específica de ARAM; se usa la plantilla curada del campeón."
+                      >
+                        {result.buildName}
+                      </span>
+                    )}
+                    {result.buildSource === "rules" && (
+                      <span className="chip border-line text-muted">
+                        Reglas por función
+                      </span>
+                    )}
                     {result.profileInferred && (
                       <span className="chip border-warning/40 text-warning">
                         Perfil inferido
@@ -757,12 +778,29 @@ export function AramScreen({
                   </div>
                 )}
 
-                <p className="mt-3 text-[9px] uppercase tracking-wider text-muted">
-                  Catálogo {result.catalogVersion} · reglas {result.rulesVersion}
-                  {result.threats.length > 0
-                    ? ` · ${result.enemyPicks} rivales leídos (${formatPercent(result.enemyConfidence, 0)} de datos)`
-                    : ""}
-                </p>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-[9px] uppercase tracking-wider text-muted">
+                    Catálogo {result.catalogVersion} · reglas {result.rulesVersion}
+                    {result.threats.length > 0
+                      ? ` · ${result.enemyPicks} rivales leídos (${formatPercent(result.enemyConfidence, 0)} de datos)`
+                      : ""}
+                  </p>
+                  {result.buildSourceUrl && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void api
+                          .openExternal(result.buildSourceUrl!)
+                          .catch(() => {});
+                      }}
+                      className="inline-flex items-center gap-1 text-[10px] font-semibold text-gold/90 underline-offset-2 hover:text-gold hover:underline"
+                      title="Abrir la ficha de esta build en METAsrc (fuente externa)"
+                    >
+                      <span aria-hidden="true">↗</span>
+                      Ver build en METAsrc
+                    </button>
+                  )}
+                </div>
               </section>
 
               <section className="panel p-4">

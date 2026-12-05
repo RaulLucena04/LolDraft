@@ -164,6 +164,57 @@ fn recommend(
 }
 
 #[test]
+fn aram_build_catalog_only_references_known_items() {
+    let catalog = super::super::item_catalog();
+    for build in &aram_build_catalog().builds {
+        for id in build.all_ids() {
+            assert!(
+                catalog.item(id).is_some(),
+                "la build de {} referencia un objeto desconocido: {id}",
+                build.name
+            );
+        }
+    }
+}
+
+#[test]
+fn nilah_follows_the_aram_build_and_not_her_riot_tags() {
+    let recommendation = recommend(
+        895,
+        "Nilah",
+        None,
+        &["Fighter".to_string(), "Assassin".to_string()],
+        None,
+    );
+    let build = aram_build_catalog()
+        .build(ChampionKey(895))
+        .expect("Nilah debe tener build de ARAM");
+    let core: Vec<&str> = recommendation
+        .core
+        .iter()
+        .map(|item| item.id.as_str())
+        .collect();
+
+    assert_eq!(recommendation.build_source, AramBuildSource::Metasrc);
+    assert!(recommendation.custom_core);
+    assert_eq!(
+        recommendation.boots.as_ref().map(|item| item.id.as_str()),
+        Some("berserkers_greaves")
+    );
+    assert_eq!(
+        core,
+        build.core.iter().map(String::as_str).collect::<Vec<_>>()
+    );
+    // El problema original: los tags Fighter/Assassin imponían objetos de
+    // asesino aunque la build curada de Nilah sea de crítico.
+    assert!(core.contains(&"collector"));
+    assert!(core.contains(&"infinity_edge"));
+    assert!(!core.contains(&"profane_hydra"));
+    assert!(!core.contains(&"hubris"));
+    assert!(!core.contains(&"stridebreaker"));
+}
+
+#[test]
 fn augment_catalog_is_complete_and_curated_counts_match() {
     let catalog = aram_augment_catalog();
     assert_eq!(catalog.augment_count, 188);

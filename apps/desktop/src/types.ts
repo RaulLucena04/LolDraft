@@ -685,7 +685,8 @@ export interface AramAugment {
 }
 
 /** Objetos y aumentos recomendados para ARAM: Caos. */
-export interface AramLoadout {  champion: number;
+export interface AramLoadout {
+  champion: number;
   championName: string;
   starter: LoadoutItem | null;
   boots: LoadoutItem | null;
@@ -705,6 +706,14 @@ export interface AramLoadout {  champion: number;
   augmentCurated: number;
   enemyPicks: number;
   enemyConfidence: number;
+  /** Nombre de la build aplicada (METAsrc o plantilla curada). */
+  buildName: string | null;
+  /** `metasrc` si viene de ARAM: Caos; `template` o `rules` como respaldo. */
+  buildSource: "metasrc" | "template" | "rules";
+  /** URL de la ficha de METAsrc cuando la build viene de ahí. */
+  buildSourceUrl: string | null;
+  /** `true` si el núcleo sale de una build concreta del campeón. */
+  customCore: boolean;
 }
 
 /** Partida de ARAM detectada en la Live Client Data API. */

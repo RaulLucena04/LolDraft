@@ -20,6 +20,9 @@ npm-debug.log*
 # Local review scratch (worksheet exports and edited profile sets)
 /work/
 
+# Caché local de los sincronizadores de datos
+/scripts/.cache/
+
 # OS / editors
 Thumbs.db
 .DS_Store

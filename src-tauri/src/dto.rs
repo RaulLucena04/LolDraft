@@ -1110,6 +1110,14 @@ pub struct AramLoadoutDto {
     pub augment_curated: usize,
     pub enemy_picks: usize,
     pub enemy_confidence: f32,
+    /// Nombre de la build aplicada (METAsrc o plantilla curada).
+    pub build_name: Option<String>,
+    /// `metasrc`, `template` o `rules`.
+    pub build_source: &'static str,
+    /// URL de la ficha de METAsrc cuando la build viene de ahí.
+    pub build_source_url: Option<String>,
+    /// `true` si el núcleo sale de una build concreta del campeón.
+    pub custom_core: bool,
 }
 
 impl AramLoadoutDto {
@@ -1188,6 +1196,10 @@ impl AramLoadoutDto {
             augment_curated: recommendation.augment_curated,
             enemy_picks: recommendation.enemy_picks,
             enemy_confidence: recommendation.enemy_confidence,
+            build_name: recommendation.build_name,
+            build_source: recommendation.build_source.as_str(),
+            build_source_url: recommendation.build_source_url,
+            custom_core: recommendation.custom_core,
         }
     }
 }

@@ -1,7 +1,7 @@
 {
   "name": "loldraft",
   "private": true,
-  "version": "0.1.19",
+  "version": "0.1.20",
   "workspaces": [
     "apps/desktop"
   ],
@@ -13,6 +13,8 @@
     "app:build": "tauri build",
     "release": "node scripts/release.mjs",
     "release:check": "node scripts/check-release-version.mjs",
+    "sync:aram-augments": "node scripts/sync-aram-augments.mjs",
+    "sync:aram-builds": "node scripts/sync-aram-builds.mjs",
     "release:verify": "node scripts/verify-channel.mjs",
     "icon": "tauri icon apps/desktop/src-tauri-icon.png -o src-tauri/icons"
   },

@@ -38,11 +38,19 @@ de SoloQ, pero para lo que ya estás jugando.
 | Nombre, rareza y etiquetas | CommunityDragon `cherry-augments.json` (es_es) | Identidad y etiquetas oficiales de Riot |
 | Icono | CommunityDragon `assets/ux/{cherry,kiwi}/augments/icons` | Imagen local en `apps/desktop/public/augments` |
 | Función, encaje y contramedidas | Curación propia en `scripts/aram-augment-curation.json` | Puntuación y explicación |
+| Núcleo, botas y situacionales | METAsrc, builds de ARAM: Caos por campeón | Base de la build y orden de compra |
 
-El catálogo generado vive en
+El catálogo de aumentos generado vive en
 `crates/loldraft-engine/data/aram-augments-v1.json` y se valida al cargar. Los
 aumentos sin función curada se conservan con su rareza y etiquetas oficiales,
 pero **no se puntúan ni se presentan como recomendación**.
+
+El catálogo de builds vive en
+`crates/loldraft-engine/data/aram-builds-v1.json`. La app enseña el nombre de la
+build y un enlace a su ficha de METAsrc. Si un campeón no tiene build de Caos, se
+usa su plantilla curada de SoloQ como respaldo; si tampoco existe, se aplican
+las reglas por función. Las builds de METAsrc son la base del núcleo y las botas;
+los situacionales siguen adaptándose a las amenazas leídas del rival.
 
 Los objetos exclusivos de ARAM se marcan con `aram_only` en
 `crates/loldraft-engine/data/items-v1.json` para que nunca aparezcan en la
@@ -50,18 +58,22 @@ Grieta.
 
 ## Reglas de puntuación
 
-- Los objetos reutilizan el encaje funcional del motor: perfil estratégico del
-  campeón (o tags Riot si no hay perfil), coherencia de daño y amenazas
-  confirmadas del rival.
+- El **núcleo y las botas** respetan el orden de compra de la build de Caos. No
+  se reordenan por tags Riot: por eso Nilah recibe crítico y no objetos de
+  asesino.
+- Los **situacionales** reutilizan el encaje funcional del motor: perfil
+  estratégico del campeón (o tags Riot si no hay perfil), coherencia de daño y
+  amenazas confirmadas del rival.
 - Los aumentos usan `0.08 + 0.55·encaje + 0.27·amenaza + 0.10·rareza`, con la
   rareza solo como desempate. Sin encaje ni amenaza no se muestran.
 - Cada aumento explica su función, las amenazas que responde y el encaje con el
   campeón. La rareza se muestra como contexto, no como recomendación.
 
-## Regenerar el catálogo
+## Regenerar los catálogos
 
 ```bash
 node scripts/sync-aram-augments.mjs
+node scripts/sync-aram-builds.mjs
 ```
 
 El script descarga la lista del parche, fusiona la curación, valida etiquetas de
@@ -70,4 +82,12 @@ red durante una prueba:
 
 ```bash
 node scripts/sync-aram-augments.mjs --no-icons
+```
+
+El sincronizador de builds consulta la ficha de ARAM: Caos de cada campeón,
+traduce los objetos por su identificador de Riot al catálogo local y descarta
+cualquier objeto que no exista en LolDraft. Para probar unos campeones concretos:
+
+```bash
+node scripts/sync-aram-builds.mjs --champions=nilah,jinx,ahri
 ```

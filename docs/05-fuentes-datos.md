@@ -15,6 +15,7 @@
 | **Riot API oficial** | Disponible con clave y rate limits | Verificación y estadísticas agregadas propias | Política de terceros de Riot; clave personal |
 | **Oracle's Elixir** | Dataset comunitario de partidas profesionales | Validación cruzada de drafts/resultados | Revisar licencia y atribución antes de distribuir |
 | **CommunityDragon** | Repositorio de assets | Assets alternativos | Propiedad de Riot; uso permitido con condiciones |
+| **METAsrc** | Fichas públicas de ARAM: Caos por campeón | Núcleo, botas y situacionales de la build de Caos | Contenido de METAsrc; se cita la URL de cada ficha |
 
 Durante la investigación, la API de Leaguepedia devolvió `ratelimited` tras varias consultas
 seguidas. Eso confirma que el importador debe ser conservador: una petición cada segundo como
@@ -464,6 +465,7 @@ Pantalla "Acerca de / Datos":
 - Cinzel: tipografía de títulos, **SIL Open Font License 1.1**; licencia incluida en
   `apps/desktop/public/fonts/OFL.txt`.
 - Leaguepedia: atribución y licencia del dataset.
+- METAsrc: atribución de la build de ARAM: Caos y enlace a la ficha del campeón.
 - Lolalytics: solo si se usa con permiso; texto de atribución acordado.
 - Oracle's Elixir: atribución si se usa.
 - Fecha de última actualización y checksum del dataset activo.
