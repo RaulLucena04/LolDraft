@@ -215,6 +215,28 @@ fn nilah_follows_the_aram_build_and_not_her_riot_tags() {
 }
 
 #[test]
+fn curated_core_survives_tag_conflicts() {
+    // Kai'Sa es tiradora (afinidad física en los tags Riot) pero su build de
+    // ARAM: Caos es AP. La build curada debe conservarse entera: el filtro de
+    // coherencia de daño solo se aplica a los candidatos situacionales.
+    let recommendation = recommend(145, "Kai'Sa", None, &["Marksman".to_string()], None);
+    let build = aram_build_catalog()
+        .build(ChampionKey(145))
+        .expect("Kai'Sa debe tener build de ARAM");
+    let core: Vec<&str> = recommendation
+        .core
+        .iter()
+        .map(|item| item.id.as_str())
+        .collect();
+    assert_eq!(
+        core,
+        build.core.iter().map(String::as_str).collect::<Vec<_>>()
+    );
+    assert!(core.contains(&"ludens_companion"));
+    assert!(core.contains(&"rabadons_deathcap"));
+}
+
+#[test]
 fn augment_catalog_is_complete_and_curated_counts_match() {
     let catalog = aram_augment_catalog();
     assert_eq!(catalog.augment_count, 188);

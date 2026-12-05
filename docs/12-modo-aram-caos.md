@@ -61,6 +61,10 @@ Grieta.
 - El **núcleo y las botas** respetan el orden de compra de la build de Caos. No
   se reordenan por tags Riot: por eso Nilah recibe crítico y no objetos de
   asesino.
+- El **núcleo curado se conserva entero** aunque su daño no coincida con los
+  tags del campeón. Las variantes legítimas del modo (Kai'Sa AP, Volibear AP o
+  Shaco AP) mantienen sus objetos; el filtro de coherencia de daño solo se
+  aplica a los situacionales.
 - Los **situacionales** reutilizan el encaje funcional del motor: perfil
   estratégico del campeón (o tags Riot si no hay perfil), coherencia de daño y
   amenazas confirmadas del rival.

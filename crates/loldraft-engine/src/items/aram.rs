@@ -695,7 +695,13 @@ fn items_for_aram_ids(
     ids.iter()
         .filter_map(|id| {
             let entry = request.catalog.item(id)?;
-            if !aram_item_allowed(entry) || !damage_compatible(entry, affinity) {
+            if !aram_item_allowed(entry) {
+                return None;
+            }
+            // Una build curada manda: no se descarta un objeto por chocar con
+            // los tags Riot. Las builds de ARAM: Caos incluyen variantes
+            // legítimas fuera de la etiqueta principal (AP Kai'Sa, AP Shaco).
+            if !curated_pick && !damage_compatible(entry, affinity) {
                 return None;
             }
             item_suggestion(entry, affinity, threats, profile_source, 0.0, curated_pick)
