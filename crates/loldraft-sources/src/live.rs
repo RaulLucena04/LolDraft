@@ -224,15 +224,18 @@ fn is_active_player(active: &RawActivePlayer, player: &RawPlayer) -> bool {
 }
 
 fn champion_identity(player: &RawPlayer) -> Option<String> {
-    let name = player.champion_name.trim();
-    if !name.is_empty() {
-        return Some(name.to_string());
-    }
+    // El nombre visible llega localizado (en un cliente coreano, `닐라`). El
+    // interno (`game_character_displayname_Nilah`) sí es estable y sirve para
+    // cruzar con el catálogo en cualquier idioma.
     let raw = player.raw_champion_name.trim();
-    if raw.is_empty() {
+    if !raw.is_empty() {
+        return Some(raw.to_string());
+    }
+    let name = player.champion_name.trim();
+    if name.is_empty() {
         None
     } else {
-        Some(raw.to_string())
+        Some(name.to_string())
     }
 }
 
@@ -287,10 +290,35 @@ mod tests {
         assert!(game.is_mayhem());
         assert!(game.is_aram());
         assert_eq!(game.game_time_seconds, 125);
-        assert_eq!(game.own_champion.as_deref(), Some("Aatrox"));
+        assert_eq!(
+            game.own_champion.as_deref(),
+            Some("game_character_displayname_Aatrox")
+        );
         assert_eq!(game.allies.len(), 2);
         assert_eq!(game.enemies.len(), 1);
         assert_eq!(game.enemies[0].champion_name, "MonkeyKing");
+    }
+
+    #[test]
+    fn a_localized_client_still_exposes_the_internal_champion_name() {
+        let json = MAYHEM
+            .replace(
+                r#""championName": "Aatrox""#,
+                r#""championName": "아트록스""#,
+            )
+            .replace(
+                r#""championName": "MonkeyKing""#,
+                r#""championName": "오공""#,
+            );
+        let game = parse_all_game_data(&json).expect("partida válida");
+        assert_eq!(
+            game.own_champion.as_deref(),
+            Some("game_character_displayname_Aatrox")
+        );
+        assert_eq!(
+            game.enemies[0].raw_champion_name,
+            "game_character_displayname_MonkeyKing"
+        );
     }
 
     #[test]
@@ -300,7 +328,10 @@ mod tests {
             r#""riotIdGameName": "Reeler""#,
         );
         let game = parse_all_game_data(&json).expect("partida válida");
-        assert_eq!(game.own_champion.as_deref(), Some("Aatrox"));
+        assert_eq!(
+            game.own_champion.as_deref(),
+            Some("game_character_displayname_Aatrox")
+        );
         assert_eq!(game.enemies.len(), 1);
     }
 
